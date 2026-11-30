@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-10-08 20:31-0300\n"
-"PO-Revision-Date: 2026-11-30 07:42-0300\n"
+"PO-Revision-Date: 2026-11-30 15:45-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -31873,7 +31873,7 @@ msgstr "Códigos de país"
 #: texinfo/phase_1/upstream/texinfo.texi:12121
 #, no-wrap
 msgid "IANA language subtag registry"
-msgstr ""
+msgstr "Registro da sub etiqueta de idioma da IANA"
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:12122
@@ -32105,6 +32105,14 @@ msgid ""
 "the @code{OUTPUT_ENCODING_NAME} value is ignored because the encoding is "
 "mandated by the standard."
 msgstr ""
+"Para a maioria dos formatos de saída, a codificação da saída gerada é "
+"configurada como a codificação de entrada. Para saída EPUB e LaTeX, "
+"entretanto, a codificação de entrada é ignorada e a codificação da "
+"saída gerada é configurada como UTF-8. Você consegue configurar a "
+"variável de personalização @code{OUTPUT_ENCODING_NAME} para configurar o "
+"nome da codificação da saída gerada com um valor diferente, exceto para "
+"EPUB. Ao gerar EPUB, o valor de @code{OUTPUT_ENCODING_NAME} é ignorado "
+"porque a codificação é imposta pelo padrão."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:12196
@@ -33156,6 +33164,12 @@ msgid ""
 "HTML files output as part of conversion to EPUB, but as EPUB specific "
 "metadata."
 msgstr ""
+"A maior parte da saída gerada para EPUB é na verdade HTML, portanto não "
+"existe um comando semelhante para EPUB bruto. No @code{@@documentinfo}, "
+"você consegue fornecer metadados EPUB para todo o documento EPUB. Ao gerar "
+"EPUB, @code{@@html} em @code{@@documentinfo} não é gerado como metadados "
+"HTML em arquivos HTML gerados como parte da conversão para EPUB, mas como "
+"metadados específicos do EPUB."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12578
@@ -33166,6 +33180,11 @@ msgid ""
 "conversion to EPUB.  When outputting HTML, the second @code{@@html} block is "
 "added to the HTML header instead:"
 msgstr ""
+"No seguinte exemplo, a marcação EPUB no primeiro bloco @code{@@html} é "
+"gerada como metadados específicos do EPUB ao gerar EPUB. Nessa situação, "
+"não é possível adicionar metadados à saída HTML como parte da "
+"conversão para EPUB. Ao gerar HTML, o segundo bloco @code{@@html} é "
+"adicionado ao cabeçalho HTML@:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:12594
@@ -40658,6 +40677,9 @@ msgid ""
 "outputting to standard output (i.e.@: if @samp{-o -} was given on the "
 "command line)."
 msgstr ""
+"Para saída Info e HTML, a opção @samp{--no-split} é implícita se gerar "
+"para saída padrão (ou seja: se @samp{-o -} foi fornecido na linha de "
+"comando)."
 
 #. type: opindex
 #: texinfo/phase_1/upstream/texinfo.texi:15471
@@ -40857,6 +40879,8 @@ msgid ""
 "You can give the @option{-o} option to change the output file name; see "
 "@ref{Invoking @command{texi2any}}."
 msgstr ""
+"Você consegue fornecer a opção @option{-o} para mudar o nome do arquivo "
+"de saída; veja-se @ref{Invocando @command{texi2any}}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:15550
@@ -40916,6 +40940,12 @@ msgid ""
 "@samp{@@setfilename texinfo} in the input file, so that the subfile would be "
 "called @file{texinfo-10} instead."
 msgstr ""
+"Em sistemas operacionais com comprimento limitado de nome de arquivo, você "
+"pode achar necessário substituir o nome padrão do arquivo da saída "
+"gerada. Por exemplo, em sistemas antigos com um limite de 14 caracteres, o "
+"nome do subarquivo @file{texinfo.info-10} seria muito longo. Uma maneira de "
+"encurtar o nome seria especificar @samp{@@setfilename texinfo} no arquivo de "
+"entrada, de modo que o subarquivo fosse chamado de @file{texinfo-10}."
 
 #. type: subheading
 #: texinfo/phase_1/upstream/texinfo.texi:15566
@@ -42847,6 +42877,12 @@ msgid ""
 "appended (@pxref{HTML Splitting}).  If @code{OUTFILE} or @option{--output} "
 "is set, the corresponding value is used as default."
 msgstr ""
+"Ao gerar HTML ou texto simples e a saída gerada for dividida, configura o "
+"subdiretório no qual todos os arquivos são escritos. Para HTML, o padrão "
+"é configurado como o nome base do arquivo de entrada (isto é, qualquer "
+"extensão é removida), com @code{_html} posposto (@pxref{Dividindo HTML}). "
+"Se @code{OUTFILE} ou @option{--output} estiver configurada, o valor "
+"correspondente será usado como padrão."
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16207
@@ -42855,6 +42891,9 @@ msgid ""
 "subdirectory where the output file is written.  In that case, the default is "
 "undef."
 msgstr ""
+"Caso contrário, existe um arquivo de saída e @code{SUBDIR} especifica um "
+"subdiretório onde o arquivo de saída é escrito. Nesse caso, o padrão é "
+"indefinido."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:16208
