@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-10-08 20:31-0300\n"
-"PO-Revision-Date: 2026-11-28 16:13-0300\n"
+"PO-Revision-Date: 2026-11-30 07:42-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -23448,7 +23448,7 @@ msgstr "A  B.\n"
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9085
 msgid "from the @samp{@@ }, and the second resulting from the end-of-line."
-msgstr ""
+msgstr "do @samp{@@ }, e o segundo resultante do fim-de-linha."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9087
@@ -24066,6 +24066,12 @@ msgid ""
 "@@-commands are also available for some characters, in particular if a 7-bit "
 "ASCII Texinfo source is desired."
 msgstr ""
+"Em geral, caracteres acentuados e outros caracteres não ASCII comumente "
+"usados em idiomas baseados no alfabeto latino podem ser inseridos "
+"diretamente como caracteres codificados no Texinfo "
+"(@pxref{@code{@@documentencoding}}). No entanto, comandos @@ também estão "
+"disponíveis para alguns caracteres, em particular se um fonte Texinfo ASCII "
+"de 7 bits for desejado."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9332
@@ -31471,6 +31477,17 @@ msgid ""
 "are the one helping to translate the fixed strings written to documents, "
 "@pxref{Internationalization of Document Strings}.)"
 msgstr ""
+"Muitos manuais Texinfo são escritos em inglês porque ele frequentemente é "
+"usado como um idioma comum na engenharia da computação em geral, e em "
+"projetos de software livre em particular. O Texinfo, no entanto, visa a "
+"apoiar a escrita em qualquer idioma. Essa área ainda precisa de trabalho "
+"para que o @TeX{} esteja apto para suportar qualquer idioma. De modo mais "
+"geral, traduções para sequências de caracteres produzidas em documentos "
+"estão ausentes para muitos idiomas e as convenções para instalação de "
+"manuais e as referências cruzadas em ambientes multilíngues ainda não "
+"estão claras. (Se for você quem estiver ajudando a traduzir as sequências "
+"fixas de caracteres escritas em documentos, @pxref{Internacionalização de "
+"Sequências de Caracteres de Documentos})."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:11987
@@ -31492,6 +31509,18 @@ msgid ""
 "should rarely be useful for technical documentation, but is needed in "
 "Texinfo to make sure that all the languages can be specified."
 msgstr ""
+"A localidade atual do documento é determinada principalmente pelo idioma "
+"principal e pelo código opcional do país, configurado por "
+"@code{@@documentlanguage}. O @dfn{script} do documento (também chamado de "
+"alfabeto) é configurado por @code{@@documentscript}. Por exemplo,  o idioma "
+"sérvio geralmente é escrito no alfabeto cirílico, mas também pode ser "
+"escrito no alfabeto latino. Por último, as variantes de idioma que não "
+"puderem ser especificadas com o código do país são configuradas com "
+"@code{@@documentlanguagevariant}. Essas variantes possivelmente correspondam "
+"a dialetos ou a ortografias específicas, entre outros. "
+"@code{@@documentlanguagevariant} raramente deveria ser útil para "
+"documentação técnica, mas é necessário no Texinfo para garantir que "
+"todos os idiomas consigam ser especificados."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12001
@@ -31588,6 +31617,10 @@ msgid ""
 "variants can be specified.  Write it on a line by itself, after "
 "@code{@@documentlanguage}."
 msgstr ""
+"O comando @code{@@documentlanguagevariant} declara variantes adicionais de "
+"idioma além do idioma principal (e código opcional de país). Uma lista de "
+"variantes pode ser especificada. Escreva-o sozinho em uma linha dedicada, "
+"depois de @code{@@documentlanguage}."
 
 #. type: findex
 #: texinfo/phase_1/upstream/texinfo.texi:12038
@@ -31733,6 +31766,10 @@ msgid ""
 "DocBook output these commands also set or reset the language for following "
 "sections."
 msgstr ""
+"Em DocBook e HTML, o idioma no final do preâmbulo configurado por esses "
+"comandos determina o idioma especificado nos cabeçalhos dos arquivos da "
+"saída gerada. Na saída DocBook, esses comandos também configuram ou "
+"reconfiguram o idioma para as seções seguintes."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12092
