@@ -94,7 +94,6 @@ Cover art by Etienne Suvasa.
 @contents
 
 
-@node Top
 @top Texinfo
 
 This manual is for GNU Texinfo (version @value{VERSION}, @value{UPDATED}),
@@ -590,14 +589,12 @@ program that might process Texinfo in the future.
 @end itemize
 
 @cindex Future of Texinfo implementations
-At the time,
-the new Perl program was much slower than the old C program.
-Since then, the parser, part of the Info converter
-and the HTML converter as a whole have been translated to C, leading to
-important gains in speed compared to the pure Perl implementation of
-@command{texi2any}.  The main program has also been translated to C.  The
-@command{texi2any} C implementation embeds a Perl interpreter for the parts
-that require Perl.
+At the time, the new Perl program was much slower than the old C program.
+Since then, the parser and the Info, plaintext and HTML converters have been
+translated to C, leading to important gains in speed compared to the pure Perl
+implementation of @command{texi2any}.  The main program has also been
+translated to C.  The @command{texi2any} C implementation embeds a Perl
+interpreter for the parts that require Perl.
 
 
 @node Adding Output Formats
@@ -915,15 +912,13 @@ Copyright @@copyright@{@} 2026 Free Software Foundation, Inc.
 
 @@contents
 
-@@node Top
 @@top GNU Sample
 
 This manual is for GNU Sample
 (version @@value@{VERSION@}, @@value@{UPDATED@}).
 
-@@node First Chapter
-@@nodedescription The first chapter is the only chapter in this sample.
 @@chapter First Chapter
+@@nodedescription The first chapter is the only chapter in this sample.
 
 @@cindex chapter, first
 This is the first chapter.
@@ -942,21 +937,18 @@ This is the second item.
 @end group
 
 
-@@node First Section
 @@section First Section
 
 First section of first chapter.
 
 
-@@node Second Section
 @@section Second Section
 
 Second section of first chapter.
 
 
-@@node Index
-@@nodedescription Complete Index
 @@unnumbered Index
+@@nodedescription Complete Index
 
 @@printindex cp
 
@@ -1156,8 +1148,8 @@ regular output.
 
 Any text that starts a paragraph, @@-commands that are formatted
 as quotations, tables, lists and so on, and @code{@@node} (@pxref{Nodes})
-and chapter structuring commands (@pxref{Chapter Structuring}) end the
-preamble.
+and chapter structuring commands (@pxref{Chapter Structuring}) end
+the preamble.
 
 The concept of the preamble is significant for @LaTeX{} output, as the
 @code{\begin@{document@}} line is output at the end of the preamble.
@@ -1558,6 +1550,40 @@ use @code{@@author} more than once.  (However, the order of @code{@@title},
 @code{@@subtitle}, and @code{@@author} commands relative to each other is
 not significant.)
 
+For long titles, the @code{@@*} command may be used to specify the
+line breaks in long titles if the automatic breaks do not suit.  Such
+explicit line breaks are generally reflected in all output formats; if
+you only want to specify them for the printed output, use a
+conditional (@pxref{Conditionals}).  For example:
+
+@example
+@@title This Long Title@@inlinefmt@{tex,@@*@} Is Broken in @@TeX@{@}
+@end example
+
+There are two ways to use the @code{@@author} command: you can write
+the name or names on the remaining part of the line that starts with
+an @code{@@author} command:
+
+@example
+@@author by Jane Smith and John Doe
+@end example
+
+@noindent
+or you can write the names one above each other by using multiple
+@code{@@author} commands:
+
+@example
+@group
+@@author Jane Smith
+@@author John Doe
+@end group
+@end example
+
+The @code{@@author} command may be used for a quotation in
+an @code{@@quotation} block (@pxref{@code{@@quotation}});
+except for that, it is an error to use any of these commands outside
+of @code{@@documentinfo} (or @code{@@titlepage}).
+
 Other Texinfo code found in @code{@@documentinfo} is output in metadata
 sections of output formats.  Texinfo processors do not interpret this
 additional code especially, therefore you often need to use
@@ -1735,26 +1761,13 @@ spacing is done for you automatically.
 
 Write the @code{@@title}, @code{@@subtitle}, or @code{@@author}
 commands at the beginning of a line followed by the title, subtitle,
-or author.  The @code{@@author} command may be used for a quotation in
-an @code{@@quotation} block (@pxref{@code{@@quotation}});
-except for that, it is an error to use any of these commands outside
-of @code{@@titlepage}.
+or author.
 
 The @code{@@title} command normally produces a line in which the title is set
 flush to the left-hand side of the page in a larger than normal font.
 The title is underlined with a black rule.  The title must be given on
 a single line in the source file; it will be broken into multiple
 lines of output is needed.
-
-For long titles, the @code{@@*} command may be used to specify the
-line breaks in long titles if the automatic breaks do not suit.  Such
-explicit line breaks are generally reflected in all output formats; if
-you only want to specify them for the printed output, use a
-conditional (@pxref{Conditionals}).  For example:
-
-@example
-@@title This Long Title@@inlinefmt@{tex,@@*@} Is Broken in @@TeX@{@}
-@end example
 
 The @code{@@subtitle} command normally sets subtitles in a normal-sized font
 flush to the right-hand side of the page.
@@ -1764,25 +1777,6 @@ or authors in a middle-sized font flush to the left-hand side of the
 page on a line near the bottom of the title page.  The names are
 followed by a black rule that is thinner than the rule that normally
 underlines the title.
-
-There are two ways to use the @code{@@author} command: you can write
-the name or names on the remaining part of the line that starts with
-an @code{@@author} command:
-
-@example
-@@author by Jane Smith and John Doe
-@end example
-
-@noindent
-or you can write the names one above each other by using multiple
-@code{@@author} commands:
-
-@example
-@group
-@@author Jane Smith
-@@author John Doe
-@end group
-@end example
 
 @need 950
 A template for this method looks like this:
@@ -1812,11 +1806,11 @@ The @code{@@titlefont}, @code{@@center}, and @code{@@sp} commands.
 @findex center
 @findex sp @r{(titlepage line spacing)}
 
-Texinfo also provides a second method for creating a title page,
-using typesetting commands that are not to be used in the main text.
-This method uses the @code{@@titlefont}, @code{@@sp}, and @code{@@center} 
-commands to generate a title page in which the words on the page are
-centered.
+Texinfo also provides a second method for creating a title page with
+@code{@@titlepage}, using typesetting commands that are not to be used in the
+main text.  This method uses the @code{@@titlefont}, @code{@@sp}, and
+@code{@@center} commands to generate a title page in which the words on the
+page are centered.
 
 Use the @code{@@titlefont} command to select a large font suitable for
 the title itself.  You can use @code{@@titlefont} more than once if you
@@ -1940,7 +1934,7 @@ Or, you may specify your own page heading and footing format.
 @findex summarycontents
 @findex shortcontents
 
-The @code{@@chapter}, @code{@@section}, and other structuring commands
+The @code{@@chapter}, @code{@@section}, and other sectioning commands
 (@pxref{Chapter Structuring}) supply the information to make up a
 table of contents, but they do not cause an actual table to appear in
 the manual.  To do this, you must use the @code{@@contents} and/or
@@ -1968,7 +1962,7 @@ table of contents in addition to the full table of contents.
 Both contents commands should be written on a line by themselves, and
 placed near the beginning of the file, after the @code{@@end
 titlepage} (@pxref{@code{@@titlepage}}) or the @code{@@end
-documentinfo} (@pxref{Document Metadata}), before any sectioning
+documentinfo} (@pxref{Document Metadata}), before any chapter structuring
 command.  The contents commands automatically generate a chapter-like
 heading at the top of the first table of contents page, so don't
 include any sectioning command such as @code{@@unnumbered} before
@@ -1988,49 +1982,119 @@ main text of the document.
 
 
 @node The Top Node
-@nodedescription Creating the `Top' node
+@nodedescription How to write a `Top' node.
 @section The `Top' Node
 @cindex Top node
 @cindex Node, @samp{Top}
 @anchor{Top Node Example}@c
+@anchor{First Node}@c merged node
 
-The `Top' node is the node in which a reader enters an Info manual.
-As such, it should contain a very brief description of the manual
-(including the version number).  The contents of the `Top' node do
-not appear in printed output nor in DocBook output.
+A Texinfo manual, following the preamble, consists of subdivisions called
+@dfn{nodes}.  The first node is the @dfn{Top} node.  The `Top' node is part
+of the file that you can use to introduce the manual.  It should contain
+a very brief description of the manual (including the version number,
+if there is one).  For example:
 
-It is conventional to write a line with a @code{@@top} command
-containing the title of the document immediately after the
-@code{@@node Top} line (@pxref{@code{@@top} Command}).
+@cindex Top node example
+@example
+@@top Short Sample
+
+This is a short sample Texinfo file.
+@end example
+
+The @code{@@top} command creates a node called @samp{Top}
+(@pxref{@code{@@top} Command}).  The argument to @code{@@top} is
+conventionally the title of the document, in this case @samp{Short Sample}.
+You can also start the Top node with the line @samp{@@node Top}, in which
+case it is conventional to follow this immediately with a @code{@@top} line.
+
+Straight text before the Top node outside of any node should be avoided.
+Such text, if present, is not output for DocBook.
+
+In Info output, it is the the default node in which a reader enters the
+manual.  Likewise in HTML, the contents of the `Top' node appear before
+any of the chapters or sections in the document.  In certain output
+formats, including printed output and in DocBook output, the contents
+of the `Top' node do not appear.
 
 We repeat the short description from the beginning of
 the @samp{@@copying} text, but there's no need to repeat the copyright
 information, so we don't use @samp{@@insertcopying} here.
 
 In the Info output (and sometimes HTML output), the `Top' node usually
-contains a top-level @dfn{menu} listing the chapters, and possibly a
-@dfn{detailed menu} listing all the nodes in the entire document.  It
+contains a top-level @dfn{master menu} listing the chapters, and possibly
+a @dfn{detailed menu} listing all the nodes in the entire document.  It
 is not usually necessary to give such a menu in the Texinfo source, as
-@command{texi2any} generates these menus automatically.  However, the
-following example shows how you would use the @code{@@menu} command to
-give a menu in the `Top' node:
+@command{texi2any} generates these menus automatically.  @xref{Master
+Menu Parts} for how you would specify the contents of such a menu
+explicitly.
 
+It used to be conventional to wrap the @samp{Top} node
+in an @code{@@ifnottex} conditional so that it would not appear in
+printed output (@pxref{Conditionals}).  Thus, a Top node often looked
+like this:
 
-@cindex Top node example
 @example
+@@ifnottex
 @@node Top
-@@top Short Sample
+@@top @var{your-manual-title}
 
-This is a short sample Texinfo file.
-
-@group
-@@menu
-* First Chapter::    The first chapter is the
-                       only chapter in this sample.
-* Index::            Complete index.
-@@end menu
-@end group
+@var{very-high-level-summary}
+@@end ifnottex
 @end example
+
+This is no longer necessary, as the @samp{Top} node is now never output
+for printed output.
+
+
+
+@node Top Node Pointers
+@subsection Top Node Pointers
+
+Each node in a Texinfo file may have @dfn{pointers} to other nodes defined.
+These are used in some output formats for generating navigation links that
+readers can use to move around the document.  @xref{Writing a Node} and
+@ref{Texinfo Document Structure} for more information.
+
+If you start the Top node with the line @code{@@node Top}, then
+@code{texi2any} defines these pointers automatically as follows:
+
+@itemize @bullet
+@item
+@cindex Up node of Top node
+@cindex (dir) as Up node of Top node
+The `Up' pointer is a reference to the @samp{dir} manual.  In Info output,
+this is the main menu for the Info system as a whole.  @xref{Directory File}.
+
+For HTML output, you can specify where the link to @samp{dir} goes
+with the @code{TOP_NODE_UP_URL} customization variable (@pxref{File Names
+and Links Customization for HTML}), as in
+
+@example
+$ @kbd{texi2any --html -c TOP_NODE_UP_URL=/manual/} ...
+@end example
+
+For example, for GNU the natural place would be
+@url{https://www.gnu.org/manual/} (a web page collecting links to most
+GNU manuals), better specified as just @code{/manual/} if the manual
+will be installed on @code{www.gnu.org}.
+
+@c the following line is not true anymore
+@c All links to @code{(dir)} will be replaced by the given url.
+
+@item
+@cindex Prev node of Top node
+The `Prev' node of the Top node is usually omitted.
+
+@item
+@cindex Next node of Top node
+The `Next' node of the Top node is the first chapter in the document.
+
+@end itemize
+
+It is possible for you specify these pointers explicitly using additional
+arguments to @code{@@node}.  For example, you might make the `Up' pointer
+a node in another file, where there is a menu that leads to this file.
 
 
 @node Master Menu Parts
@@ -2065,8 +2129,9 @@ long as the line does not begin with an asterisk, it will not be
 treated as a menu entry.  (@xref{Writing a Menu}, for more
 information.)
 
-For example, the master menu for this manual looks like the following
-(but has many more entries):
+For example, the master menu for this manual would have looked like
+the following (though with many more entries) had it not been generated
+automatically:
 
 @example
 @group
@@ -2106,15 +2171,16 @@ Beginning a Texinfo File
 @section The Body of the Document
 
 @cindex Frontmatter, text in
-The body segment contains all the text of the document.
-A manual is divided into one or more @dfn{nodes} (@pxref{Nodes}).  
-The example illustrates a chapter made of three nodes, one
-for introductory material in the chapter, and two sections.
-The introductory material contains an enumerated list.
+The body segment contains all the text of the document.  A manual is
+divided into one or more nodes using sectioning commands
+(@pxref{Chapter Structuring}).
+
+The example illustrates a chapter made of three nodes, one for
+introductory material in the chapter, and two sections.  The introductory
+material contains an enumerated list.
 
 @example
 @group
-@@node First Chapter
 @@chapter First Chapter
 
 @@cindex chapter, first
@@ -2132,25 +2198,26 @@ This is the second item.
 @@end enumerate
 
 
-@@node First Section
 @@section First Section
 
 First section of first chapter.
 
 
-@@node Second Section
 @@section Second Section
 
 Second section of first chapter.
 @end group
 @end example
 
-In the Info output, the @samp{First Chapter} node will contain a
-menu listing the two sections in the chapter.  Similarly, when this
-node is output in its own HTML file, it will contain a table of contents
-for the chapter.
+In the Info output, the output will contain three nodes: one for the
+introductory material in the @samp{First Chapter} chapter, and one each
+for the two sections.  The @samp{First Chapter} node will have a menu
+menu listing the two sections in the chapter.  Similarly, when this node
+is output in its own HTML file, it will contain a table of contents for
+the chapter.
 
-Here is what the contents of this chapter will look like:
+Here is a rough representation of what the contents of this chapter will
+look like:
 
 @sp 1
 @need 700
@@ -2178,9 +2245,6 @@ First section of first chapter.
 Second section of first chapter.
 @end quotation
 
-@noindent (In the Info and HTML output, the chapter would also be split
-into nodes.)
-
 
 @node Ending a File
 @nodedescription What is at the end of a Texinfo file?
@@ -2194,7 +2258,6 @@ The end of a Texinfo file should include commands to create indices
 the last line to be processed.  For example:
 
 @example
-@@node Index
 @@unnumbered Index
 
 @@printindex cp
@@ -2209,35 +2272,611 @@ a line by itself.  Anything following @code{@@bye} is completely
 ignored.
 
 
+@node Chapter Structuring
+@nodedescription Creating chapters, sections, appendices, etc.
+@chapter Chapter Structuring
+@anchor{Structuring}@c old name
+@cindex Chapter structuring
+@cindex Structuring of chapters
+@cindex Sectioning
+
+You can use the @dfn{chapter structuring} commands to structure your
+document.
+
+The most important subgroup of these commands is the @dfn{sectioning}
+commands.  These divide a document into a hierarchy of chapters, sections,
+subsections, and subsubsections.  These commands generate large headings
+in the text, like the one above.  They also provide information for
+generating the table of contents (@pxref{Contents,, Generating a Table
+of Contents}).
+
+Texinfo also has @dfn{heading} commands, which print headings,
+but do not generate entries in the table of contents.
+
+Finally, the @code{@@part} command creates a division of the manual above
+the level of chapter, but the usage of this command is quite different
+to the sectioning commands.
+
+Here is a basic example of a sectioning command, which introduces a
+chapter titled ``Chapter 2''.
+
+@example
+@@chapter Chapter 2
+@end example
+
+A @code{@@node} command is often used immediately before each sectioning
+command, as follows:
+
+@example
+@@node Chapter 2
+@@chapter Chapter 2
+@end example
+
+The sectioning commands, @code{@@part}, and heading commands are
+described in the sections that follow.  The @code{@@node} command is
+described in the next chapter (@pxref{Nodes}).
+
+
+@node Tree Structuring
+@nodedescription A manual is like an upside down tree @dots{}
+@section Tree Structure of Sections
+@cindex Tree structuring
+
+A Texinfo file is usually structured like a book with chapters,
+sections, subsections, and the like.  This structure can be visualized
+as a tree (or rather as an upside-down tree) with the root at the top
+and the levels corresponding to chapters, sections, subsection, and
+subsubsections.
+
+Here is a diagram that shows a Texinfo file with three chapters, each
+with two sections.
+
+@example
+@group
+                         Top
+                          |
+        -------------------------------------
+       |                  |                  |
+    Chapter 1          Chapter 2          Chapter 3
+       |                  |                  |
+    --------           --------           --------
+   |        |         |        |         |        |
+Section  Section   Section  Section   Section  Section
+  1.1      1.2       2.1      2.2       3.1      3.2
+
+@end group
+@end example
+
+
+@node Structuring Command Types
+@section Structuring Command Types
+
+There are four groups of chapter structuring commands: the
+@code{@@chapter} series, the @code{@@unnumbered} series, the
+@code{@@appendix} series, and the @code{@@heading} series.  Each
+of these contains commands at the levels of chapters, sections,
+subsections, and subsubsections.  Here are the details:
+
+@itemize @bullet
+@item
+The @code{@@chapter}-like commands and @code{@@appendix}-like commands
+produce numbered or lettered entries both in the body of a document and
+in its table of contents.
+
+@item
+The @code{@@unnumbered}-like commands produce unnumbered entries
+both in the body of a document and in its table of contents.  An
+@code{@@unnumbered} section is a normal part of the document structure.
+
+@item
+The @code{@@heading}-like commands produce simple unnumbered
+headings that do not appear in a table of contents, are not associated
+with nodes, and cannot be cross-referenced.  These heading commands
+never start a new page.
+@end itemize
+
+Here is a summary of these commands:
+
+@tex
+{\globaldefs=1 \smallfonts \rm}
+@end tex
+
+@multitable @columnfractions .21 .28 .29 .22
+@headitem Chapter@*@i{Numbered}@*@i{In contents}
+@tab Appendix@*@i{Lettered/numbered}@*@i{In contents}
+@tab Unnumbered@*@i{Unnumbered}@*@i{In contents}
+@tab Heading@*@i{Unnumbered}@*@i{Not in contents}@*@i{No new page}
+@item @t{@@chapter}       @tab @t{@@appendix}          @tab @t{@@unnumbered}          @tab @t{@@majorheading}/@*@t{@@chapheading}
+@item @t{@@section}       @tab @t{@@appendixsec}       @tab @t{@@unnumberedsec}       @tab @t{@@heading}
+@item @t{@@subsection}    @tab @t{@@appendixsubsec}    @tab @t{@@unnumberedsubsec}    @tab @t{@@subheading}
+@item @t{@@subsubsection} @tab @t{@@appendixsubsubsec} @tab @t{@@unnumberedsubsubsec} @tab @t{@@subsubheading}
+@end multitable
+@tex
+{\globaldefs=1 \textfonts \rm}
+@end tex
+
+
+In printed output, the chapter structuring commands produce headings
+in the document.  When a @code{@@setchapternewpage} command says to do so, the
+@code{@@chapter}, @code{@@unnumbered}, and @code{@@appendix} commands
+start new pages in the printed manual; the @code{@@heading} commands
+do not.  @xref{@code{@@setchapternewpage}}.
+
+In Info and plain text output, the command causes the
+title to appear on a line by itself, with a line of an ASCII character
+(@samp{*}, @samp{=}, @dots{}) inserted underneath.
+For example, the ``Chapter Structuring'' heading could be:
+
+@example
+@group
+5 Chapter Structuring
+*********************
+@end group
+@end example
+
+@noindent The underlining character is the same for all the commands at the
+same level.  For instance, it is the same for the chapter-level commands
+@code{@@chapter}, @code{@@apppendix}, @code{@@unnumbered} and
+@code{@@chapheading}.
+
+In HTML, the chapter-level commands produce an @code{<h2>}-level
+header by default (controlled by the @code{CHAPTER_HEADER_LEVEL}
+customization variable, @pxref{HTML Customization of Specific Output}).
+The heading element level is adjusted for the other commands.
+
+In the DocBook output, the appropriate level of element is used.
+The produced element includes all following sections up to the next command
+at the same or higher level.
+For example, a @code{<chapter>} element is produced for @code{@@chapter},
+and contains any sections or subsections in the chapter.
+
+
+@node @code{@@top} Command
+@nodedescription How to use the @code{@@top} command.
+@section The @code{@@top} Sectioning Command
+
+@anchor{top command}@c old name
+@anchor{makeinfo top}@c another old name
+@anchor{makeinfo top command}@c yet another name
+@findex top
+
+The @code{@@top} command is a special sectioning command that you use
+at the beginning of a Texinfo file, before any other sectioning commands.
+It introduces the @samp{Top} node which is at higher level than any other
+node; see @ref{The Top Node} for more information.
+
+The argument to @code{@@top} should be the title of the document.
+When the Top node is output, @code{@@top} produces a large unnumbered
+heading.
+
+@code{@@top} is ignored when raising or lowering sections.  That is,
+it is never lowered and nothing can be raised to it
+(@pxref{Raise/lower sections}).
+
+
+@node @code{@@chapter}
+@section @code{@@chapter}: Chapter Structuring
+
+@anchor{chapter}@c old name
+@findex chapter
+
+@code{@@chapter} identifies a chapter in the document--the highest
+level of the normal document structuring hierarchy.  Write the command
+at the beginning of a line and follow it on the same line by the title
+of the chapter.  The chapter is numbered automatically, starting
+from@tie{}1.
+
+For example, the present chapter in this manual is entitled
+``Chapter Structuring''; the @code{@@chapter} line
+looks like this:
+
+@example
+@@chapter Chapter Structuring
+@end example
+
+
+
+@node @code{@@unnumbered @@appendix}
+@section @code{@@unnumbered}, @code{@@appendix}: Chapters with Other Labeling
+
+@anchor{unnumbered & appendix}@c old name
+@findex unnumbered
+@findex appendix
+
+Use the @code{@@unnumbered} command to start a chapter-level element
+that appears without chapter numbers of any kind.  Use the
+@code{@@appendix} command to start an appendix that is labeled by
+letter (`A', `B', @dots{}) instead of by number; appendices are also
+at the chapter level of structuring.
+
+Write an @code{@@appendix} or @code{@@unnumbered} command at the
+beginning of a line and follow it on the same line by the title,
+just as with @code{@@chapter}.
+
+@findex centerchap
+Texinfo also provides a command @code{@@centerchap}, which is analogous
+to @code{@@unnumbered}, but centers its argument in the printed and HTML
+outputs.  This kind of stylistic choice is not usually offered by
+Texinfo.
+@c but the Hacker's Dictionary wanted it, before they quit Texinfo.
+You are recommended not to use this command, as
+it may be removed in future releases of Texinfo.
+
+@cindex DocBook and prefatory sections
+@cindex Preface, etc., and DocBook
+With @code{@@unnumbered}, if the name of the associated node is one of
+these English words (case-insensitive):
+
+@example
+Acknowledgements  Colophon  Dedication  Preface
+@end example
+
+@cindex @code{<acknowledgements>} DocBook tag
+@cindex @code{<colophon>} DocBook tag
+@cindex @code{<dedication>} DocBook tag
+@cindex @code{<preface>} DocBook tag
+@cindex @code{<chapter>} DocBook tag
+@noindent then the DocBook output uses corresponding special tags
+(@code{<preface>}, etc.)@: instead of the default @code{<chapter>}.
+The argument to @code{@@unnumbered} itself can be anything, and is
+output as the element title as usual.
+
+
+@node @code{@@majorheading @@chapheading}
+@section @code{@@majorheading}, @code{@@chapheading}: Chapter-level Headings
+
+@anchor{majorheading & chapheading}@c old name
+@findex majorheading
+@findex chapheading
+
+The @code{@@majorheading} and @code{@@chapheading} commands produce
+chapter-level headings in the body of a document.
+
+However, neither command produces an entry in the table of contents,
+and neither command causes @TeX{} to start a new page in a printed
+manual.
+
+In @TeX{}, a @code{@@majorheading} command generates a larger vertical
+whitespace before the heading than a @code{@@chapheading} command but
+is otherwise the same.
+
+In other output formats, the @code{@@majorheading} and @code{@@chapheading}
+commands produce a similar output to @code{@@chapter}.  The difference is
+the lack of numbering and the omission from the table of contents.
+@xref{@code{@@chapter}}.
+
+
+@node @code{@@section}
+@section @code{@@section}: Sections Below Chapters
+
+@anchor{section}@c old name
+@findex section
+
+An @code{@@section} command identifies a section within a chapter
+unit, whether created with @code{@@chapter}, @code{@@unnumbered}, or
+@code{@@appendix}, following the numbering scheme of the chapter-level
+command.  Thus, within a @code{@@chapter} chapter numbered `1', the
+sections are numbered `1.1', `1.2', etc.; within an @code{@@appendix}
+``chapter'' labeled `A', the sections are numbered `A.1', `A.2', etc.;
+within an @code{@@unnumbered} chapter, the section gets no number.
+
+To make a section, write the @code{@@section} command at the
+beginning of a line and follow it on the same line by the section
+title.  For example:
+
+@example
+@@section This is a section
+@end example
+
+Section titles are listed in the table of contents.
+
+
+@node @code{@@unnumberedsec @@appendixsec @@heading}
+@section @code{@@unnumberedsec}, @code{@@appendixsec}, @code{@@heading}
+
+@anchor{unnumberedsec appendixsec heading}@c old name
+@findex unnumberedsec
+@findex appendixsec
+@findex heading
+
+The @code{@@unnumberedsec}, @code{@@appendixsec}, and @code{@@heading}
+commands are, respectively, the unnumbered, appendix-like, and
+heading-like equivalents of the @code{@@section} command (see the
+previous section).
+
+@code{@@unnumberedsec} and @code{@@appendixsec} do not need to be used
+in ordinary circumstances, because @code{@@section} may also be used
+within @code{@@unnumbered} and @code{@@appendix} chapters; again, see
+the previous section.
+
+@table @code
+@item @@unnumberedsec
+The @code{@@unnumberedsec} command may be used within an unnumbered
+chapter or within a regular chapter or appendix to produce an
+unnumbered section.
+
+@findex appendixsection
+@item @@appendixsec
+@itemx @@appendixsection
+@code{@@appendixsection} is a longer spelling of the
+@code{@@appendixsec} command; the two are synonymous.
+
+Conventionally, the @code{@@appendixsec} or @code{@@appendixsection}
+command is used only within appendices.
+
+@item @@heading
+You may use the @code{@@heading} command (almost) anywhere for a
+section-style heading that will not appear in the table of contents.
+The @code{@@heading}-series commands can appear inside most
+environments, for example, though pathological and useless locations
+such as an argument to another command, etc., are not allowed.
+
+@end table
+
+
+@node @code{@@subsection}
+@section @code{@@subsection}: Subsections Below Sections
+
+@anchor{subsection}@c old name
+@findex subsection
+
+Subsections are to sections as sections are to chapters;
+@pxref{@code{@@section}}.  For example:
+
+@example
+@@subsection This is a subsection
+@end example
+
+Subsection titles are listed in the table of contents.
+
+
+@node @code{@@unnumberedsubsec @@appendixsubsec @@subheading}
+@section The @code{@@subsection}-like Commands
+
+@anchor{unnumberedsubsec appendixsubsec subheading}@c old name
+@findex unnumberedsubsec
+@findex appendixsubsec
+@findex subheading
+@cindex Subsection-like commands
+
+The @code{@@unnumberedsubsec}, @code{@@appendixsubsec}, and
+@code{@@subheading} commands are, respectively, the unnumbered,
+appendix-like, and heading-like equivalents of the @code{@@subsection}
+command.  (@xref{@code{@@subsection}}.)
+
+@code{@@unnumberedsubsec} and @code{@@appendixsubsec} do not need to
+be used in ordinary circumstances, because @code{@@subsection} may
+also be used within sections of @code{@@unnumbered} and
+@code{@@appendix} chapters (@pxref{@code{@@section}}).
+
+An @code{@@subheading} command produces a heading like that of a
+subsection except that it is not numbered and does not appear in the
+table of contents.  Similarly, an @code{@@unnumberedsubsec} command
+produces an unnumbered heading like that of a subsection and an
+@code{@@appendixsubsec} command produces a subsection-like heading
+labeled with a letter and numbers; both of these commands produce
+headings that appear in the table of contents.
+
+
+@node @code{@@subsubsection}
+@section @code{@@subsubsection} and Other Subsub Commands
+
+@anchor{subsubsection}@c old name
+@findex subsubsection
+@findex unnumberedsubsubsec
+@findex appendixsubsubsec
+@findex subsubheading
+@cindex Subsub sectioning commands
+
+The fourth and lowest level of chapter structuring commands in Texinfo
+are the `subsub' commands.  They are:
+
+@table @code
+@item @@subsubsection
+Subsubsections are to subsections as subsections are to sections.
+(@xref{@code{@@subsection}}.)  Subsubsection titles appear in the
+table of contents.
+
+@item @@unnumberedsubsubsec
+Unnumbered subsubsection titles appear in the table of contents,
+but lack numbers.  Otherwise, unnumbered subsubsections are the same
+as subsubsections.
+
+@item @@appendixsubsubsec
+Conventionally, appendix commands are used only for appendices and are
+lettered and numbered appropriately.  They also appear in the table
+of contents.
+
+@item @@subsubheading
+The @code{@@subsubheading} command may be used anywhere that you want
+a small heading that will not appear in the table of contents.
+@end table
+
+As with subsections, @code{@@unnumberedsubsubsec} and
+@code{@@appendixsubsubsec} do not need to be used in ordinary
+circumstances, because @code{@@subsubsection} may also be used within
+subsections of @code{@@unnumbered} and @code{@@appendix} chapters
+(@pxref{@code{@@section}}).
+
+
+@node @code{@@part}
+@nodedescription Collections of chapters.
+@section @code{@@part}: Groups of Chapters
+@findex part
+@cindex Part pages
+
+The final chapter structuring command is @code{@@part}, to mark a
+@dfn{part} of a manual, that is, a group of chapters or (rarely) appendices.
+This behaves quite differently from the sectioning commands, to fit
+with the way such ``parts'' are conventionally used in books.
+
+Just write the command on a line by itself, including the part title, at the
+place in the document you want to mark off as starting that part.  For
+example:
+
+@example
+@@part Part I:@@* The beginning
+@end example
+
+As can be inferred from this example, no automatic numbering or
+labeling of the @code{@@part} text is done.  The text is taken as-is.
+
+A @code{@@part} command cannot be associated with @code{@@node}, and the
+command cannot be cross-referenced.
+
+Because parts are not associated with nodes, no general text can
+follow the @code{@@part} line.  To produce the intended output, it
+must be followed by a chapter-level command.  Thus, to continue the
+example:
+
+@example
+@@part Part I:@@* The beginning
+
+@@chapter Introduction
+...
+@end example
+
+In the @TeX{} output, the @code{@@part} text is included in both the
+normal and short tables of contents (@pxref{Contents}), without a page
+number (since that is the normal convention).  In addition, a ``part
+page'' is output in the body of the document, with just the
+@code{@@part} text.  In the example above, the @code{@@*} causes a
+line break on the part page (but is replaced with a space in the
+tables of contents).  This part page is always forced to be on an odd
+(right-hand) page, regardless of the chapter pagination
+(@pxref{@code{@@setchapternewpage}}).  In the @LaTeX{} output,
+the @code{@@part} is output as @code{\part}.
+
+In the HTML output, the @code{@@part} text is similarly included in
+the tables of contents, and a heading is included in the main document
+text, as part of the following chapter or appendix node.
+
+In the DocBook output, the @code{<part>} element includes all
+the following chapters, up to the next @code{<part>}.  A @code{<part>}
+containing chapters is also closed at an appendix.
+
+In the Info and plain text output, @code{@@part} has no effect.
+
+@code{@@part} is ignored when raising or lowering sections (see next
+section).  That is, it is never lowered and nothing can be raised to it.
+
+
+@node Raise/lower sections
+@nodedescription How to change commands' hierarchical level.
+@section Raise/lower Sections: @code{@@raisesections} and @code{@@lowersections}
+@findex raisesections
+@findex lowersections
+@cindex Raising and lowering sections
+@cindex Lowering and raising sections
+@cindex Sections, raising and lowering
+
+The @code{@@raisesections} and @code{@@lowersections} commands
+implicitly raise and lower the hierarchical level of following
+chapters, sections and the other sectioning and heading commands
+(excluding parts).
+
+That is, the @code{@@raisesections} command changes sections to
+chapters, subsections to sections, and so on.  Conversely, the
+@code{@@lowersections} command changes chapters to sections, sections
+to subsections, and so on.  Thus, a @code{@@lowersections} command
+cancels a @code{@@raisesections} command, and vice versa.
+
+@cindex Include files, and section levels
+As a practical matter, you generally only want to raise or lower large
+chunks, usually in external files.
+You can use @code{@@lowersections} to include text written as an outer
+or standalone Texinfo file in another Texinfo file as an inner,
+included file (@pxref{Include Files}).  Typical usage looks like this:
+
+@example
+@@lowersections
+@@include somefile.texi
+@@raisesections
+@end example
+
+@noindent (Without the @code{@@raisesections}, all the subsequent
+sections in the main file would also be lowered.)
+
+If the included file being lowered has a @code{@@top} node, you'll
+need to conditionalize its inclusion with a flag (@pxref{@code{@@set
+@@value}}).
+
+Any menus in the final result have to take the raising and lowering
+into account, so arbitrarily sprinkling @code{@@raisesections} and
+@code{@@lowersections} commands throughout the document will likely
+lead to errors (unless the menus in your document are all generated
+automatically).
+
+Repeated use of the commands continues to raise or lower the
+hierarchical level a step at a time.  An attempt to raise above
+`chapter' reproduces chapter commands; an attempt to lower below
+`subsubsection' reproduces subsubsection commands.  Also, lowered
+subsubsections and raised chapters will not work with
+@command{texi2any}'s feature of implicitly determining node pointers,
+since the menu structure cannot be represented correctly.
+
+Write each @code{@@raisesections} and @code{@@lowersections} command
+on a line of its own.
+
+
 @node Nodes
 @nodedescription Writing nodes, the basic unit of Texinfo.
 @chapter Nodes
 @anchor{node}@anchor{@@node} @c old names
 
 @cindex Node, defined
-A @dfn{node} is a region of text that begins at a @code{@@node}
-command, and continues until the next @code{@@node} command.
-To specify a node, write a @code{@@node} command at the beginning of
-a line, and follow it with the name of the node.
-Info readers display one node at a time, and provide commands for the
-user to move to related nodes.  The HTML output can be similarly navigated.
+Nodes are the basic unit of output for Info files, multi-file HTML output,
+and other output formats.  Info readers display one node at a time,
+and provide commands for the user to move to related nodes.  The HTML
+output can be similarly navigated.  Each node has @dfn{pointers} and
+sometimes a @dfn{menu} relating it to other nodes; @pxref{Texinfo
+Document Structure} for more information.
 
-Nodes are used as the targets of cross-references.  Cross-references,
-such as the one at the end of this sentence, are made with @code{@@xref}
-and related commands; see @ref{Cross References}.  Cross-references can
-be sprinkled throughout the text.  Other @@-commands may also
-be the target of cross-references (@pxref{@code{@@anchor}}, @pxref{Floats}).
+Each node has a @dfn{node name} which is used for cross-references to
+the node (@pxref{Cross References}.  Node names may used in the output:
+for example, for the file name for the node in HTML output.
 
-Normally, you put a node command immediately before each chapter
-structuring command---for example, an @code{@@section} or
-@code{@@subsection} line.  (@xref{Chapter Structuring}.)
-You should do this even if you do not intend to format the file for Info.
-This is because printed output uses both @code{@@node} names and
-chapter-structuring names in the output for cross-references.  The only
-time you are likely to use the chapter structuring commands without also
-using nodes is if you are writing a document that contains no cross
-references and will only be printed, not transformed into Info, HTML, or
-other formats.
+In the Texinfo file, nodes consist of regions of text
+that begin at a sectioning command (@pxref{Chapter Structuring}), or at the
+@code{@@node} command of Texinfo.  Each node continues until the beginning
+of the next node, or the end of the document.
+
+In the simplest case, you use a sectioning command to begin a node.
+If the title of the section is unique in the document, the title is the node
+name.  (If several sections share the same title, referencing this title will
+likely lead to the wrong node and @command{texi2any} may issue an error.)
+
+You can also use the @code{@@node} command to begin a node.  The node name is
+given as an argument to the command.  It is normal to put a line with
+a sectioning command---for example, @code{@@section} or
+@code{@@subsection}---immediately after the @code{@@node} line (possibly
+with an intervening node description command). In this case, the section
+name is irrelevant for the node name.
+
+For example, the following lines introduce a node called @samp{@@code@{@@table@}},
+associated with the `Using the @code{@@table} Command' subsection.
+
+@example
+@@node @@code@{@@table@}
+@@nodedescription How to construct a two-column table.
+@@subsection Using the @@code@{@@@@table@} Command
+@end example
+
+When a node is defined with a sectioning command, the node contains the
+introductory text for the division of the manual headed by that command,
+but does not contain text in any inferior sections.  For example, the
+node for a @code{@@chapter} would only include the introductory text to
+the chapter, and not any text under sections in the chapter (defined with
+@code{@@section}).  (@xref{Tree Structuring}.)
+
+It is also possible to have a node that is not part of the chapter structure
+of the document; see @ref{Unstructured Nodes}.
+
+By default, in Info output, the Info nodes output by @command{texi2any}
+correspond to the nodes in the Texinfo source as described above.
+@xref{Node Command Regions} for an alternative, where
+sectioning commands without @code{@@node} lines are output with the
+preceding node.
 
 
 @node Writing a Node
@@ -2255,9 +2894,25 @@ the node, like this:
 @@node @var{node-name}
 @end example
 
-After you have inserted a @code{@@node} line, you should immediately
-write the @@-command for the associated chapter or section (if any)
-and insert its name.
+Node names can contain @@-commands@footnote{Prior to the Texinfo 5
+release in 2013, this feature was supported in an ad hoc way (the
+@option{--commands-in-node-names} option to @command{makeinfo}).  Now it
+is part of the language.}.  For example, using @code{@@TeX@{@}} in a
+node name results in the @TeX{} logo being output, as it would be in
+normal text.  Cross-references should use @code{@@TeX@{@}} just as the
+node name does.
+
+Some commands do not make sense in node names; for instance,
+environments (e.g., @code{@@quotation}), commands that read a whole
+line as their argument (e.g., @code{@@sp}), and plenty of others.
+For the complete list of commands that are allowed, and their
+expansion for HTML identifiers and file names, @pxref{HTML Xref
+Command Expansion}.
+
+
+@node Node Pointers
+@nodedescription Additional arguments to @code{@@node}
+@subsection Node Pointer Arguments for @code{@@node}
 
 You may optionally follow the node name argument to @code{@@node}
 with up to three optional arguments on the rest of the same line,
@@ -2284,11 +2939,16 @@ letting @code{texi2any} determine them.
 @cindex Implicit pointer creation with @code{texi2any}
 The @code{texi2any} program automatically determines node pointers
 for a hierarchically organized document.  For it to do this, each
-@code{@@node} command should be followed immediately by a sectioning
-command such as @code{@@chapter} or @code{@@section} (except that
-comment lines may intervene).  Finally, you must follow the `Top'
-@code{@@node} line with a line beginning with @code{@@top} to mark
-the top-level node in the file.  @xref{@code{@@top} Command}.
+node should use a sectioning command (such as @code{@@chapter} or
+@code{@@section}) at the appropriate level.  Each sectioning command
+may either start the node by itself, or it may follow a @code{@@node}
+command (with possible intervening comment lines or ``node description''
+commands).  The Texinfo document should have the nodes in the order
+they would appear in the document, so a chapter node is immediately
+followed by nodes for its sections, and each section is immediately
+followed by nodes for its subsections, and so on.
+Finally, you must have a `Top' node defined with @code{@@top},
+which is the the top-level node in the file.  @xref{@code{@@top} Command}.
 
 Even when you explicitly specify all pointers, you cannot write the
 nodes in the Texinfo source file in an arbitrary order.
@@ -2316,71 +2976,6 @@ pointers in their proper order.  The comment line helps you keep track
 of which arguments are for which pointers.
 
 
-@node Node Names
-@nodedescription How to choose node names.
-@section Choosing Node Names
-
-@cindex Node names, choosing
-The name of a node identifies the node.  For all the details of node
-names, @pxref{Node Line Requirements}).
-
-@anchor{Node Line Tips}@c previous node name
-Here are some suggestions for node names:
-
-@itemize @bullet
-@item
-Try to pick node names that are informative but short.
-
-In the Info file, the file name, node name, and pointer names are all
-inserted on one line, which may run into the right edge of the window.
-(This does not cause a problem with Info, but is ugly.)
-
-@item
-Try to pick node names that differ from each other near the beginnings
-of their names.  This way, it is easy to use automatic name completion in
-Info.
-
-@item
-Conventionally, node names are capitalized in the same way as section
-and chapter titles.  In this manual, initial and significant words are
-capitalized; others are not.  In other manuals, just initial words and
-proper nouns are capitalized.  Either way is fine; we recommend just
-being consistent.
-
-@item
-Node names should not contain user-defined macros.  @xref{Macro Details}
-for other constraints on the use of macros.
-
-@item
-In HTML output, any characters in the node name other than plain ASCII 
-letters, numbers or spaces will be changed in the file name.  
-(@xref{HTML Xref Node Name Expansion}.)
-This can make the URLs for the pages in your manual less user-friendly;
-for example, in this manual the @samp{@@dots} node is output as
-@file{__0040dots.html}.
-@end itemize
-
-Because node names are used in cross-references, it is not desirable to
-casually change them once published.  When you delete or rename a node, it is
-usually a good idea to define an @code{@@anchor} with the old name.
-That way, references from other manuals, from mail archives, and so on
-are not invalidated.  @xref{@code{@@anchor}}.
-
-The pointers from a given node enable you to reach other nodes and
-consist simply of the names of those nodes.
-
-Normally, a node's `Up' pointer contains the name of the node whose
-menu mentions that node.  The node's `Next' pointer contains the name
-of the node that follows the present node in that menu and its
-`Previous' pointer contains the name of the node that precedes it in
-that menu.  When a node's `Previous' node is the same as its `Up'
-node, both pointers name the same node.
-
-Usually, the first node of a Texinfo file is the `Top' node, and its
-`Up' pointer points to the @file{dir} file, which contains the main menu
-for all of Info.
-
-
 @node Node Line Requirements
 @nodedescription Keep names unique.
 @section @code{@@node} Line Requirements
@@ -2405,24 +3000,6 @@ sections are all different.
 
 Node names, anchor names (@pxref{@code{@@anchor}}),
 and float labels (@pxref{@code{@@float}}) must all be unique.
-
-@item
-@cindex Commands in node names
-@cindex @sortas{at} @@-commands @subentry in node names
-Node names can contain @@-commands@footnote{Prior to the Texinfo 5 release in 2013, this feature was supported in
-an ad hoc way (the @option{--commands-in-node-names} option to
-@command{makeinfo}).  Now it is part of the language.
-}.  For example, using
-@code{@@TeX@{@}} in a node name results in the @TeX{} logo being
-output, as it would be in normal text.  Cross-references should
-use @code{@@TeX@{@}} just as the node name does.
-
-Some commands do not make sense in node names; for instance,
-environments (e.g., @code{@@quotation}), commands that read a whole
-line as their argument (e.g., @code{@@sp}), and plenty of others.
-For the complete list of commands that are allowed, and their
-expansion for HTML identifiers and file names, @pxref{HTML Xref
-Command Expansion}.
 
 @item
 @cindex Parentheses in node name
@@ -2504,117 +3081,70 @@ single space.  For example:
 @c However, it is best to leave those special cases non documented
 
 @noindent all define the same node, namely @samp{foo bar}.
-@c FIXME to be removed.  In 2022 both Info readers find the node.
-In menu entries, a single internal space should be used in node
-names or some versions of some Info readers will not find the node.
 @end itemize
 
 
-@node First Node
-@nodedescription How to write a `Top' node.
-@section The First Node
-@cindex Top node is first
-@cindex First node
+@node Node Names
+@nodedescription How to choose node names.
+@section Choosing Node Names
+@anchor{Node Line Tips}@c previous node name
 
-The first node of a Texinfo file is the @dfn{Top} node, except in an
-included file (@pxref{Include Files}).  The Top node should contain
-a short summary and a master menu.  @xref{The Top Node} for more
-information on the Top node contents and examples.  Straight text
-before the Top node outside of any node should be avoided.  Such
-text, if present, is not output for DocBook.
-
-
-Here is a description of the node pointers to be used in the Top node:
+@cindex Node names, choosing
+The name of a node identifies the node.  Here are some suggestions for
+node names:
 
 @itemize @bullet
 @item
-@cindex Up node of Top node
-@cindex (dir) as Up node of Top node
-The Top node (which must be named @samp{top} or @samp{Top}) should have
-as its `Up' node the name of a node in another file, where there is a
-menu that leads to this file.  Specify the file name in parentheses.
+Try to pick node names that are informative but short.
 
-Usually, all Info files are available through a single virtual Info
-tree, constructed from multiple directories.  In this case, use
-@samp{(dir)} as the parent of the Top node; this specifies the
-top-level node in the @file{dir} file, which contains the main menu
-for the Info system as a whole.  (Each directory with Info files is
-intended to contain a file named @file{dir}.)
-
-That's fine for Info, but for HTML output, one might well want the Up
-link from the Top node to go to some specific place.
-For example, for GNU the natural place would be
-@url{https://www.gnu.org/manual/} (a web page collecting links to most
-GNU manuals), better specified as just @code{/manual/} if the manual
-will be installed on @code{www.gnu.org}.  This can be specified with
-the @code{TOP_NODE_UP_URL} customization variable (@pxref{File Names
-and Links Customization for HTML}), as in
-
-@example
-$ @kbd{texi2any --html -c TOP_NODE_UP_URL=/manual/} ...
-@end example
-
-@c the following line is not true anymore
-@c All links to @code{(dir)} will be replaced by the given url.
+In the Info file, the file name, node name, and pointer names are all
+inserted on one line, which may run into the right edge of the window.
+(This does not cause a problem with Info, but is ugly.)
 
 @item
-@cindex Prev node of Top node
-The `Prev' node of the Top node is usually omitted.
+Try to pick node names that differ from each other near the beginnings
+of their names.  This way, it is easy to use automatic name completion in
+Info.
 
 @item
-@cindex Next node of Top node
-The `Next' node of the Top node should be the first chapter in your
-document.
+Conventionally, node names are capitalized in the same way as section
+and chapter titles.  In this manual, initial and significant words are
+capitalized; others are not.  In other manuals, just initial words and
+proper nouns are capitalized.  Either way is fine; we recommend just
+being consistent.
 
+@item
+Node names should not contain user-defined macros.  @xref{Macro Details}
+for other constraints on the use of macros.
+
+@item
+In HTML output, any characters in the node name other than plain ASCII
+letters, numbers or spaces will be changed in the file name.
+(@xref{HTML Xref Node Name Expansion}.)
+This can make the URLs for the pages in your manual less user-friendly;
+for example, in this manual the @samp{@@dots} node is output as
+@file{__0040dots.html}.
 @end itemize
 
-@xref{Installing an Info File}, for more information about installing
-an Info file in the @file{info} directory.
+Because node names are used in cross-references, it is not desirable to
+casually change them once published.  When you delete or rename a node, it is
+usually a good idea to define an @code{@@anchor} with the old name.
+That way, references from other manuals, from mail archives, and so on
+are not invalidated.  @xref{@code{@@anchor}}.
 
-It is usually best to leave the pointers off entirely and let the
-tools implicitly define them, with this simple result:
+The pointers from a given node enable you to reach other nodes and
+consist simply of the names of those nodes.
 
-@example
-@@node Top
-@end example
+Normally, a node's `Up' pointer contains the name of the node whose
+menu mentions that node.  The node's `Next' pointer contains the name
+of the node that follows the present node in that menu and its
+`Previous' pointer contains the name of the node that precedes it in
+that menu.  When a node's `Previous' node is the same as its `Up'
+node, both pointers name the same node.
 
-
-@node @code{@@top} Command
-@nodedescription How to use the @code{@@top} command.
-@section The @code{@@top} Sectioning Command
-
-@anchor{top command}@c old name
-@anchor{makeinfo top}@c another old name
-@anchor{makeinfo top command}@c yet another name
-@findex top
-
-The @code{@@top} command is a special sectioning command that you
-should only use after a @samp{@@node Top} line at the beginning of a
-Texinfo file.
-
-It produces the same sort of output as @code{@@unnumbered}
-(@pxref{@code{@@unnumbered @@appendix}}).  In @LaTeX{} @code{\part*} is used.
-
-@code{@@top} is ignored when raising or lowering sections.  That is,
-it is never lowered and nothing can be raised to it
-(@pxref{Raise/lower sections}).
-
-It used to be conventional to wrap the @samp{Top} node
-in an @code{@@ifnottex} conditional so that it would not appear in 
-printed output (@pxref{Conditionals}).  Thus, a Top node often looked
-like this:
-
-@example
-@@ifnottex
-@@node Top
-@@top @var{your-manual-title}
-
-@var{very-high-level-summary}
-@@end ifnottex
-@end example
-
-This is no longer necessary, as the @samp{Top} node is now never output 
-for printed output.  The @samp{Top} node is not output for DocBook either.
+Usually, the first node of a Texinfo file is the `Top' node, and its
+`Up' pointer points to the @file{dir} file, which contains the main menu
+for all of Info.
 
 
 @node Texinfo Document Structure
@@ -2778,88 +3308,9 @@ different Info file.  However, it would be very confusing for readers
 to have the `Next', `Previous' and `Up' pointers lead to nodes that
 do not correspond, even loosely, to the next, previous and up node.
 
-A @code{@@node} command and a chapter structuring command are
-conventionally used together, in that order, often followed by
-indexing commands.  (As shown in the example above, you may follow the
-@code{@@node} line with a comment line, e.g., to show which pointer is
-which if explicit pointers are used.)  The Texinfo processors use this
-construct to determine the relationships between nodes and sectioning
-commands.
-
-Here is the beginning of the chapter in this manual called ``Ending a
-Texinfo File''.  This shows a @code{@@node} line followed by a
-@code{@@chapter} line, and then by indexing lines.
-
-@example
-@group
-@@node Ending a File
-@@chapter Ending a Texinfo File
-@@cindex Ending a Texinfo file
-@@cindex Texinfo file ending
-@@cindex File ending
-@end group
-@end example
-
-
-@node Node Descriptions
-@nodedescriptionblock
-@code{@@nodedescription} and @code{@@nodedescriptionblock}.
-@end nodedescriptionblock
-@section Node Descriptions
-
-@findex nodedescription
-You can provide a short description of the purpose of a node by using
-the @code{@@nodedescription} command following the @code{@@node} line.
-Such a description might elaborate on or extend the information in the
-node name itself.
-
-@findex nodedescriptionblock
-You can also use a @code{@@nodedescriptionblock} environment to
-provide a node description. This may be useful for longer descriptions.
-
-@command{texi2any} uses the content you provide with these commands
-when outputting menus for Info output format (and, optionally,
-for HTML).  @command{texi2any} uses the description after a menu
-entry for the node if it is generating the menu automatically, or
-if no description for the menu entry was provided in an explicit
-@code{@@menu} block. (@xref{Menus}).
-
-Here is an example of using these commands:
-
-@example
-@@node Tools
-@@chapter Tools
-
-This chapter is on different tools you can use.
-
-@@node Screwdrivers
-@@nodedescription Flathead and Phillips.
-@@section Screwdrivers
-
-This section is about screwdrivers.
-
-@@node Drills
-@@nodedescriptionblock
-Making holes in things with power screwdrivers, drill drivers, combi
-drills, impact drivers, hammer drills, breakers and demolition drills.
-@@end nodedescriptionblock
-@@section Drills
-
-This section is about drills.
-@end example
-
-In Info output, @command{texi2any} would output the @samp{Tools} node with
-a menu as follows:
-
-@example
-* Menu:
-
-* Screwdrivers::          Flathead and Phillips.
-* Drills::                Making holes in things with power
-                          screwdrivers, drill drivers, combi
-                          drills, impact drivers, hammer drills,
-                          breakers and demolition drills.
-@end example
+A @code{@@node} command is conventionally followed by a sectioning
+command.  The Texinfo processors use this construct to determine the
+relationships between nodes and sectioning commands.
 
 
 @node Menus
@@ -2868,22 +3319,30 @@ a menu as follows:
 @cindex Menus
 @findex menu
 
-@dfn{Menus} contain pointers to subordinate nodes.  In Info output,
-you use menus to go to such nodes.  @command{texi2any} can output menus in
+Nodes in a Texinfo file may contain @dfn{menus}, which contain
+a list of pointers to other nodes (or linkable targets in general;
+@pxref{Cross Reference Targets}).  Usually, these are subordinate nodes
+in a hierachical document structure (@pxref{Texinfo Document Structure}).
+
+Menus are output by default in Info output, allowing the user to go to
+other related nodes.  @command{texi2any} can output menus in
 HTML output, but does not do so by default
 (@pxref{HTML Output Structure Customization}, @code{FORMAT_MENU}).
 Menus have no role in printed manuals or other output formats.
 
-Menus are automatically generated by @command{texi2any} when outputting
-Info or HTML with menus for nodes followed by a sectioning command, without an
-explicit @code{@@menu} block, and with automatic pointers.
+When your manual (or part of a manual) follows a conventional hierarchical
+structure, there is usually no need for you to define the contents of
+menus explicitly.  To be specific, when @command{texi2any} is outputting
+menus, it generates the contents of menus automatically for nodes which
+meet the following three conditions: they are defined with a sectioning
+command, they do not contain a use of the @code{@@menu} command, and
+they are not defined with a @code{@@node} command with extra arguments
+giving explicit direction pointers (@pxref{Node Pointers}).
 
 It is often more convenient to let @command{texi2any} generate
 menus for you, as you do not then have the burden of updating menu
 blocks in your Texinfo source when you add, remove, or relocate nodes.
-In the usual case of a hierarchically organized manual with sectioning
-commands associated with nodes, and with node pointers left out, you
-should only write menus if you want exact control over the contents
+You should only write menus if you want exact control over the contents
 and formatting of menus in Info.
 
 
@@ -2912,6 +3371,8 @@ Larger Units of Text
 @end example
 
 @cindex Spaces, in menus
+The syntax of the @code{@@menu} block is the same as that used for menus
+in the Info format.
 In a menu, every line that begins with an @w{@samp{* }} is a @dfn{menu
 entry}.  (Note the space after the asterisk.)  In the example above,
 the two lines starting with @w{@samp{* }} are menu entries.
@@ -3061,7 +3522,7 @@ A description of the item (optional).
 @end enumerate
 
 The template for a generic menu entry looks like this (but see the
-next section for one more possibility):
+next subsection for one more possibility):
 
 @example
 * @var{menu-entry-name}: @var{node-name}.   @var{description}
@@ -3081,16 +3542,16 @@ it with the first (and all others).  It's up to you.  An empty line,
 or the next menu entry, ends a description.
 
 Space characters in a menu are preserved as-is in the Info output; this
-allows you to format the menu as you wish.
-@c FIXME to be removed.  In 2022 both Info readers find the node.
-Unfortunately you must type
-node names without any extra spaces or some versions of some Info
-readers will not find the node (@pxref{Node Line Requirements}).
+allows you to format the menu as you wish (@pxref{Node Line Requirements}).
 
-@command{texi2any} warns and protect names when the text of a menu item
-(and node names and cross-references) contains a problematic construct that
-could interfere with its parsing in Info.  @xref{Info Node Names Constraints}.
-
+Due to the syntax of a menu entry described in this and the next
+subsection, you cannot reliably use a colon character in
+@var{menu-entry-name}, or a period, comma or colon in @var{node-name}.
+(@xref{Info Node Names Constraints}.)
+@command{texi2any} warns and protects names when the text of a menu item
+contains a problematic construct that could interfere with its parsing
+in Info (@pxref{Info Format Menu}, and see @ref{Info Format Cross
+Reference}).
 
 @node Less Cluttered Menu Entry
 @nodedescription Two part menu entry.
@@ -3178,535 +3639,16 @@ refer to other files.  You must write such menus by hand.
 @xref{Updating Nodes and Menus}.
 
 
-@node Chapter Structuring
-@nodedescription Creating chapters, sections, appendices, etc.
-@chapter Chapter Structuring
-@anchor{Structuring}@c old name
-@cindex Chapter structuring
-@cindex Structuring of chapters
-@cindex Sectioning
-
-Texinfo's @dfn{chapter structuring} commands divide a document into a
-hierarchy of chapters, sections, subsections, and subsubsections.  These
-commands generate large headings in the text, like the one above.  They
-also provide information for generating the table of contents
-(@pxref{Contents,, Generating a Table of Contents}).
-
-Normally you put a @code{@@node} command immediately before each
-chapter structuring command.  @xref{Nodes}.
-
-
-@node Tree Structuring
-@nodedescription A manual is like an upside down tree @dots{}
-@section Tree Structure of Sections
-@cindex Tree structuring
-
-A Texinfo file is usually structured like a book with chapters,
-sections, subsections, and the like.  This structure can be visualized
-as a tree (or rather as an upside-down tree) with the root at the top
-and the levels corresponding to chapters, sections, subsection, and
-subsubsections.
-
-Here is a diagram that shows a Texinfo file with three chapters, each
-with two sections.
-
-@example
-@group
-                         Top
-                          |
-        -------------------------------------
-       |                  |                  |
-    Chapter 1          Chapter 2          Chapter 3
-       |                  |                  |
-    --------           --------           --------
-   |        |         |        |         |        |
-Section  Section   Section  Section   Section  Section
-  1.1      1.2       2.1      2.2       3.1      3.2
-
-@end group
-@end example
-
-In a Texinfo file that has this structure, the beginning of Chapter 2
-would be written like this:
-
-@example
-@group
-@@node    Chapter 2
-@@chapter Chapter 2
-@end group
-@end example
-
-@noindent
-For purposes of example, here is how it would be written with
-explicit node pointers:
-
-@example
-@group
-@@node    Chapter 2,  Chapter 3, Chapter 1, Top
-@@chapter Chapter 2
-@end group
-@end example
-
-The chapter structuring commands are described in the sections that
-follow; the @code{@@node} command is described in
-the previous chapter (@pxref{Nodes}).
-
-
-@node Structuring Command Types
-@section Structuring Command Types
-
-The chapter structuring commands fall into four groups, each of which
-contains structuring commands at the levels of chapters, sections,
-subsections, and subsubsections:
-
-@itemize @bullet
-@item
-The @code{@@chapter}-like commands and @code{@@appendix}-like commands
-produce numbered or lettered entries both in the body of a document and
-in its table of contents.
-
-@item
-The @code{@@unnumbered}-like commands produce unnumbered entries
-both in the body of a document and in its table of contents.  The
-@code{@@top} command, which has a special use, is a member of this
-group (@pxref{@code{@@top} Command}).  An @code{@@unnumbered} section
-is a normal part of the document structure.
-
-@item
-The @code{@@heading}-like commands produce simple unnumbered
-headings that do not appear in a table of contents, are not associated
-with nodes, and cannot be cross-referenced.  These heading commands
-never start a new page.
-@end itemize
-
-In printed output, the chapter structuring commands produce headings
-in the document.  When a @code{@@setchapternewpage} command says to do so, the
-@code{@@chapter}, @code{@@unnumbered}, and @code{@@appendix} commands
-start new pages in the printed manual; the @code{@@heading} commands
-do not.  @xref{@code{@@setchapternewpage}}.
-
-In Info and plain text output, the command causes the
-title to appear on a line by itself, with a line of an ASCII character
-(@samp{*}, @samp{=}, @dots{}) inserted underneath.
-For example, the ``Chapter Structuring'' heading could be:
-
-@example
-@group
-5 Chapter Structuring
-*********************
-@end group
-@end example
-
-@noindent The underlining character is the same for all the commands at the
-same level.  For instance, it is the same for the chapter-level commands
-@code{@@chapter}, @code{@@apppendix}, @code{@@unnumbered} and
-@code{@@chapheading}.
-
-In HTML, the chapter-level commands produce an @code{<h2>}-level
-header by default (controlled by the @code{CHAPTER_HEADER_LEVEL}
-customization variable, @pxref{HTML Customization of Specific Output}).
-The heading element level is adjusted for the other commands.
-
-In the DocBook output, the appropriate level of element is used.
-The produced element includes all following sections up to the next command
-at the same or higher level.
-For example, a @code{<chapter>} element is produced for @code{@@chapter},
-and contains any sections or subsections in the chapter.
-
-Here is a summary:
-
-@tex
-{\globaldefs=1 \smallfonts \rm}
-@end tex
-
-@multitable @columnfractions .19 .30 .29 .22
-@item                        @tab                              @tab                       @tab No new page
-@item @i{Numbered}           @tab @i{Unnumbered}               @tab @i{Lettered/numbered} @tab @i{Unnumbered}
-@item In contents            @tab In contents                  @tab In contents           @tab Not in contents
-@item                        @tab @code{@@top}                 @tab                       @tab @code{@@majorheading}
-@item @code{@@chapter}       @tab @code{@@unnumbered}          @tab @code{@@appendix} @tab @code{@@chapheading}
-@item @code{@@section}       @tab @code{@@unnumberedsec}       @tab @code{@@appendixsec} @tab @code{@@heading}
-@item @code{@@subsection}    @tab @code{@@unnumberedsubsec}    @tab @code{@@appendixsubsec} @tab @code{@@subheading}
-@item @code{@@subsubsection} @tab @code{@@unnumberedsubsubsec} @tab @code{@@appendixsubsubsec} @tab @code{@@subsubheading}
-@end multitable
-@tex
-{\globaldefs=1 \textfonts \rm}
-@end tex
-
-
-@node @code{@@chapter}
-@section @code{@@chapter}: Chapter Structuring
-
-@anchor{chapter}@c old name
-@findex chapter
-
-@code{@@chapter} identifies a chapter in the document--the highest
-level of the normal document structuring hierarchy.  Write the command
-at the beginning of a line and follow it on the same line by the title
-of the chapter.  The chapter is numbered automatically, starting
-from@tie{}1.
-
-For example, the present chapter in this manual is entitled
-``Chapter Structuring''; the @code{@@chapter} line
-looks like this:
-
-@example
-@@chapter Chapter Structuring
-@end example
-
-
-
-@node @code{@@unnumbered @@appendix}
-@section @code{@@unnumbered}, @code{@@appendix}: Chapters with Other Labeling
-
-@anchor{unnumbered & appendix}@c old name
-@findex unnumbered
-@findex appendix
-
-Use the @code{@@unnumbered} command to start a chapter-level element
-that appears without chapter numbers of any kind.  Use the
-@code{@@appendix} command to start an appendix that is labeled by
-letter (`A', `B', @dots{}) instead of by number; appendices are also
-at the chapter level of structuring.
-
-Write an @code{@@appendix} or @code{@@unnumbered} command at the
-beginning of a line and follow it on the same line by the title,
-just as with @code{@@chapter}.
-
-@findex centerchap
-Texinfo also provides a command @code{@@centerchap}, which is analogous
-to @code{@@unnumbered}, but centers its argument in the printed and HTML
-outputs.  This kind of stylistic choice is not usually offered by
-Texinfo.
-@c but the Hacker's Dictionary wanted it, before they quit Texinfo.
-You are recommended not to use this command, as
-it may be removed in future releases of Texinfo.
-
-@cindex DocBook and prefatory sections
-@cindex Preface, etc., and DocBook
-With @code{@@unnumbered}, if the name of the associated node is one of
-these English words (case-insensitive):
-
-@example
-Acknowledgements  Colophon  Dedication  Preface
-@end example
-
-@cindex @code{<acknowledgements>} DocBook tag
-@cindex @code{<colophon>} DocBook tag
-@cindex @code{<dedication>} DocBook tag
-@cindex @code{<preface>} DocBook tag
-@cindex @code{<chapter>} DocBook tag
-@noindent then the DocBook output uses corresponding special tags
-(@code{<preface>}, etc.)@: instead of the default @code{<chapter>}.
-The argument to @code{@@unnumbered} itself can be anything, and is
-output as the element title as usual.
-
-
-@node @code{@@majorheading @@chapheading}
-@section @code{@@majorheading}, @code{@@chapheading}: Chapter-level Headings
-
-@anchor{majorheading & chapheading}@c old name
-@findex majorheading
-@findex chapheading
-
-The @code{@@majorheading} and @code{@@chapheading} commands produce
-chapter-like headings in the body of a document.
-
-However, neither command produces an entry in the table of contents,
-and neither command causes @TeX{} to start a new page in a printed
-manual.
-
-In @TeX{}, a @code{@@majorheading} command generates a larger vertical
-whitespace before the heading than a @code{@@chapheading} command but
-is otherwise the same.
-
-In other output formats, the @code{@@majorheading} and @code{@@chapheading}
-commands produce a similar output to @code{@@chapter}.  The difference is
-the lack of numbering and the lack of any association with nodes.
-@xref{@code{@@chapter}}.
-
-
-@node @code{@@section}
-@section @code{@@section}: Sections Below Chapters
-
-@anchor{section}@c old name
-@findex section
-
-An @code{@@section} command identifies a section within a chapter
-unit, whether created with @code{@@chapter}, @code{@@unnumbered}, or
-@code{@@appendix}, following the numbering scheme of the chapter-level
-command.  Thus, within a @code{@@chapter} chapter numbered `1', the
-sections are numbered `1.1', `1.2', etc.; within an @code{@@appendix}
-``chapter'' labeled `A', the sections are numbered `A.1', `A.2', etc.;
-within an @code{@@unnumbered} chapter, the section gets no number.
-
-To make a section, write the @code{@@section} command at the
-beginning of a line and follow it on the same line by the section
-title.  For example:
-
-@example
-@@section This is a section
-@end example
-
-Section titles are listed in the table of contents.
-
-
-@node @code{@@unnumberedsec @@appendixsec @@heading}
-@section @code{@@unnumberedsec}, @code{@@appendixsec}, @code{@@heading}
-
-@anchor{unnumberedsec appendixsec heading}@c old name
-@findex unnumberedsec
-@findex appendixsec
-@findex heading
-
-The @code{@@unnumberedsec}, @code{@@appendixsec}, and @code{@@heading}
-commands are, respectively, the unnumbered, appendix-like, and
-heading-like equivalents of the @code{@@section} command (see the
-previous section).
-
-@code{@@unnumberedsec} and @code{@@appendixsec} do not need to be used
-in ordinary circumstances, because @code{@@section} may also be used
-within @code{@@unnumbered} and @code{@@appendix} chapters; again, see
-the previous section.
-
-@table @code
-@item @@unnumberedsec
-The @code{@@unnumberedsec} command may be used within an unnumbered
-chapter or within a regular chapter or appendix to produce an
-unnumbered section.
-
-@findex appendixsection
-@item @@appendixsec
-@itemx @@appendixsection
-@code{@@appendixsection} is a longer spelling of the
-@code{@@appendixsec} command; the two are synonymous.
-
-Conventionally, the @code{@@appendixsec} or @code{@@appendixsection}
-command is used only within appendices.
-
-@item @@heading
-You may use the @code{@@heading} command (almost) anywhere for a
-section-style heading that will not appear in the table of contents.
-The @code{@@heading}-series commands can appear inside most
-environments, for example, though pathological and useless locations
-such as an argument to another command, etc., are not allowed.
-
-@end table
-
-
-@node @code{@@subsection}
-@section @code{@@subsection}: Subsections Below Sections
-
-@anchor{subsection}@c old name
-@findex subsection
-
-Subsections are to sections as sections are to chapters;
-@pxref{@code{@@section}}.  For example:
-
-@example
-@@subsection This is a subsection
-@end example
-
-Subsection titles are listed in the table of contents.
-
-
-@node @code{@@unnumberedsubsec @@appendixsubsec @@subheading}
-@section The @code{@@subsection}-like Commands
-
-@anchor{unnumberedsubsec appendixsubsec subheading}@c old name
-@findex unnumberedsubsec
-@findex appendixsubsec
-@findex subheading
-@cindex Subsection-like commands
-
-The @code{@@unnumberedsubsec}, @code{@@appendixsubsec}, and
-@code{@@subheading} commands are, respectively, the unnumbered,
-appendix-like, and heading-like equivalents of the @code{@@subsection}
-command.  (@xref{@code{@@subsection}}.)
-
-@code{@@unnumberedsubsec} and @code{@@appendixsubsec} do not need to
-be used in ordinary circumstances, because @code{@@subsection} may
-also be used within sections of @code{@@unnumbered} and
-@code{@@appendix} chapters (@pxref{@code{@@section}}).
-
-An @code{@@subheading} command produces a heading like that of a
-subsection except that it is not numbered and does not appear in the
-table of contents.  Similarly, an @code{@@unnumberedsubsec} command
-produces an unnumbered heading like that of a subsection and an
-@code{@@appendixsubsec} command produces a subsection-like heading
-labeled with a letter and numbers; both of these commands produce
-headings that appear in the table of contents.
-
-
-@node @code{@@subsubsection}
-@section @code{@@subsubsection} and Other Subsub Commands
-
-@anchor{subsubsection}@c old name
-@findex subsubsection
-@findex unnumberedsubsubsec
-@findex appendixsubsubsec
-@findex subsubheading
-@cindex Subsub sectioning commands
-
-The fourth and lowest level sectioning commands in Texinfo are the
-`subsub' commands.  They are:
-
-@table @code
-@item @@subsubsection
-Subsubsections are to subsections as subsections are to sections.
-(@xref{@code{@@subsection}}.)  Subsubsection titles appear in the
-table of contents.
-
-@item @@unnumberedsubsubsec
-Unnumbered subsubsection titles appear in the table of contents,
-but lack numbers.  Otherwise, unnumbered subsubsections are the same
-as subsubsections.
-
-@item @@appendixsubsubsec
-Conventionally, appendix commands are used only for appendices and are
-lettered and numbered appropriately.  They also appear in the table
-of contents.
-
-@item @@subsubheading
-The @code{@@subsubheading} command may be used anywhere that you want
-a small heading that will not appear in the table of contents.
-@end table
-
-As with subsections, @code{@@unnumberedsubsubsec} and
-@code{@@appendixsubsubsec} do not need to be used in ordinary
-circumstances, because @code{@@subsubsection} may also be used within
-subsections of @code{@@unnumbered} and @code{@@appendix} chapters
-(@pxref{@code{@@section}}).
-
-
-@node @code{@@part}
-@nodedescription Collections of chapters.
-@section @code{@@part}: Groups of Chapters
-@findex part
-@cindex Part pages
-
-The final sectioning command is @code{@@part}, to mark a @dfn{part} of
-a manual, that is, a group of chapters or (rarely) appendices.  This
-behaves quite differently from the other sectioning commands, to fit
-with the way such ``parts'' are conventionally used in books.
-
-No @code{@@node} command is associated with @code{@@part}.  Just write
-the command on a line by itself, including the part title, at the
-place in the document you want to mark off as starting that part.  For
-example:
-
-@example
-@@part Part I:@@* The beginning
-@end example
-
-As can be inferred from this example, no automatic numbering or
-labeling of the @code{@@part} text is done.  The text is taken as-is.
-
-Because parts are not associated with nodes, no general text can
-follow the @code{@@part} line.  To produce the intended output, it
-must be followed by a chapter-level command (including its node).
-Thus, to continue the example:
-
-@example
-@@part Part I:@@* The beginning
-
-@@node Introduction
-@@chapter Introduction
-...
-@end example
-
-In the @TeX{} output, the @code{@@part} text is included in both the
-normal and short tables of contents (@pxref{Contents}), without a page
-number (since that is the normal convention).  In addition, a ``part
-page'' is output in the body of the document, with just the
-@code{@@part} text.  In the example above, the @code{@@*} causes a
-line break on the part page (but is replaced with a space in the
-tables of contents).  This part page is always forced to be on an odd
-(right-hand) page, regardless of the chapter pagination
-(@pxref{@code{@@setchapternewpage}}).  In the @LaTeX{} output,
-the @code{@@part} is output as @code{\part}.
-
-In the HTML output, the @code{@@part} text is similarly included in
-the tables of contents, and a heading is included in the main document
-text, as part of the following chapter or appendix node.
-
-In the DocBook output, the @code{<part>} element includes all
-the following chapters, up to the next @code{<part>}.  A @code{<part>}
-containing chapters is also closed at an appendix.
-
-In the Info and plain text output, @code{@@part} has no effect.
-
-@code{@@part} is ignored when raising or lowering sections (see next
-section).  That is, it is never lowered and nothing can be raised to it.
-
-
-@node Raise/lower sections
-@nodedescription How to change commands' hierarchical level.
-@section Raise/lower Sections: @code{@@raisesections} and @code{@@lowersections}
-@findex raisesections
-@findex lowersections
-@cindex Raising and lowering sections
-@cindex Lowering and raising sections
-@cindex Sections, raising and lowering
-
-The @code{@@raisesections} and @code{@@lowersections} commands
-implicitly raise and lower the hierarchical level of following
-chapters, sections and the other sectioning commands (excluding parts).
-
-That is, the @code{@@raisesections} command changes sections to
-chapters, subsections to sections, and so on.  Conversely, the
-@code{@@lowersections} command changes chapters to sections, sections
-to subsections, and so on.  Thus, a @code{@@lowersections} command
-cancels a @code{@@raisesections} command, and vice versa.
-
-@cindex Include files, and section levels
-As a practical matter, you generally only want to raise or lower large
-chunks, usually in external files.
-You can use @code{@@lowersections} to include text written as an outer
-or standalone Texinfo file in another Texinfo file as an inner,
-included file (@pxref{Include Files}).  Typical usage looks like this:
-
-@example
-@@lowersections
-@@include somefile.texi
-@@raisesections
-@end example
-
-@noindent (Without the @code{@@raisesections}, all the subsequent
-sections in the main file would also be lowered.)
-
-If the included file being lowered has a @code{@@top} node, you'll
-need to conditionalize its inclusion with a flag (@pxref{@code{@@set
-@@value}}).
-
-Any menus in the final result have to take the raising and lowering
-into account, so arbitrarily sprinkling @code{@@raisesections} and
-@code{@@lowersections} commands throughout the document will likely
-lead to errors (unless the menus in your document are all generated
-automatically).
-
-Repeated use of the commands continues to raise or lower the
-hierarchical level a step at a time.  An attempt to raise above
-`chapter' reproduces chapter commands; an attempt to lower below
-`subsubsection' reproduces subsubsection commands.  Also, lowered
-subsubsections and raised chapters will not work with
-@command{texi2any}'s feature of implicitly determining node pointers,
-since the menu structure cannot be represented correctly.
-
-Write each @code{@@raisesections} and @code{@@lowersections} command
-on a line of its own.
-
-
 @node Unstructured Nodes
 @nodedescription Nodes outside the main document structure.
 @section Unstructured Nodes
 
 @cindex Unstructured nodes
 All the examples of nodes in this chapter so far have used a @code{@@node}
-line followed by a structuring command (such as @code{@@chapter}).
+line followed by a sectioning command (such as @code{@@chapter}).
 
 @c @cindex Topic-oriented documentation
-However, you can also create nodes without using a structuring command.
+However, you can also create nodes without using a sectioning command.
 You may find this useful if you do not want your manual (or parts of
 a manual) to have a hierarchical structure, with chapters superior to
 sections, sections superior to sub-sections and so on.
@@ -3717,8 +3659,8 @@ sections, sections superior to sub-sections and so on.
 @c style of documentation is known as @dfn{topic-oriented documentation},
 @c notably used by the DITA and Mallard systems.
 
-To do this, follow the @code{@@node} line with one of the heading commands.
-For example:
+To do this, follow the @code{@@node} line with one of the heading
+commands.  For example:
 
 @example
 @@node Topic
@@ -3752,6 +3694,196 @@ the node when the @code{xrefautomaticsectiontitle} flag is on, so
 @samp{@@xref@{Topic@}} would produce output like ``See `All about the
 Topic@w{'}''.
 
+The following example is not based on the sectioning commands structure,
+but on the guide/topic structure, where guide nodes point to topic nodes that
+point back to the guide nodes they appear in.  (This example is loosely
+based on the Mallard format guides and topics.)
+
+@example
+@@node guide1
+@@chapter guide 1 for an easy use
+
+@@menu
+* topic1:: topic1 description
+* topic3:: topic3 description
+@@end menu
+
+@@node topic1, topic3
+@@heading Topic 1 title
+
+@@menu
+More information
+
+* guide1:: guide 1
+@@end menu
+
+@@node topic3, , topic1
+@@heading Topic 3 title
+
+@@menu
+More information
+
+* guide1:: guide 1
+* guide2:: guide 2
+@@end menu
+
+@@node topic4
+@@xrefname Topic 4 only gets a ref name, no title
+
+This is topic 4
+
+@@menu
+More information
+
+* guide2:: guide 2
+@@end menu
+
+@@node guide2
+@@chapter guide 2 for an in depth use
+
+@@menu
+* topic3:: topic3 description
+* topic4:: topic4 description
+@@end menu
+@end example
+
+When processing such a manual with @command{texi2any}, you may want to
+set @code{CHECK_NORMAL_MENU_STRUCTURE} to 0 to avoid warnings about
+the menu structure not following a tree structure.  The automatically
+generated master menu is likely to have redundant entries; you may want to
+avoid an automatically generated master menu by setting @code{FORMAT_MENU} to
+@samp{menu_no_detailmenu}.  @xref{Global Customization Variables}.
+
+
+@node Node Command Regions
+@section Using @code{@@node} Commands to Separate Regions
+
+You can use @code{@@node} lines to separate regions of the manual that
+hold sectioning commands that are not associated with a @code{@@node}.  In this
+case, sectioning commands without @code{@@node} lines are output as part of a
+``node'' beginning with the preceding @code{@@node} command.  This is relevant
+for Info, plaintext and split HTML output---the formats for which the
+boundaries between nodes play a role in the structure of the output.
+
+This is different from the default case, where sectioning commands not
+directly preceded by @code{@@node} are treated just as if such a command
+were present.  Note that the same Texinfo code can be interpreted
+according to these two possibilities for structuring.
+
+When explicit @code{@@node} lines are used to separate regions of
+the manual, you can split your manual at different levels in the chapter
+structuring hierarchy according to what you consider best for different parts
+of your manual.
+
+In the following example, the region of the @samp{Big section 1}
+node would include the associated section but also subsections.
+And the last node, @samp{Second chapter.  Smaller} contains a chapter
+with its sections, but also an @code{@@unnumbered} that is at
+the @code{@@chapter} level.
+
+@example
+@@node Top
+@@top top
+
+@@node First chapter
+@@chapter First chapter
+
+@@node Big section 1
+@@section Big section 1
+
+Section text.
+
+@@subsection Big section Subsection 1
+
+...
+
+@@subsection Big section Subsection 2
+
+@@node Big section 2
+@@section Big section 2
+
+@@node Second chapter.  Smaller
+@@chapter Second chapter
+
+@@section Second chapter sec 1
+
+Average length Section.
+
+@@section Second chapter sec 2
+
+@@unnumbered Addendum with little content
+@end example
+
+This option has an effect on the output only for formats
+using nodes for structuring: Info, HTML and plaintext.  Note that sectioning
+commands without a corresponding @code{@@node} line can be the target of
+cross-references in any case; see @ref{Cross Reference Targets}.
+
+This possibility is mainly relevant when splitting by node for HTML and
+plaintext (@pxref{HTML Splitting}).  You need to set the customization
+variable @code{AUTO_SECTION_NODE} to 0 to select this option instead of
+the default.  See @code{AUTO_SECTION_NODE} in @ref{Global Customization
+Variables} for more details.
+
+
+@node Node Descriptions
+@nodedescriptionblock
+@code{@@nodedescription} and @code{@@nodedescriptionblock}.
+@end nodedescriptionblock
+@section Node Descriptions
+
+@findex nodedescription
+You can provide a short description of the purpose of a node by using
+the @code{@@nodedescription} command following the @code{@@node} or
+sectioning command (such as @code{@@chapter} or @code{@@section}))
+beginning the node.  Such a description might elaborate on or extend
+the information in the node name itself.
+
+@findex nodedescriptionblock
+You can also use a @code{@@nodedescriptionblock} environment to
+provide a node description. This may be useful for longer descriptions.
+
+@command{texi2any} uses the content you provide with these commands
+when outputting menus for Info output format (and, optionally,
+for HTML).  @command{texi2any} uses the description after a menu
+entry for the node if it is generating the menu automatically, or
+if no description for the menu entry was provided in an explicit
+@code{@@menu} block. (@xref{Menus}).
+
+Here is an example of using these commands:
+
+@example
+@@chapter Tools
+
+This chapter is on different tools you can use.
+
+@@section Screwdrivers
+@@nodedescription Flathead and Phillips.
+
+This section is about screwdrivers.
+
+@@node Drills
+@@nodedescriptionblock
+Making holes in things with power screwdrivers, drill drivers, combi
+drills, impact drivers, hammer drills, breakers and demolition drills.
+@@end nodedescriptionblock
+@@section Drills: Making Holes
+
+This section is about drills.
+@end example
+
+In Info output, @command{texi2any} would output the @samp{Tools} node with
+a menu as follows:
+
+@example
+* Menu:
+
+* Screwdrivers::          Flathead and Phillips.
+* Drills::                Making holes in things with power
+                          screwdrivers, drill drivers, combi
+                          drills, impact drivers, hammer drills,
+                          breakers and demolition drills.
+@end example
 
 
 @node Cross References
@@ -3781,15 +3913,59 @@ cross-reference results in an hyperlink.  In DocBook, the @code{<link>}
 element is used for cross-references unless it is to another manual,
 in which case the cross-reference names that manual.
 
-The various cross-reference commands use nodes, anchors
-(@pxref{@code{@@anchor}}) or float labels (@pxref{@code{@@float}}) to define
-cross-reference locations.  When @TeX{} generates a DVI file, it records each
-cross-reference location page number and uses the page numbers in making
-references.  Thus, even if you are writing a manual that will only be printed,
-and not used online, you must nonetheless write @code{@@node} lines (or
-@code{@@anchor} anchors) in order to name the places to which you make
-cross-references.
 
+@node Cross Reference Targets
+@nodedescription Defining the target of a cross-reference.
+@section Cross-reference Targets
+
+The various cross-reference commands refer to specific locations in
+the file, known as cross-reference @dfn{targets}.  The following
+Texinfo commands create targets:
+
+@itemize @bullet
+@item A @code{@@node} command (@pxref{Nodes}).
+
+@item An @code{@@anchor} or @code{@@namedanchor} command
+(@pxref{@code{@@anchor}}).
+
+@item A @code{@@float} command, when given the optional
+second argument (@pxref{@code{@@float}}).
+
+@item A sectioning command, such as @code{@@chapter}
+(@pxref{Chapter Structuring}), if not immediately preceded by
+a @code{@@node} command.
+
+@end itemize
+
+When @TeX{} generates a DVI or PDF file, it records each
+cross-reference location page number and uses the page numbers in making
+references.  
+
+@cindex Shadow targets
+Targets created under the fourth bullet point in the above list, by
+sectioning commands, are known as @dfn{shadow targets}.  They are called
+this because these targets can be ``shadowed'' by a target created by
+another command.  For example, if a @code{@@node} and @code{@@section}
+command both create a target with a name @samp{foo}, a reference to
+the target @samp{foo} is to the location of the @code{@@node}, and not
+to that of the @code{@@section}.  In general, a cross-reference command
+cannot reference a shadow target if another target has the same name
+as it.
+
+Shadow targets do not have to be unique, unlike targets created by the
+other three classes of commands listed above.  This is because it is
+perfectly valid in a Texinfo document to have multiple sections with
+the same title (regardless of whether @code{@@node} commands are used
+with these sections or not).  However, you cannot reliably reference
+a shadow target if another shadow target has the same name: this may
+lead to the Texinfo processors issuing an error or warning.
+
+For approximately the first 40 years of Texinfo's existence, it was not
+possible to directly cross-reference a sectioning command.  For that
+reason, it is usual practice to directly precede a sectioning command
+with a @code{@@node} command.  You may wish to do this to explicitly
+provide a target name which differs from the section name.  @xref{Node
+Names} for some considerations for choosing node names.
 
 
 
@@ -3885,6 +4061,16 @@ Whitespace before and after the commas separating these arguments is
 ignored.  To include a comma in one of the arguments, use
 @code{@@comma@{@}} (@pxref{Inserting a Comma}).
 
+When outputting to Info, you cannot reliably use a colon character
+within a cross-reference label (in the second or third argument to
+one of the cross-reference commands).
+There are also problematic constructs in node or anchor names in Info
+(@pxref{Info Node Names Constraints}).  If a label or node or anchor
+name has one of these problems, @command{texi2any} issues a warning and
+uses a @dfn{quoting} mechanism in its output. (@xref{Info Format Cross
+Reference} for more details.)  This may not be parsed correctly by all
+Info-reading programs,
+
 Cross-references with one, two, three, four, and five arguments are
 described separately in following sections.
 
@@ -3915,10 +4101,6 @@ See Hurricanes, page @var{ppp} --- for the details
 
 @noindent instead of
 @w{`See Hurricanes, page @var{ppp}, --- for the details'}.
-
-@command{texi2any} warns and protect names when the text of a cross-reference
-(and node names and menu items) contains a problematic construct that could
-interfere with its parsing in Info.  @xref{Info Node Names Constraints}.
 
 
 @raisesections
@@ -4510,7 +4692,7 @@ When you delete or rename a node, it is usually a good idea to define an
 @code{@@anchor} with the old name.  That way, any links to the old node,
 whether from other Texinfo manuals or general web pages, keep working.
 Place any such anchors at the start of the node, after the @samp{@@node}
-line and any structuring or heading command line.
+line and any sectioning or heading command line.
 
 By default, links to anchors are unaffected by the
 @code{xrefautomaticsectiontitle} setting (see @ref{Three Arguments,,
@@ -8209,21 +8391,6 @@ the current page number or node name as the reference.
 An index entry consists of an indexing command at the beginning of a
 line followed, on the rest of the line, by the entry.
 
-For example, this section begins with the following five entries for
-the concept index:
-
-@example
-@@cindex Defining indexing entries
-@@cindex Index entries, defining
-@@cindex Entries for an index
-@@cindex Specifying index entries
-@@cindex Creating index entries
-@end example
-
-Each predefined index has its own indexing command---@code{@@cindex}
-for the concept index, @code{@@findex} for the function index, and so
-on, as listed in the previous section.
-
 Index entries should precede the visible material that is being
 indexed.  For instance:
 
@@ -8235,6 +8402,25 @@ Hello, there!
 @noindent Among other reasons, that way following indexing links (in
 whatever context) ends up before the material, where readers want to
 be, instead of after.
+
+Indexing commands often follow sectioning commands.  For example,
+here is the beginning of the chapter in this manual called ``Ending a
+Texinfo File''.  This shows a @code{@@node} line followed by a
+@code{@@chapter} line, and then by indexing lines.
+
+@example
+@group
+@@node Ending a File
+@@chapter Ending a Texinfo File
+@@cindex Ending a Texinfo file
+@@cindex Texinfo file ending
+@@cindex File ending
+@end group
+@end example
+
+Each predefined index has its own indexing command---@code{@@cindex}
+for the concept index, @code{@@findex} for the function index, and so
+on, as listed in the previous section.
 
 In Info, an index is usually formatted as a menu.  Try to avoid using
 a colon in index entries, as this may confuse some Info readers.
@@ -8454,8 +8640,20 @@ For example:
 @end group
 @end example
 
+@c TODO confirm that Emacs reader really needs "Index" in node names.
 The text @samp{Index} needs to appear in the name of the node containing the
-index for the index to be found by Info readers.
+index for the index to be found by some Info readers, including those from
+older Texinfo releases.
+
+@ignore
+@c We assume that the manual is for the current version of texi2any so we do
+@c not need to document what old versions of texi2any do.  Compatibility with
+@c Info readers is relevant, though.
+
+Info files generated by @command{texi2any} (in releases following 7.3 release,
+probably 2027) adds special entries for index nodes in the tag table.
+The Info reader (in the same releases) recognizes these entries.
+@end ignore
 
 If you have more than one index, we recommend placing the concept index last.
 
@@ -8472,10 +8670,15 @@ file is what is actually used to print the index.
 a traditional two-column index, with index terms and page numbers.
 
 @item
+@ignore
 When processing with @command{texi2any}, the sorting of index entries
 is affected by the following variables:
 @code{COLLATION_LANGUAGE}, @code{USE_UNICODE_COLLATION}, and
-@code{DOCUMENTLANGUAGE_COLLATION}.  @xref{Global Customization Variables}.
+@code{DOCUMENTLANGUAGE_COLLATION}.
+@end ignore
+When processing with @command{texi2any}, the sorting of index entries
+is affected by @code{USE_UNICODE_COLLATION}.
+@xref{Global Customization Variables}.
 
 @command{texi2any} is expected to sort indices in a reproducible order when
 run on the same input file with the same options.  However, the exact order
@@ -9316,19 +9519,13 @@ here.  @xref{Not Ending a Sentence}.
 @cindex Accents, inserting
 @cindex Floating accents, inserting
 
-In general, accented and other non-ASCII characters commonly used in languages
-based on the Latin alphabet can be input directly as encoded characters in
-Texinfo (@pxref{@code{@@documentencoding}}).  However, @@-commands are also
-available for some characters, in particular if a 7-bit ASCII Texinfo source is
-desired.
+Texinfo provides commands for adding accents to characters.
+They all need an argument, the character to accent, which can either be
+given in braces (@code{@@'@{e@}}), or, as a special case, without braces
+(@code{@@'e}), in which case the argument is the next character.
 
-Here is a table with the commands Texinfo provides for inserting
-floating accents.  They all need an argument, the character to accent,
-which can either be given in braces as usual (@code{@@'@{e@}}), or, as
-a special case, the braces can be omitted, in which case the argument
-is the next character (@code{@@'e}).  This is to make the source as
-convenient as possible to type and read, since accented characters are
-very common in some languages.
+(Exception: the argument to @code{@@tieaccent} must be enclosed in
+braces, since it is two characters instead of one.)
 
 If the command is alphabetic, such as @code{@@dotaccent}, then there
 must be a space between the command name and argument if braces are
@@ -9336,14 +9533,8 @@ not used.  If the command is non-alphabetic, such as @code{@@'}, then
 there must @emph{not} be a space; the argument is the very next
 character.
 
-Exception: the argument to @code{@@tieaccent} must be enclosed in
-braces (since it is two characters instead of one).
-
-In Info and plain text output, accent constructs are output as the true
-accented characters if the document encoding supports the required characters,
-unless the option @option{--disable-encoding} is given to @command{texi2any}
-(@pxref{@code{@@documentencoding}}).  ASCII transliterations are used if the
-encoded characters are not output.
+Here is a table with the commands Texinfo provides for inserting
+accents:
 
 @findex " @r{(umlaut accent)}
 @cindex Umlaut accent
@@ -9411,8 +9602,20 @@ encoded characters are not output.
 @item @t{@@v@{o@}}          @tab @v{o}          @tab caron/hacek/check accent
 @end multitable
 
+In Info and plain text output, accent constructs are output as the true
+accented characters if the document encoding supports the required characters,
+unless the option @option{--disable-encoding} is given to @command{texi2any}
+(@pxref{@code{@@documentencoding}}).  ASCII transliterations are used if the
+encoded characters are not output.
+
+In general, accented characters (and other non-ASCII characters commonly
+used in languages based on the Latin alphabet) can be input directly as
+encoded characters in Texinfo (@pxref{@code{@@documentencoding}}).
+However, you may wish to use the accent @@-commands and other character
+insertion commands to keep your Texinfo source in 7-bit ASCII.
+
 This table lists the Texinfo commands for inserting other characters
-commonly used in languages other than English.
+commonly used in languages other than English:
 
 @findex questiondown
 @cindex @questiondown{}
@@ -10293,7 +10496,7 @@ and so on.
 @cindex Math output for HTML
 @cindex HTML output @subentry math
 By default, the HTML output is only emphasized.
-@command{texi2any} provides three options for displaying properly
+@command{texi2any} provides four options for displaying properly
 formatted mathematics for HTML.  You can select these with the
 @code{HTML_MATH} variable (@pxref{HTML Customization for Math}).
 With @code{HTML_MATH} set to @samp{l2h}, @command{texi2any} attempts
@@ -10301,11 +10504,14 @@ to use the @command{latex2html} program to produce image files for
 mathematical material.  With the @samp{t4h} setting, @command{texi2any}
 attempts to use the @command{tex4ht} program.  With the @samp{mathjax}
 setting, @command{texi2any} inserts references in the output files
-to MathJax scripts to format the material.  The MathJax option
-requires JavaScript to be enabled in the browser to work.  See also
-@ref{MathJax Customization Variables}, @ref{@command{latex2html}
-Customization Variables} and @ref{@command{tex4ht} Customization
-Variables}.
+to MathJax scripts to format the material.  With the @samp{katex}
+setting, @command{texi2any} inserts references in the output files
+to KaTeX files (JavaScript and CSS) to format the material.
+The MathJax and KaTeX options
+require JavaScript to be enabled in the browser to work.  See also
+@ref{MathJax Customization Variables}, @ref{KaTeX Customization Variables},
+@ref{@command{latex2html} Customization Variables} and
+@ref{@command{tex4ht} Customization Variables}.
 
 @cindex Displayed equations
 @cindex Equations, displayed
@@ -11974,27 +12180,27 @@ In this manual, this function is listed in the Command Index under
 @chapter Internationalization
 
 @cindex Internationalization
-Many Texinfo manuals are written in English because it is often used as
-a common language in computer engineering in general, and in free software
-projects in particular.  Texinfo, however, aims to support writing in any
-language.  This area still needs work for @TeX{} to be able to support
-any language.  More generally translations for strings output in documents are
-missing for many languages and conventions for installation of manuals and
-cross-references in multilingual environments are still unclear.  (If you are
-the one helping to translate the fixed strings written to documents,
+Many Texinfo manuals are written in English.
+Texinfo, however, aims to support writing in any language.  This area
+still needs work for @TeX{} to be able to support any language.
+Additionally, translations for strings output in documents are missing
+for many languages, and conventions for installation of manuals and
+cross-references in multilingual environments are still unclear.  (If you
+are helping to translate the fixed strings written to documents,
 @pxref{Internationalization of Document Strings}.)
 
 @cindex Locale, declaring
-The current document locale is mainly determined by the main language and
+The current document locale is mainly determined by the language and
 optional country code, set by @code{@@documentlanguage}.  The document
 @dfn{script} (also called alphabet) is set by @code{@@documentscript}.
 For example the Serbian language is generally written in the Cyrillic alphabet,
-but can also be written in the Latin alphabet.  Lastly language variants that
-cannot be specified with the country code are set with
-@code{@@documentlanguagevariant}.  These variants may correspond to dialects or
-specific orthographies, among others.  @code{@@documentlanguagevariant} should
-rarely be useful for technical documentation, but is needed in Texinfo to make
-sure that all the languages can be specified.
+but can also be written in the Latin alphabet.
+
+Finally, you can use @code{@@documentlanguagevariant} to specify variants
+of a language that cannot be specified with the country code.  These
+variants may correspond to dialects or specific orthographies, among
+others.  This command may rarely be useful for technical documentation, but
+it allows you to specify the language used in a Texinfo document more exactly.
 
 For a list of the various accented and special characters that Texinfo
 supports via @@-commands, see @ref{Inserting Accents}.
@@ -12012,7 +12218,7 @@ supports via @@-commands, see @ref{Inserting Accents}.
 @cindex Document language, declaring
 
 The @code{@@documentlanguage} command declares the current document
-main language.  Write it on a line by itself, near the beginning of the file.
+language.  Write it on a line by itself, near the beginning of the file:
 
 @example
 @@documentlanguage @var{ll}[_@var{CC}]
@@ -12021,19 +12227,20 @@ main language.  Write it on a line by itself, near the beginning of the file.
 Include a two-letter (or three-letter) ISO@tie{}639 language code
 (@var{ll}) following
 the command name, optionally followed by an underscore and two-letter
-ISO@tie{}3166 country code (@var{CC}).  If you have a
-multilingual document, the intent is to be able to use this command
-multiple times, to declare each language change.
+ISO@tie{}3166 country code (@var{CC}).
 
 As with GNU Gettext (@pxref{Top,,, gettext, Gettext}), if the country
 code is omitted, the main dialect is assumed where possible.  For
 example, @code{de} is equivalent to @code{de_DE} (German as spoken in
 Germany).
 
+You can use this command multiple times in a document to declare a change
+in the language, which may be useful if you have a multilingual document.
+
 The @code{@@documentlanguagevariant} command declares additional language
-variants on top of the main language (and optional country code).  A list of
-variants can be specified.  Write it on a line by itself, after
-@code{@@documentlanguage}.
+variants on top of the argument to @code{@@documentlanguage}.  It can
+take a list of several variants, separated by commas.
+Write it on a line by itself, after @code{@@documentlanguage}:
 
 @findex documentlanguagevariant
 @cindex Language variants, declaring
@@ -12042,11 +12249,16 @@ variants can be specified.  Write it on a line by itself, after
 @@documentlanguagevariant [@var{variant1}][, @var{variant2}][, @dots{}]
 @end example
 
-Include variants (@var{variant1}, optionally @var{variant2}, @dots{})
-registered in the IANA language subtags registry, separated by commas,
-following the command name.  An empty argument unsets the language variants.
+The variants or variants listed should be listed as ``variant'' subtags
+in the
+@uref{https://www.iana.org/assignments/language-subtags-tags-extensions,
+IANA Language Subtag Registry}, as described in
+@uref{https://www.rfc-editor.org/info/rfc5646/, RFC 5646 (BCP 47)}.
+An empty argument to @code{@@documentlanguagevariant} unsets any language
+variants.
+
 Language variants should rarely be needed.  Their support also requires
-associated translations, therefore specifying variants will not often have
+associated translations; therefore, specifying variants will not often have
 a practical effect.
 
 @findex documentscript
@@ -12062,21 +12274,27 @@ itself, after @code{@@documentlanguage}.
 @@documentscript [@var{script}]
 @end example
 
-Include a script name, either a four letter ISO@tie{}15924 script code name,
-such as @samp{Latn} or a well-known alias, such as @samp{latin} or
-@samp{cyrillic} following the command name.  An empty argument unsets the
-script.
+@cindex Latin script
+@cindex Cyrillic script
+Follow the command by a script name: either a four-letter ISO@tie{}15924
+script code name, such as @samp{Latn}, or a well-known synonym, such as
+@samp{latin} or @samp{cyrillic}.  An empty argument unsets the script.
 
-Setting @code{@@documentlanguage} unsets both language variants
+Any use of @code{@@documentlanguage} resets both language variants
 and script.
 
 @cindex Document strings, translation of
 These commands change the translation of various @dfn{document strings}
 such as ``see'' in cross-references (@pxref{Cross References}),
 ``Function'' in defuns (@pxref{Definition Commands}), and so on.
+@c removed from documentation until there is a C native implementation
+@c of linguistic tailoring of index sorting
+@ignore
 Optionally, @code{@@documentlanguage} and @code{@@documentscript} may also
 affect how @command{texi2any} sorts indices (@pxref{Global Customization
-Variables}, under @code{DOCUMENTLANGUAGE_COLLATION}).  If the document language
+Variables}, under @code{DOCUMENTLANGUAGE_COLLATION}).
+@end ignore
+If the document language
 is not specified, the default English document strings are output as they are.
 
 Note that in Info output, some strings, such as ``Node:'', ``Next:'',
@@ -12125,7 +12343,7 @@ extended @TeX{}s if they are available (@pxref{Format with
 We use the IANA language subtag registry
 @url{https://www.iana.org/assignments/language-subtag-registry} to get
 the up-to-date list of ISO@tie{}639 languages, ISO@tie{}3166 country codes,
-ISO@tie{}15924 script code names and language variants names.
+ISO@tie{}15924 script code names and names of language variants.
 
 
 @node @code{@@documentencoding}
@@ -12154,12 +12372,15 @@ if your document encoding is not the default encoding.
 @end example
 
 UTF-8 should always be the best choice for the encoding.
-Texinfo still supports additional encodings, mainly for compatibility with
-older manuals@footnote{@command{texi2any} supports more encodings for Texinfo
-manuals, potentially all the encodings supported by both Perl and iconv
-(@pxref{Generic Charset Conversion,,, libc, The GNU C Library}).
-The support in output formats may be lacking, however, especially for @LaTeX{}
-output.}:
+Texinfo still supports additional encodings@footnote{An additional encoding
+may be substituted by a compatible encoding by @command{texi2any}, both in
+input and in output to follow past usage conventions and allow for more
+glyphs to be available in the output encoding.},
+mainly for compatibility with older manuals@footnote{@command{texi2any}
+supports more encodings for Texinfo manuals, potentially all the encodings
+supported by both Perl and iconv (@pxref{Generic Charset Conversion,,, libc,
+The GNU C Library}).  The support in output formats may be lacking, however,
+especially for @LaTeX{} output.}:
 
 @table @code
 @item US-ASCII
@@ -12186,10 +12407,10 @@ This was a commonly used encoding for the Ukrainian language before UTF-8.
 
 @end table
 
-For most output formats, the output encoding is set to the input encoding.
+For most output formats, the output encoding is based on the input encoding.
 For EPUB and LaTeX output, however, the input encoding is ignored and the
 output encoding is set to UTF-8.  You can set the @code{OUTPUT_ENCODING_NAME}
-customization variable to set the output encoding name to a different value,
+customization variable to base the output encoding name on a different value,
 except for EPUB.  When outputting EPUB, the @code{OUTPUT_ENCODING_NAME} value
 is ignored because the encoding is mandated by the standard.
 
@@ -15010,12 +15231,12 @@ standalone style sheets.
 @item -D @var{var}
 @itemx -D '@var{var} @var{value}'
 @opindex -D @var{var}
-Cause the Texinfo variable @var{var} to be defined.  This is
+Cause the Texinfo flag @var{var} to be defined.  This is
 equivalent to @code{@@set @var{var}} in the Texinfo file
 (@pxref{@code{@@set @@clear @@value}}).
 
 The argument to the option is always one word to the shell; if it
-contains internal whitespace, the first word is taken as the variable
+contains internal whitespace, the first word is taken as the flag
 name and the remainder as the value.  For example, @code{-D 'myvar
 someval'} is equivalent to @code{@@set myvar someval}.
 
@@ -15025,7 +15246,7 @@ Generate DocBook output (rather than Info).
 
 @item --document-language=@var{lang}
 @opindex --document-language
-Use @var{lang} as main language to translate Texinfo keywords which
+Use @var{lang} as the language to translate Texinfo keywords which
 end up in the output document.  The default is the language specified by the
 @code{@@documentlanguage} command if there is one, otherwise English
 strings are output (@pxref{Setting the language}).
@@ -15336,13 +15557,8 @@ with hierarchically structured manuals.  You should specify
 @opindex -o @var{dest}
 @c @vindex OUTFILE
 @c @vindex SUBDIR
-Specify that the output should be directed to @var{dest}.  If @var{dest}
-is @samp{-}, output goes to standard output.
-
-A value given with @option{--output} overrides any file name specified in
-a @code{@@setfilename} command found in the Texinfo source.  If neither
-@code{@@setfilename} nor this option are specified, the input file name is
-used to determine the output name.  @xref{Setting the Output File Name}.
+Specify that the output should be directed to @var{dest}.  If @var{dest} is
+@samp{-}, output goes to standard output.  @xref{Setting the Output File Name}.
 
 When generating HTML or plaintext and output is split, @var{dest} is used
 as the name for the directory into which all files are written.
@@ -15376,7 +15592,7 @@ this option overrides the value set in a Texinfo file by an
 The value of @var{indent} is interpreted as follows:
 
 @table @asis
-@item @samp{asis}
+@item @samp{asis} or @samp{-2}
 Preserve any existing indentation (or lack thereof) at the beginnings
 of paragraphs.
 
@@ -15539,7 +15755,16 @@ in input file names, but non ASCII characters in output name will create
 problems for some output formats, especially for cross-references.}.
 
 You can give the @option{-o} option to change the output file name;
-see @ref{Invoking @command{texi2any}}.
+see @ref{Invoking @command{texi2any}}.  You can also use the customization
+variables @code{OUTFILE} and/or @code{SUBDIR} to affect the name or location
+of output files; see @ref{Global Customization Variables} for details.
+
+@ignore
+OUTFILE and SUBDIR do not match up exactly with -o, as -o can set either
+variable depending on the output format (with split output, it sets SUBDIR
+instead).  We refer to the section on customization variables rather than
+going into detail about how the command-line options affect these variables.
+@end ignore
 
 If the input has a @code{@@setfilename} line (@pxref{@code{@@setfilename}}),
 the argument is the output filename for Info output.
@@ -15547,6 +15772,8 @@ When producing another output format, @command{texi2any} will replace any
 final extension with the output format-specific extension (@samp{html}
 when generating HTML, for example), or add a dot followed by the
 extension (@samp{.html} for HTML) if the given name has no extension.
+Note that a value given with @option{-o} takes priority over any file name
+specified in a @code{@@setfilename} line in the input.
 
 For split Info output, the names of the subfiles are set by appending
 @samp{-1}, @samp{-2}, @dots{}, @samp{-10}, @samp{-11}, and so on to the
@@ -15800,9 +16027,9 @@ variable with the same name (minus the leading @code{@@}):
 @@headings              @@kbdinputstyle     @@microtype
 @@novalidate            @@oddfooting        @@oddfootingmarks
 @@oddheading            @@oddheadingmarks   @@pagesizes
-@@paragraphindent       @@setfilename       @@setchapternewpage
-@@shortcontents         @@smallbook         @@summarycontents
-@@urefbreakstyle        @@xrefautomaticsectiontitle
+@@setfilename           @@setchapternewpage @@shortcontents
+@@smallbook             @@summarycontents   @@urefbreakstyle
+@@xrefautomaticsectiontitle
 @end example
 
 Setting such a customization variable to a value @samp{foo} is similar
@@ -15811,6 +16038,13 @@ though, since any side effects of parsing the Texinfo source are not
 redone.  Also, some variables do not take Texinfo code when generating
 particular formats, but an argument that is already formatted.  This
 is the case, for example, for HTML for @code{documentdescription}.
+
+@code{paragraphindent} represents the @code{@@paragraphindent} command
+(and the @option{--paragraph-indent} option).  If its value is a positive
+integer @var{n}, the effect is the same as @samp{@@paragraphindent @var{n}}.
+The value 0 represents a setting of @samp{@@paragraphindent none}.
+The value -2 represents a setting of @samp{@@paragraphindent asis}.
+(@xref{@code{@@paragraphindent}}.)
 
 Note that if @command{texi2any} is invoked to process the file with
 @TeX{} (e.g., with the @option{--pdf} option), then these customization
@@ -15985,7 +16219,25 @@ of @command{texi2any}.
 @vtable @code
 @item AUTO_SECTION_NODE
 If set, insert nodes for sectioning commands lacking a corresponding node.
-Done by default in @command{texi2any} for Info and HTML output.
+The node name is based on the section title if the section title is unique.
+For the @code{@@top} sectioning command, as an exception, the inserted node
+is always named @samp{Top}.  Done by default in @command{texi2any} for Info,
+HTML and plaintext output.  This allows you to create a node for these output
+formats using only a sectioning command.
+
+In HTML output split by node, you may wish to set this variable to
+@samp{0} to obtain finer control over output file splitting than that
+afforded by the @code{SPLIT} variable.  In this usage, you provide explicit
+@code{@@node} commands to separate the regions of the manual that should be
+placed in different output files.  In contrast to the @samp{chapter} and
+@samp{section} settings for @code{SPLIT} which apply uniformly across the
+entire manual, you can split your manual at different levels in the chapter
+structuring hierarchy according to what you consider best for different parts
+of your manual.
+
+Note that regardless of the setting of this variable, sectioning commands
+without a corresponding @code{@@node} line can still be the target of
+cross-references; see @ref{Cross Reference Targets}.
 
 @item CHECK_MISSING_MENU_ENTRY
 When a @code{@@menu} block occurs in a node, check if there is a menu
@@ -15998,6 +16250,9 @@ are not consistent with the order of node menu entries.  This is a more
 thorough structure check than that provided by
 @code{CHECK_MISSING_MENU_ENTRY}.  On by default.
 
+@c removed from documentation until there is a C native implementation
+@c of linguistic tailoring of index sorting
+@ignore
 @item COLLATION_LANGUAGE
 By default, @command{texi2any} sorts document indices according to the
 @dfn{Unicode Collation Algorithm} (defined in
@@ -16017,6 +16272,7 @@ If @code{USE_UNICODE_COLLATION} is set to @samp{0}, there is no Unicode
 collation and so no linguistic tailoring either.
 
 See also the @code{DOCUMENTLANGUAGE_COLLATION} variable, described below.
+@end ignore
 
 @item COMMAND_LINE_ENCODING
 Encoding used to decode and encode command-line arguments.  Default is based on
@@ -16064,11 +16320,15 @@ is used for the encoding of file content.
 
 The @code{OUTPUT_FILE_NAME_ENCODING} variable overrides this variable.
 
+@c removed from documentation until there is a C native implementation
+@c of linguistic tailoring of index sorting
+@ignore
 @item DOCUMENTLANGUAGE_COLLATION
 If set, try to use the language specified in a @code{@@documentlanguage}
 (and @code{@@documentscript}) directive for language-specific tailoring of
 index sorting.  See also the @code{COLLATION_LANGUAGE} variable, described
 above.  (@xref{Setting the language}.)
+@end ignore
 
 @item DUMP_STRUCTURE
 For debugging.  If set, the tree constructed upon parsing a Texinfo
@@ -16090,8 +16350,8 @@ If set to @samp{menu}, output Texinfo menus.  This is the default for
 Info.  @samp{sectiontoc} is the default setting for HTML, where instead
 of the contents of @code{@@menu} blocks being output, a list of subordinate
 sections is output in each node.  Set to @samp{menu_no_detailmenu} instead
-of @samp{menu} in HTML if you want menus but no automatically generated
-@code{@@detailmenu} in the Top node master menu.  If set to
+of @samp{menu} in HTML and Info if you want menus but no automatically
+generated @code{@@detailmenu} in the Top node master menu.  If set to
 @samp{nomenu}, do not output menus.
 
 This variable is set to @samp{nomenu} when generating DocBook, or when
@@ -16300,6 +16560,13 @@ You may find this useful for speeding up @command{texi2any} if you don't care
 about having the indices sorted correctly, especially when working on
 the draft of a manual.
 
+@item WARN_DUPLICATE_SECTION_TARGET
+If set, warn if two sectioning commands without an associated node have
+the same name if used as a target for cross-references.  (@xref{Cross
+Reference Targets}.)
+Done by default in @command{texi2any} except for Info, HTML and plaintext
+output.
+
 @end vtable
 
 
@@ -16332,13 +16599,13 @@ output quotation marks.
 @item AUTO_MENU_DESCRIPTION_ALIGN_COLUMN
 For Info output, column at which to start a menu entry description
 provided by @code{@@nodedescription} or @code{@@nodedescriptionblock}.
-Undefined by default, in which case 45% of the fill column value is used
+Set to 0 by default, in which case 45% of the fill column value is used
 (@pxref{Invoking @command{texi2any}}).
 
 @item AUTO_MENU_MAX_WIDTH
 Maximum number of columns in a menu entry line in Info when adding a
 description from @code{@@nodedescription} or @code{@@nodedescriptionblock}.
-Undefined by default, in which case 10% more than the fill column value
+Set to 0 by default, in which case 10% more than the fill column value
 is used (@pxref{Invoking @command{texi2any}}).
 
 @item CLOSE_DOUBLE_QUOTE_SYMBOL
@@ -16360,6 +16627,13 @@ into images, and reference these in the produced Info file.  This variable
 requires a working @TeX{} installation, the @samp{preview} package
 of @LaTeX{}, as well as the @command{dvipng} program.  It may be suitable
 for math-heavy documents that are unlikely to be viewed in a text terminal.
+
+The images are generated in a subdirectory of the output directory.
+The subdirectory name is derived from the base name (that is, any
+extension is removed), with @code{_info_images} appended.  For example,
+images for @file{math_manual.texi} would be output into a subdirectory
+named @samp{math_manual_info_images}.  If you copy the Info manual, you
+should copy the subdirectory and the images inside too.
 
 This feature is marked as experimental as it would require extra support
 in Info-viewing programs (currently, only the Info mode of Emacs) to
@@ -16408,9 +16682,10 @@ only.
 @vtable @code
 @item CLASS_BEGIN_USEPACKAGE
 If set, the corresponding text will replace the @LaTeX{} @code{\documentclass},
-package imports that are always output and are output right after
+package imports that are always output right after
 @code{\documentclass}, and package imports that depend on the document encoding
 setting the input and font encoding (@code{inputenc} and @code{fontenc}).
+These packages were selected as packages users may want to replace.
 
 The text replaced is along:
 @example LaTeX
@@ -16419,34 +16694,45 @@ The text replaced is along:
 \usepackage@{amsmath@}
 \usepackage[gen]@{eurosym@}
 \usepackage@{textcomp@}
-\usepackage@{graphicx@}
-\usepackage@{etoolbox@}
-\usepackage@{titleps@}
 \usepackage[utf8]@{inputenc@}
 \usepackage[T1]@{fontenc@}
 @end example
 
 @item END_USEPACKAGE
-If set, the corresponding text will replace the package imports that depend
-on the Texinfo commands used, and the last packages imports that are always
-output and output after all the other packages imports.  The last package
-imports corresponds to @samp{\usepackage[hidelinks]@{hyperref@}}.
+If set, the corresponding text will replace some package imports that
+are always output after fonts setting packages, the package imports that
+depend on the Texinfo commands used, and the last packages imports that are
+always output and output after all the other packages imports.  The last
+package imports corresponds to @samp{\usepackage[hidelinks]@{hyperref@}}.
 
 Here is an example of the corresponding text for a document with indices,
 @code{@@need}, @code{@@multitable}, definition commands, @code{@@cartouche},
 lists, and @code{@@float}:
 @example LaTeX
+% Prevents an "alt" attribute generating an error in older
+% versions of graphicx.
+\makeatletter
+\providecommand\KV@@Gin@@alt@{@}
+\makeatother
+\usepackage@{graphicx@}
+\usepackage@{etoolbox@}
+\usepackage@{titleps@}
 \usepackage@{imakeidx@}
 \usepackage@{needspace@}
 \usepackage@{array@}
 \usepackage@{embrac@}
 \usepackage@{expl3@}
 \usepackage@{tabularx@}
-\usepackage[framemethod=tikz]@{mdframed@}
+\usepackage@{tcolorbox@}
 \usepackage@{enumitem@}
 \usepackage@{float@}
 \usepackage[hidelinks]@{hyperref@}
 @end example
+
+Getting the packages list right is not easy because the generated LaTeX code
+is often tied to the choice of these packages, and packages are dynamically
+added based on the input manual features.  Therefore, setting this
+customization variable should be done with caution.
 
 @item LATEX_FLOATS_FILE_EXTENSION
 Set new floats definition file extension for @LaTeX{} output.
@@ -16833,14 +17119,19 @@ Info.)
 @nodedescription The top-level menu for all Info files.
 @subsection The Directory File @file{dir}
 
-For Info to work, the @file{info} directory must contain a file that
-serves as a top-level directory for the Info system.  By convention,
-this file is called @file{dir}.  (You can find the location of this file
-within Emacs by typing @kbd{C-h i} to enter Info and then typing
-@kbd{C-x C-f} to see the location of the @file{info} directory.)
+The @file{dir} file is a special Info file which contains the top-level directory
+for the Info system as a whole.  Usually, the Info viewers construct a
+single virtual @file{dir} file from multiple directories.  Each directory
+with Info files is intended to contain a file named @file{dir}.
 
-The @file{dir} file is itself an Info file.  It contains the top-level
-menu for all the Info files in the system.  The menu looks like
+@ignore
+By convention, this file is called @file{dir}. (You can find the location of
+this file within Emacs by typing @kbd{C-h i} to enter Info and then typing
+@kbd{C-x C-f} to see the location of the @file{info} directory.)
+@end ignore
+
+Each @file{dir} file is itself an Info file.  It should contain the top-level
+menu for all the Info files located in that directory.  The menu looks like
 this:
 
 @example
@@ -17078,7 +17369,6 @@ start at column 32, starting at zero (as in
 @code{what-cursor-position} in Emacs).  This will make it align with
 most others.  Description for individual utilities best start in
 column 48, where possible.  For more information about formatting see
-the @samp{--calign}, @samp{--align}, and @samp{--max-width} options in
 @ref{Invoking @command{install-info}}.
 
 If you use @code{@@dircategory} more than once in the Texinfo source,
@@ -17134,17 +17424,25 @@ Options:
 @opindex --add-once@r{, for @command{install-info}}
 Specifies that the entry or entries will only be put into a single section.
 
+@ignore
+@c --align and --calign are deprecated, and do nothing.
+@c Note that the meaning of these two options appears to have been swapped
+@c from the original Debian install-info.  However, they also became no-ops
+@c and were deprecated in that program too, before it was abandoned in favor
+@c of the present program.
 @item --align=@var{column}
 @opindex --align=@var{column}@r{, for @command{install-info}}
 Specifies the column that the second and subsequent lines of menu entry's
 description will be formatted to begin at.  The default for this option is
 @samp{35}.  It is used in conjunction with the @samp{--max-width} option.
 @var{column} starts counting at 1.
+@end ignore
 
 @item --append-new-sections
 @opindex --append-new-sections@r{, for @command{install-info}}
 Instead of alphabetizing new sections, place them at the end of the DIR file.
 
+@ignore
 @item --calign=@var{column}
 @opindex --calign=@var{column}@r{, for @command{install-info}}
 Specifies the column that the first line of menu entry's description will
@@ -17153,6 +17451,7 @@ used in conjunction with the @samp{--max-width} option.
 When the name of the menu entry exceeds this column, entry's description
 will start on the following line.
 @var{column} starts counting at 1.
+@end ignore
 
 @item --debug
 @opindex --debug@r{, for @command{install-info}}
@@ -17517,11 +17816,6 @@ write so-called @dfn{initialization files}, or @dfn{init files} for short, to
 modify almost every aspect of HTML output.  Initialization files
 contain code and are loaded by @option{--init-file} (@pxref{Invoking
 @command{texi2any}}).
-
-Some initialization files are maintained with Texinfo and installed
-in the default case.  For example, @file{chm.pm} produces the intermediate
-compressed HTML Help format files that can be subsequently converted to
-the CHM format.
 
 The documentation of @command{texi2any} HTML output adaptation using
 customization files is in a separate manual.  @xref{,,, texi2any_api, GNU
@@ -18945,7 +19239,7 @@ links to most GNU manuals; therefore @code{TOP_NODE_UP_URL} is best
 specified as @code{/manual/} if the manual will be installed on
 @code{www.gnu.org}.
 
-@xref{First Node} for more about the Top node pointers.
+@xref{Top Node Pointers} for more about the Top node pointers.
 
 @item images links
 @vindex IMAGE_LINK_PREFIX
@@ -19024,6 +19318,7 @@ better to use HTML Xref Configuration only.
 You can change the maximum length of a base file name
 for internal cross-references by setting @code{BASEFILENAME_LENGTH}; by
 default, the base file names are truncated to 245 characters.
+No truncation if set to 0.
 @c (@pxref{HTML Xref Link Basics}).
 
 
@@ -19048,7 +19343,7 @@ The @code{<title>} and the document description in @code{<head>}
 are based on @code{@@settitle} (@pxref{@code{@@settitle}}).
 If the manual is split, the node name is also added to this HTML title.
 Set @code{SECTION_NAME_IN_TITLE} to use the argument of the associated
-chapter structuring command instead of the node name.
+sectioning command instead of the node name.
 
 @vindex OUTPUT_ENCODING_NAME @subentry @r{for HTML}
 By default, if an input encoding is set (typically through
@@ -19341,6 +19636,18 @@ set @option{--iftex}, @code{@@tex} sections are converted to HTML, and if you
 set @option{--iflatex} @code{@@latex} sections are converted to HTML.
 
 @table @code
+@item katex
+Format mathematics in the output files using KaTeX
+(@uref{https://katex.org/}).  In each output file with math commands, insert
+references to the JavaScript file and CSS file from KaTeX, and add
+JavaScript code to format each math @@-command.  The KaTeX option requires
+JavaScript to be enabled in the browser to work.
+
+If math commands are actually processed, a JavaScript license web label is
+generated for KaTeX scripts (@pxref{JavaScript license web labels}).
+
+@xref{KaTeX Customization Variables}.
+
 @item l2h
 Use the @command{latex2html} program to produce
 image files for mathematical material.
@@ -19359,7 +19666,6 @@ a cache file to avoid redoing translation to HTML if already done.
 @xref{@command{latex2html} Customization Variables}.
 
 @item mathjax
-@anchor{MathJax scripts}
 Inserts references in the output files to MathJax scripts to format
 mathematics.  The MathJax option requires JavaScript to be enabled in the
 browser to work.
@@ -19456,10 +19762,60 @@ others' distribution systems.
 @end vtable
 
 
+@subsubsection KaTeX Customization Variables
+
+This table lists the customization variables which can be used when
+KaTeX is being used, which will be the case when @code{HTML_MATH}
+is set to @samp{katex}.
+
+@vtable @code
+@item KATEX_CONFIGURATION
+Configuration added to each of the call to the KaTeX function used to
+render math code.  This is a comma-separated list of key-value pairs to
+be included in a JavaScript hash table constant.
+By default, this is set to @samp{throwOnError: false}.
+(@code{displayMode} is always set appropriately regardless of the value
+of this variable.)
+See @uref{https://katex.org/docs/options} for the KaTeX documentation
+on available options.
+
+@item KATEX_LINKS
+@itemx KATEX_SCRIPT
+@code{KATEX_LINKS} is HTML code for a link to the KaTeX CSS file and a
+script element for the KaTeX script file.  The contents of this variable is
+output in HTML file headers only if math commands are actually processed.
+@code{KATEX_SCRIPT} is the URL of the KaTeX JavaScript file (e.g.@:
+@file{katex.js}) you are using.
+
+@command{texi2any} provides a default value for @code{KATEX_SCRIPT}.
+If @code{KATEX_SCRIPT} is set to a recognized value and you do not set
+@code{KATEX_LINKS}, @command{texi2any} bases the value of
+@code{KATEX_LINKS} on @code{KATEX_SCRIPT}.
+
+We encourage you to host the JavaScript and CSS files yourself on your
+website so that you are not dependent on others' hosting.  If you do this,
+you need to set values accordingly for both @code{KATEX_SCRIPT} and
+@code{KATEX_LINKS}.
+
+@item KATEX_SOURCE
+A URL of the full source code in its preferred form for modification,
+or instructions for obtaining such source code, for the file
+named by @code{KATEX_SCRIPT}.  `Preferred form for modification'
+means that this should not be in a `minified' form.  Used in the
+license labels page (@pxref{JavaScript license web labels}).
+
+Again, @command{texi2any} provides a default value for this variable,
+but you are encouraged to host the source code for KaTeX and its
+dependencies yourself.  This is in order to make the source code
+available reliably, and to reduce you and your users' dependence on
+others' distribution systems.
+@end vtable
+
+
 @node @command{latex2html} Customization Variables
 @subsubsection @command{latex2html} Customization Variables
 
-This table lists the customization variables which can be used when 
+This table lists the customization variables which can be used when
 @command{latex2html} is being used to convert @code{@@math},
 @code{@@displaymath}, @code{@@latex} and @code{@@tex} sections for HTML@.
 These customization variables are relevant only if @code{HTML_MATH} is set to
@@ -19561,7 +19917,8 @@ This last setting is useful if you separately maintain a single labels
 file for a larger website that includes your manual.
 
 Labels files can be generated if @code{INFO_JS_DIR} is set, or if
-@code{HTML_MATH} is set to @samp{mathjax} (@pxref{MathJax scripts}).
+@code{HTML_MATH} is set to @samp{mathjax} or @samp{katex}
+(@pxref{HTML Customization for Math}).
 
 
 @node HTML Customization Variables List
@@ -19880,8 +20237,8 @@ If set, output the program name and miscellaneous related
 information in the page footers; default false.
 
 @item SECTION_NAME_IN_TITLE
-If set,  when output is split, use the argument of the chapter
-structuring command (e.g., @code{@@chapter} or @code{@@section})
+If set, when output is split, use the argument of the
+sectioning command (e.g., @code{@@chapter} or @code{@@section})
 in the @code{<title>} instead of the argument to @code{@@node}.
 
 @item SHORT_TOC_LINK_TO_TOC
@@ -19922,7 +20279,7 @@ A URL used for Top node up references; the default is
 For overriding the Up pointer name in case @code{TOP_NODE_UP_URL} is set and
 for other formats, see @code{TOP_NODE_UP} in @ref{Customization Variables for
 Multiple Formats}.  @xref{File Names and Links Customization for HTML}.  For
-more about the Top node pointers, @pxref{First Node}.
+more about the Top node pointers, @pxref{Top Node Pointers}.
 
 @cindex @code{accesskey} @subentry customization variable for
 @item USE_ACCESSKEY
@@ -19984,6 +20341,31 @@ as the hyperlink.  If set to@tie{}0, use the node name if
 otherwise use the node name or section name depending on
 @code{USE_NODES}.  The default is @samp{undef}.
 
+@end table
+
+
+@node Installed Initialization Files
+@section Installed Initialization Files
+
+Some initialization files are installed in the default case.  These
+initialization files are not considered important enough to be part of
+@command{texi2any} and there is no commitment regarding their maintenance, but
+they should be up-to-date at the time of a release.  They can be directly
+loaded with @option{--init-file}.
+
+@table @file
+@item book.pm
+Produces an output more similar to a book than the default HTML output (which
+is already somewhat in line with a book formatting).  Initially based on
+the ScriptBasic style.
+
+@item breadcrumb_navigation.pm
+Replaces the Up direction in the navigation panel by @dfn{breadcrumb
+navigation}, which shows all the upper sectioning command titles.
+
+@item chm.pm
+Produces the intermediate compressed HTML Help format files that can be
+subsequently converted to the CHM format, for instance by @command{chmcmd}.
 @end table
 
 
@@ -20534,8 +20916,8 @@ Declare a list of language variants on top of the main language.  An empty
 argument unsets the language variants.  @xref{Setting the language}.
 
 @item @@documentscript [@var{script}]
-Declare the document script as the four letter @var{script} ISO@tie{}15924 script
-code name or well-known alias. An empty argument unsets the script.
+Declare the document script as the four-letter @var{script} ISO@tie{}15924 script
+code name or well-known synonym.  An empty argument unsets the script.
 @xref{Setting the language}.
 
 @item @@dotaccent@{@var{c}@}
@@ -21005,7 +21387,7 @@ Change page dimensions.  @xref{pagesizes}.
 
 @item @@paragraphindent @var{indent}
 Indent paragraphs by @var{indent} number of spaces (perhaps 0); preserve
-source file indentation if @var{indent} is @code{asis}.
+source file indentation if @var{indent} is @code{asis} (or @code{-2}).
 @xref{@code{@@paragraphindent}}.
 
 @item @@part @var{title}
@@ -21451,7 +21833,7 @@ implementations.
 
 By @dfn{general text} below, we mean anything except sectioning and
 other such outer-level document commands, such as @code{@@section},
-@code{@@node}, and @code{@@setfilename}.
+@code{@@part}, @code{@@node}, and @code{@@setfilename}.
 
 @code{@@c}, @code{@@comment} and @code{@@if ... @@end if} conditional
 commands may appear anywhere (except the conditionals must still be on lines by
@@ -22009,7 +22391,6 @@ Texts.  A copy of the license is included in the section entitled
 
 This manual is for GNU Sample (version @value{VERSION}, @value{UPDATED}).
 
-@node Invoking sample
 @chapter Invoking sample
 
 @pindex sample
@@ -22019,12 +22400,10 @@ This is a sample manual.  There is no sample program to
 invoke, but if there were, you could see its basic usage
 and command line options here.
 
-@node GNU Free Documentation License
 @appendix GNU Free Documentation License
 
 @include fdl.texi
 
-@node Index
 @unnumbered Index
 
 @printindex cp
@@ -22563,14 +22942,14 @@ region or in a whole Texinfo file.
 
 The updating commands work only with conventional Texinfo files, which
 are structured hierarchically like books.  In such files, a line with a
-structuring command must follow closely after each @code{@@node} line,
+sectioning command must follow closely after each @code{@@node} line,
 except for the `Top' @code{@@node} line.
 
-You can write the structuring command on the line that follows
+You can write the sectioning command on the line that follows
 immediately after an @code{@@node} line or else on the line that
 follows after a single @code{@@comment} line or a single
 @code{@@ifinfo} line.  You cannot interpose more than one line between
-the @code{@@node} line and the structuring command line; and you may
+the @code{@@node} line and the sectioning command line; and you may
 interpose only a @code{@@comment} line or an @code{@@ifinfo} line.
 
 Commands which work on a whole buffer require that the `Top' node be
@@ -22729,11 +23108,11 @@ number of levels at one time---for example, from a subsection to a
 chapter.
 
 Each @code{@@node} line, with the exception of the line for the `Top'
-node, must be followed by a line with a structuring command such as
+node, must be followed by a line with a sectioning command such as
 @code{@@chapter}, @code{@@section}, or
 @code{@@unnumberedsubsec}.
 
-Each @code{@@node} line/structuring-command line combination
+Each @code{@@node} line/sectioning-command line combination
 must look either like this:
 
 @example
@@ -24527,6 +24906,7 @@ The indentation is according to the value of @var{indent}:
 
 @table @asis
 @item @code{asis}
+@itemx -2
 Do not change the existing indentation (not implemented in printed
 output).
 
@@ -25007,32 +25387,50 @@ giving up immediately if the position is not exactly at a node beginning.
 Tag Table:
 (<lparen>Indirect<rparen>)?
 (Node|Ref): <nodeid>^?<bytepos>
+(Ref: ^H)?Index: <indexname>^?<bytepos>
 <separator>
 End Tag Table
 @end example
 
 The @samp{(Indirect)} line appears in the case of split output only.
 
-The tag table specifies the starting byte position of each node and anchor
-in the file.  In the case of split output, it is only written in the main
-output file.
+The tag table specifies the starting byte position of each node, anchor
+and printed index in the file.  In the case of split output, it is only
+written in the main output file.
 
-Each line defines an identifier as either an anchor or a node, as
+Each line with @samp{Ref} or @samp{Node} defines an identifier as either
+an anchor or a node, as
 specified.  For example, @samp{Node: Top^?1647} says that the node named
 @samp{Top} starts at byte 1647 while @samp{Ref: Overview-Footnote-1^?30045}
 says that the anchor named @samp{Overview-Footnote-1} starts at byte 30045.
 It is an error to define the same identifier both ways.  
+
+Each line with @samp{Index} or @samp{Ref: ^HIndex} specifies the location
+of a printed index.  For example, @samp{Index: cp^?3256} says that the
+marker of the index named @samp{cp} starts at byte 3256.  @samp{Ref: ^H}
+needs to be prepended to @samp{Index} for standalone Info readers released
+before 2025, which stop reading the Tag table for tags different
+from @samp{Ref} and @samp{Node}.
 
 In the case of nonsplit output, the byte positions simply refer to the
 location in the output file.  In the case of split output, the byte
 positions refer to an imaginary file created by concatenating all the
 split files (but not the top-level file).  See the previous section.
 
+If there is no printed index at all in an Info file, an @samp{Index: _^?0}
+or @samp{Ref: ^HIndex: _^?0} entry may be output at the beginning of the
+Tag table.  The name @samp{_} has been chosen such that it cannot be
+an index name and it is not possible for an index to be at byte 0.
+This tag does not lead to any printed index, but should trigger Info
+readers to assume that explicit Index markers are present.
+
+
 Here is an example:
 
 @example
 ^_
 Tag Table:
+Ref: ^HIndex: _^?0
 Node: Top^?89
 Node: Ch1^?292
 ^_
@@ -25042,7 +25440,9 @@ End Tag Table
 @noindent
 This specifies a manual with two nodes, `Top' and `Ch1', at byte
 positions 89 and 292 respectively.  Because the @samp{(Indirect)} line
-is not present, the manual is not split.
+is not present, the manual is not split.  The special index tag output when
+there is no printed index in the Info file is present, which should only
+happen for a manual without printed indices.
 
 Preamble sections or other non-node sections of files do not have a tag
 table entry.
@@ -25073,9 +25473,9 @@ End:
 @ref{@code{@@documentlanguage}}. @samp{<script>} document script
 correspond to @code{@@documentscript} in Texinfo. The language variants
 are separated by @samp{-}.   @xref{Setting the language}.
-Only one language, script and variants list can be specified
-in the local variables section even if the corresponding commands such as
-@code{@@documentlanguage} occurs several times in a Texinfo document.
+Only one language, script and list of variants can be specified
+in the local variables section, even if the corresponding commands such as
+@code{@@documentlanguage} occur several times in a Texinfo document.
 
 
 @node Info Format Regular Nodes
@@ -25095,18 +25495,28 @@ File: <fn>, Node: <id1>, (Next: <id2>, )? (Prev: <id3>, )? Up: <id4>
 
 @noindent
 At least one space or tab must be present after each colon and comma,
-but any number of spaces are ignored.  The @t{<id>} node identifiers have
-following format:
+but any number of spaces are ignored.  The @t{<id>} node identifiers and
+@t{<fn>} have the following syntax:
 
 @example
-   <id> = (<lparen><infofile><rparen>)?<node-spec>?
+   <id> = <node id>
+   <node id> = (<lparen><infofile><rparen>)?<node-spec>?
    <node-spec> = <nodename> | <del><nodename><del>
    <del> = ^?
+
+   <fn> = <filename> | <del><filename><del>
 @end example
 
-This @t{<node>} defines @t{<id1>} in file @t{<fn>}, which is typically
-either @samp{manualname} or @samp{manualname.info}.  No parenthesized
-@t{<infofile>} component may appear within @t{<id1>}.
+This @t{<node>} defines node @t{<node id1>} in this Info manual.
+The @t{<infofile>} component is the name of the manual being referenced,
+if an external manual is referenced.
+No @t{<infofile>} component may appear within @t{<node id1>}.
+
+@t{<filename>} is typically either @samp{manualname} or
+@samp{manualname.info}, the file name of the Info file (or main Info
+file in the case of a split manual).  The file name @t{<filename>}
+may be useful to readers so they can see what Info manual they are
+currently in.
 
 Each of the identifiers after @code{Next}, @code{Prev} and @code{Up}
 refer to nodes or anchors within a file.  These pointers normally
@@ -25128,6 +25538,11 @@ characters (@samp{CTRL-?}, character number 127).  @command{makeinfo} adds
 these characters when needed in the default case.  Note that not all Info
 readers recognize this syntax.  @xref{Info Node Names Constraints}.
 
+On the node line, the @t{<nodename>} should be surrounded with a pair of
+@t{<del>} characters if it contains
+a comma, or if there is a leading parenthesis in the @t{<nodename>}.
+The @t{<filename>} should be quoted if it contains a comma.
+
 The @t{<general text>} of the node can include the special constructs
 described next.
 
@@ -25144,18 +25559,48 @@ places no restrictions on their location.
     <menu> =
 * Menu:
 (<menu entry> | <menu comment>)*
+
+    <menu entry> =
+  * <node id>:: <menu entry description>?
+| * <label>:<node id>(,|^I|. ) <menu entry description>?
+
+    <label> = <label text> | <del><label text><del>
 @end example
 
 The parts of a @t{<menu entry>} are also described in @ref{Menu
-Parts}.  They have the same syntax as cross-references, with a leading @samp{*}
-instead of @samp{* (N|n)ote} (@pxref{Info Format Cross Reference}).  Indices
-extend the menu format to specify the destination line; @pxref{Info Format
-Printindex}.
+Parts}.  The optional @t{<menu entry description>} can span more
+than one line but cannot contain a blank line.  @samp{^I} is the tab
+character.  The @t{<node id>} refers to a node or anchor, in the same way as a
+reference in the node information line does (@pxref{Info Format Regular
+Nodes}).  In particular, the @t{<node id>} can contain an optional
+parenthesized @t{<infofile>} for the name of the manual being referenced.
+
+The @t{<menu entry>} should start at the beginning of a line and be on
+the line except for the optional menu entry description, while
+cross-references can appear within flowing text and contain end of lines.
+The syntax used to specify the node and label are similar, with a
+leading @samp{*} instead of @samp{* (N|n)ote} and only slightly different
+characters after a node when there is a label (@pxref{Info Format Cross
+Reference}).  Indices extend the menu format to specify the destination line;
+@pxref{Info Format Printindex}.
 
 A @t{<menu comment>} is any line not beginning with @samp{*} that
 appears either at the beginning of the menu or is separated from a
 menu entry by one or more blank lines.  These comments are intended to
 be displayed as part of the menu, as-is (@pxref{Writing a Menu}).
+
+The @t{<nodename>} in @t{<node id>} should be surrounded with a pair of
+@t{<del>} characters if it starts with a parenthesis both with and
+without a @t{<label>}.  If there is no @t{<label>}, the @t{<nodename>} should
+be quoted if it contains a colon character (@t{:}).  If there is a @t{<label>},
+the @t{<nodename>} should be quoted if it contains a comma, a dot or a tab
+(@t{^I}) character.
+
+A dot not followed by a space does not end a node name in a menu entry, so it
+could have been possible to quote only for a dot followed by a space,
+@samp{.}, but to simplify the Info readers implementation, @t{<nodename>}
+should be quoted there is a @t{<label>} and the node contains a dot in
+any context.
 
 
 @node Info Format Image
@@ -25246,7 +25691,7 @@ the entries occurs in the text:
 
 @example
     <index entry> =
-* <entry text>: <node-spec>. <line-spec>
+* <entry text>: <node id>. <line-spec>
 
     <line-spec> =
 <lparen>line <lineno><rparen>
@@ -25254,13 +25699,24 @@ the entries occurs in the text:
 
 @noindent
 
-The initial part, @samp{<entry text>: <entry node>.}, should be on a
-single line.  The @t{<entry text>} is the index term.
+The initial part, @samp{<entry text>: <node id>.}, should be on a
+single line.  The @t{<entry text>} is the index term.  The @t{<node id>}
+cannot contain the name of a manual being referenced since all the
+nodes referenced in the indices are in the current Info manual.
 
 Even though @t{<entry text>} is followed by a colon, it may itself
 contain colons, so Info readers should try to include as much of the
 line as possible in the @t{<entry text>}.  (However, @t{<entry text>}
-may not contain the @code{DEL} characters that may occur in @t{<node-spec>}.)
+may not contain the @code{DEL} characters that may occur in @t{<node id>}.)
+
+The @t{<nodename>} in @t{<node id>} should be surrounded with a pair of
+@t{<del>} characters if it contains
+a comma, a dot or a tab (@t{^I}) character, or if there is a leading
+parenthesis in the @t{<nodename>} as in a menu entry with a label.  In
+addition, if the @t{<nodename>} contains a colon character (@t{:}), it should
+be quoted such that the Info readers know that it is part of the node and not
+of the index entry text.
+
 
 @t{<lineno>} is an unsigned integer, given relative to the start
 of the @t{<entry node>}.  An optional line break may occur before
@@ -25288,11 +25744,9 @@ A general cross-reference in Info format has one of the following two forms:
 
 @example
     <cross-reference> =
-  * (N|n)ote <id>::
-@c| * (N|n)ote <label>:<id>(.|,)?
-| * (N|n)ote <label>:<id>(.|,)
+  * (N|n)ote <node id>::
+| * (N|n)ote <label>:<node id>(.|,)
 
-    <id> = (<lparen><infofile><rparen>)?<node-spec>?
     <label> = <label text> | <del><label text><del>
 @end example
 
@@ -25303,23 +25757,29 @@ such as the one in Emacs, can display @samp{*Note} and @samp{*note} as
 @samp{See} and @samp{see} respectively.) In both cases, @t{<label
 text>} is descriptive text.
 
-In both forms the @t{<id>} refers to a node or anchor, in the same way
+In both forms the @t{<node id>} refers to a node or anchor, in the same way
 as a reference in the node information line does (@pxref{Info Format
 Regular Nodes}).  The optional parenthesized @samp{<infofile>} is the
 name of the manual being referenced, and @t{<node-spec>} gives the
 node or anchor within that manual.
 
 The second form has a descriptive label.  A cross-reference in this form
-should usually be terminated with a comma or period, to make it
-feasible to find the end of the @t{<id>}.
+should be terminated with a comma or period to make it feasible to find
+the end of the @t{<node id>}.
 
-If @t{<label>} contains a colon character (@t{:}), it should be
+If @t{<label text>} contains a colon character (@t{:}), it should be
 surrounded with a pair of @t{<del>} characters.
-Likewise, quoting characters may be used for the node
-name if it contains problematic characters;
-then a terminating comma or period is not needed.
-As stated earlier, this quoting mechanism is not supported in all
-Info-reading programs.
+Likewise, quoting characters should be used for the node
+if there is a leading parenthesis in the @t{<nodename>}.  If there
+is no @t{<label>} the node should be quoted if there is a colon
+character (@t{:}).  If there is a label, the node should be quoted
+if it contains a comma or a dot.
+(If the node is quoted, a terminating comma or period is not strictly needed
+as the @t{<del>} bytes delimit the node name, but some Info readers
+may depend on such a terminator being present.)
+
+As stated earlier, the quoting mechanism with @t{<del>} is not supported
+in all Info-reading programs.
 
 The format does not prescribe how to find other manuals to resolve
 such references.
