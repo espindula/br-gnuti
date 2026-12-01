@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-10-08 20:31-0300\n"
-"PO-Revision-Date: 2026-11-30 15:45-0300\n"
+"PO-Revision-Date: 2026-12-01 10:53-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -46968,6 +46968,13 @@ msgid ""
 "info-stnd, Stand-alone GNU Info}) or @env{MANPATH} used by the @command{man} "
 "program."
 msgstr ""
+"O valor do atributo @code{data-manual} poderia ser usado por um programa de "
+"navegação de ajuda para procurar o manual no computador do(a) usante, em "
+"vez de usar o alvo em @code{href}. Isso permitiria que manuais fossem "
+"instalados em vários locais e que um caminho de pesquisa fosse usado, "
+"semelhante a @env{INFOPATH} no programa @command{info} (@pxref{Invocando "
+"Info,,, info-stnd, GNU Info Independente}) ou @env{MANPATH} usado pelo "
+"programa @command{man}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17663
@@ -46977,6 +46984,10 @@ msgid ""
 "@samp{#What-information-is-listed} or if we need a file name from a "
 "reference to a manual split by node.)"
 msgstr ""
+"O nome do nó (ou nome da âncora) vem do final do endereço no valor de "
+"@code{href}. (@strong{FIXME:} verificar se nós deveríamos usar o fragmento "
+"@samp{#What-information-is-listed} ou se nós precisamos de um nome de "
+"arquivo proveniente de uma referência para uma divisão de manual por nó)."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17669
@@ -46985,6 +46996,9 @@ msgid ""
 "links to the nodes containing indices are annotated with the @code{rel} "
 "attribute.  For example:"
 msgstr ""
+"No sumário principal (no nó @samp{Topo} no @code{index.html}), linques "
+"para os nós contendo índices são anotados com o atributo @code{rel}.  Por "
+"exemplo:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:17676
@@ -46996,6 +47010,11 @@ msgid ""
 "Appendix H Index of Command Line Options\n"
 "</a>\n"
 msgstr ""
+"<a id=\"toc-Índice-das-Opções-Linha-Comando-1\"\n"
+"   href=\"#Índice-das-Opções-Linha-Comando\"\n"
+"   rel=\"index\">\n"
+"Anexo H Índice-das-Opções-Linha-Comando\n"
+"</a>\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17680
@@ -47003,6 +47022,8 @@ msgid ""
 "The table of contents is contained with a @code{<div>} element with a "
 "@code{class} attribute equal to @samp{contents}."
 msgstr ""
+"O sumário está contido com um elemento @code{<div>} com um atributo "
+"@code{class} igual a @samp{conteúdo}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17683
@@ -47010,12 +47031,16 @@ msgid ""
 "This aids in identifying index nodes, which can be used to provide an index "
 "search function to users."
 msgstr ""
+"Isso ajuda na identificação de nós de índice, os quais podem ser usados "
+"para fornecer uma função de pesquisa de índice para usantes."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17685
 msgid ""
 "(@strong{FIXME:} @file{info.js} doesn't seem to check @code{rel} attribute?)"
 msgstr ""
+"(@strong{FIXME:} @file{info.js} não parece verificar o atributo @code{rel} "
+"attribute?)"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17689
@@ -47024,6 +47049,9 @@ msgid ""
 "inside an element with a class of @samp{printindex-index-entry}.  For "
 "example:"
 msgstr ""
+"Dentro de cada nó de índice, cada entrada de índice ocorre como um "
+"elemento @code{<a>} dentro de um elemento com uma classe de "
+"@samp{printindex-index-entry}. Por exemplo:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:17696
@@ -47035,6 +47063,11 @@ msgid ""
 "</a>\n"
 "</td>\n"
 msgstr ""
+"<td class=\"printindex-index-entry\">\n"
+"<a href=\"Papel-A4.html#index-A4-paper_002c-printing-on\">\n"
+"Papel A4, imprimindo em\n"
+"</a>\n"
+"</td>\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17705
@@ -47047,6 +47080,14 @@ msgid ""
 "followed by a tertiary entry.  In this example, only the tertiary entry has "
 "a link:"
 msgstr ""
+"As entradas secundária ou terciária de índice aparecem como elementos "
+"@code{<a>} dentro de um elemento com a classe "
+"@samp{printindex-index-subentry-level-1} ou "
+"@samp{printindex-index-subentry-level-2} respectivamente. Essas ocorrem "
+"depois de uma entrada para a entrada superior ou outras subentradas no mesmo "
+"nível. Por exemplo, o seguinte mostra uma entrada primária, seguida por "
+"uma entrada secundária, seguida por uma entrada terciária. Neste exemplo, "
+"somente a entrada terciária possui um linque:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:17711
@@ -47058,6 +47099,11 @@ msgid ""
 "  </td>\n"
 "\n"
 msgstr ""
+"<tr>\n"
+"  <td class=\"printindex-index-entry\">\n"
+"  asterisk (<code class=\"code\">*?</code>)\n"
+"  </td>\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:17714
@@ -47068,6 +47114,9 @@ msgid ""
 "</tr>\n"
 "\n"
 msgstr ""
+"  <td></td>\n"
+"</tr>\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:17719
@@ -47079,6 +47128,11 @@ msgid ""
 "  </td>\n"
 "\n"
 msgstr ""
+"<tr>\n"
+"  <td class=\"printindex-index-entry index-entry-level-1\">\n"
+"  <code class=\"code\">*?</code> operator\n"
+"  </td>\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:17729
@@ -47094,6 +47148,15 @@ msgid ""
 "  </td>\n"
 "\n"
 msgstr ""
+"<tr>\n"
+"  <td class=\"printindex-index-entry index-entry-level-2\">\n"
+"  <a "
+"href=\"Regexp-Operator-Details.html#index-asterisk-_0028_002a_003f_0029-_002a_003f-operator-as-regexp-operator\">"
+"\n"
+"  as regexp operator\n"
+"  </a>\n"
+"  </td>\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:17736
@@ -47106,11 +47169,19 @@ msgid ""
 "  </td>\n"
 "</tr>\n"
 msgstr ""
+"  <td class=\"printindex-index-section\">\n"
+"  <a href=\"Regexp-Operator-Details.html\">\n"
+"  Regexp Operator Details\n"
+"  </a>\n"
+"  </td>\n"
+"</tr>\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17739
 msgid "(@strong{FIXME:} use shorter examples that fit in the page width)"
 msgstr ""
+"(@strong{FIXME:} usar exemplos mais curtos que se encaixem na largura da "
+"página)"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17743
@@ -47118,6 +47189,9 @@ msgid ""
 "The index @code{<a>} links are to the output file and anchor (with a name "
 "beginning with @samp{index-}) containing the target of the index entry."
 msgstr ""
+"Os linques do índice @code{<a>} são para o arquivo de saída e a âncora "
+"(com um nome começando com @samp{index-}) contendo o alvo da entrada do "
+"índice."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17746
@@ -47125,6 +47199,8 @@ msgid ""
 "(@strong{FIXME:} check since what version of Texinfo these classes have been "
 "used.)"
 msgstr ""
+"(@strong{FIXME:} verificar desde qual versão do Texinfo essas classes tem "
+"sido usadas)."
 
 #. type: section
 #: texinfo/phase_1/upstream/texinfo.texi:17751
@@ -51644,6 +51720,11 @@ msgid ""
 "the destination directory or the destination file is older than the source "
 "file."
 msgstr ""
+"Se você configurar @code{HTML_COPY_IMAGES} como 1, @command{texi2any} "
+"deveria copiar qualquer arquivo de imagem que não comece com @samp{.} nem "
+"@samp{..} e que não seja um nome absoluto de arquivo para o diretório da "
+"saída gerada HTML, se não existir tal arquivo no diretório de destino ou "
+"se o arquivo de destino for mais antigo que o arquivo fonte."
 
 #. type: subsection
 #: texinfo/phase_1/upstream/texinfo.texi:19330
@@ -52641,7 +52722,7 @@ msgstr ""
 #: texinfo/phase_1/upstream/texinfo.texi:19731
 #, no-wrap
 msgid "HTML_COPY_IMAGES"
-msgstr ""
+msgstr "HTML_COPY_IMAGES"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:19736
@@ -52651,6 +52732,10 @@ msgid ""
 "such file in the destination directory or the destination file is older than "
 "the source file."
 msgstr ""
+"Se configurada, copiar arquivos de imagem que não comecem com @samp{.} nem "
+"@samp{..} e que não seja um nome absoluto de arquivo para o diretório da "
+"saída gerada HTML, se não existir tal arquivo no diretório de destino ou "
+"se o arquivo de destino for mais antigo que o arquivo fonte."
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:19746
@@ -55029,6 +55114,9 @@ msgid ""
 "Declare a list of language variants on top of the main language.  An empty "
 "argument unsets the language variants.  @xref{Setting the language}."
 msgstr ""
+"Declarar uma lista de variantes de idioma no topo do idioma principal. Um "
+"argumento vazio desconfigura as variantes de idioma. @xref{Configurando o "
+"idioma}."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:20536
@@ -55043,6 +55131,9 @@ msgid ""
 "script code name or well-known alias. An empty argument unsets the script.  "
 "@xref{Setting the language}."
 msgstr ""
+"Declarar o script do documento como o nome de código do script @var{script} "
+"ISO@tie{}15924 de quatro letras ou um apelido bem conhecido. Um argumento "
+"vazio desconfigura o script. @xref{Configurando o idioma}."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:20541
