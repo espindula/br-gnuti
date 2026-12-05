@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-01 10:53-0300\n"
+"PO-Revision-Date: 2026-12-05 17:59-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -1640,15 +1640,6 @@ msgstr "Futuro das implementações do Texinfo"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:598
-#, fuzzy
-#| msgid ""
-#| "At the time, the new Perl program was much slower than the old C "
-#| "program.  Since then, the parser, part of the Info converter and the HTML "
-#| "converter as a whole have been translated to C, leading to important "
-#| "gains in speed compared to the pure Perl implementation of "
-#| "@command{texi2any}.  The main program has also been translated to C.  The "
-#| "@command{texi2any} C implementation embeds a Perl interpreter for the "
-#| "parts that require Perl."
 msgid ""
 "At the time, the new Perl program was much slower than the old C program.  "
 "Since then, the parser and the Info, plaintext and HTML converters have been "
@@ -1656,14 +1647,7 @@ msgid ""
 "Perl implementation of @command{texi2any}.  The main program has also been "
 "translated to C.  The @command{texi2any} C implementation embeds a Perl "
 "interpreter for the parts that require Perl."
-msgstr ""
-"Na época, o novo programa Perl era muito mais lento que o antigo programa C. "
-"Desde então, o analisador, parte do conversor Info e o conversor HTML como "
-"um todo foram traduzidos para C, levando a importantes ganhos de velocidade "
-"comparado com a implementação Perl pura do @command{texi2any}. O programa "
-"principal também foi traduzido para C. A implementação C do "
-"@command{texi2any} embute um interpretador Perl para as partes que exigem "
-"Perl."
+msgstr "Na época, o novo programa Perl era muito mais lento que o antigo programa C. Desde então, o analisador e os conversores Info, texto simples e HTML foram traduzidos para C, conduzindo a importantes ganhos de velocidade comparado com a implementação Perl pura do @command{texi2any}. O programa principal também foi traduzido para C. A implementação C do @command{texi2any} embute um interpretador Perl para as partes que exigem Perl."
 
 #. type: section
 #: texinfo/phase_1/upstream/texinfo.texi:600
@@ -2552,18 +2536,11 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:916
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Top\n"
-#| "@@top GNU Sample\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@top GNU Sample\n"
 "\n"
-msgstr ""
-"@@node Top\n"
-"@@top GNU Sample\n"
-"\n"
+msgstr "@@top Amostra GNU\n\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:919
@@ -2579,20 +2556,14 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:922
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node First Chapter\n"
-#| "@@nodedescription The first chapter is the only chapter in this sample.\n"
-#| "@@chapter First Chapter\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@chapter First Chapter\n"
 "@@nodedescription The first chapter is the only chapter in this sample.\n"
 "\n"
 msgstr ""
-"@@node Primeiro Capítulo\n"
-"@@nodedescription O primeiro capítulo é o único capítulo nesta amostra.\n"
 "@@chapter Primeiro Capítulo\n"
+"@@nodedescription O primeiro capítulo é o único capítulo nesta amostra.\n"
 "\n"
 
 #. type: group
@@ -2651,12 +2622,11 @@ msgstr ""
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:941
 #: texinfo/phase_1/upstream/texinfo.texi:2202
-#, fuzzy, no-wrap
-#| msgid "@@section This is a section\n"
+#, no-wrap
 msgid ""
 "@@section First Section\n"
 "\n"
-msgstr "@@section Isto é uma seção\n"
+msgstr "@@section Primeira Seção\n\n"
 
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:943
@@ -2672,18 +2642,11 @@ msgstr ""
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:946
 #: texinfo/phase_1/upstream/texinfo.texi:2207
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Second Section\n"
-#| "@@section Second Section\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@section Second Section\n"
 "\n"
-msgstr ""
-"@@node Segunda Seção\n"
-"@@section Segunda Seção\n"
-"\n"
+msgstr "@@section Segunda Seção\n\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:948
@@ -2697,20 +2660,14 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:952
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Index\n"
-#| "@@nodedescription Complete Index\n"
-#| "@@unnumbered Index\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@unnumbered Index\n"
 "@@nodedescription Complete Index\n"
 "\n"
 msgstr ""
-"@@node Index\n"
-"@@nodedescription Complete Index\n"
-"@@unnumbered Index\n"
+"@@unnumbered Índice\n"
+"@@nodedescription Índice Completo\n"
 "\n"
 
 #. type: example
@@ -4317,24 +4274,12 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1586
-#, fuzzy
-#| msgid ""
-#| "Write the @code{@@title}, @code{@@subtitle}, or @code{@@author} commands "
-#| "at the beginning of a line followed by the title, subtitle, or author.  "
-#| "The @code{@@author} command may be used for a quotation in an "
-#| "@code{@@quotation} block (@pxref{@code{@@quotation}}); except for that, "
-#| "it is an error to use any of these commands outside of @code{@@titlepage}."
 msgid ""
 "The @code{@@author} command may be used for a quotation in an "
 "@code{@@quotation} block (@pxref{@code{@@quotation}}); except for that, it "
 "is an error to use any of these commands outside of @code{@@documentinfo} "
 "(or @code{@@titlepage})."
-msgstr ""
-"Escreva os comandos @code{@@title}, @code{@@subtitle}, ou @code{@@author} no "
-"início de uma linha seguido pelo título, subtítulo, ou autor. O comando "
-"@code{@@author} pode ser usado para uma citação em um bloco "
-"@code{@@quotation} (veja-se @ref{@code{@@quotation}}); exceto para isso, é "
-"um erro usar quaisquer desses comandos fora de @code{@@titlepage}."
+msgstr "O comando @code{@@author} pode ser usado para uma citação em um bloco @code{@@quotation} (@pxref{@code{@@quotation}}); exceto para isso, é um erro usar quaisquer desses comandos fora de @code{@@documentinfo} (ou de @code{@@titlepage})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1594
@@ -4789,18 +4734,10 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1765
-#, fuzzy
-#| msgid ""
-#| "Write an @code{@@appendix} or @code{@@unnumbered} command at the "
-#| "beginning of a line and follow it on the same line by the title, just as "
-#| "with @code{@@chapter}."
 msgid ""
 "Write the @code{@@title}, @code{@@subtitle}, or @code{@@author} commands at "
 "the beginning of a line followed by the title, subtitle, or author."
-msgstr ""
-"Escreva um comando @code{@@appendix} ou @code{@@unnumbered} no início de uma "
-"linha e siga-o, na mesma linha, pelo título, exatamente como com "
-"@code{@@chapter}."
+msgstr "Escreva os comandos @code{@@title}, @code{@@subtitle} ou @code{@@author} no início de uma linha seguidos pelo título, subtítulo ou autor(a)."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1771
@@ -4911,25 +4848,13 @@ msgstr "sp @r{(espaçamento entre linhas da página de título)}"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1814
-#, fuzzy
-#| msgid ""
-#| "Texinfo also provides a second method for creating a title page, using "
-#| "typesetting commands that are not to be used in the main text.  This "
-#| "method uses the @code{@@titlefont}, @code{@@sp}, and @code{@@center} "
-#| "commands to generate a title page in which the words on the page are "
-#| "centered."
 msgid ""
 "Texinfo also provides a second method for creating a title page with "
 "@code{@@titlepage}, using typesetting commands that are not to be used in "
 "the main text.  This method uses the @code{@@titlefont}, @code{@@sp}, and "
 "@code{@@center} commands to generate a title page in which the words on the "
 "page are centered."
-msgstr ""
-"O Texinfo também fornece um segundo método para criar uma página de título, "
-"usando comandos de tipografia que não são usados no texto principal. Esse "
-"método usa os comandos @code{@@titlefont}, @code{@@sp} e @code{@@center} "
-"para gerar uma página de título na qual as palavras na página ficam "
-"centralizadas."
+msgstr "O Texinfo também fornece um segundo método para se criar uma página de título com @code{@@titlepage}, usando-se comandos de tipografia que não são para serem usados no texto principal. Esse método usa os comandos @code{@@titlefont}, @code{@@sp} e @code{@@center} para gerar uma página de título na qual as palavras na página ficam centralizadas."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1818
@@ -5240,25 +5165,13 @@ msgstr "shortcontents"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1942
-#, fuzzy
-#| msgid ""
-#| "The @code{@@chapter}, @code{@@section}, and other structuring commands "
-#| "(@pxref{Chapter Structuring}) supply the information to make up a table "
-#| "of contents, but they do not cause an actual table to appear in the "
-#| "manual.  To do this, you must use the @code{@@contents} and/or "
-#| "@code{@@summarycontents} command(s)."
 msgid ""
 "The @code{@@chapter}, @code{@@section}, and other sectioning commands "
 "(@pxref{Chapter Structuring}) supply the information to make up a table of "
 "contents, but they do not cause an actual table to appear in the manual.  To "
 "do this, you must use the @code{@@contents} and/or @code{@@summarycontents} "
 "command(s)."
-msgstr ""
-"@code{@@chapter}, @code{@@section}, e outros comandos de estruturamento "
-"(veja-se @ref{Estruturamento de Capítulo}) fornecem a informação para "
-"produzir um sumário, porém eles não fazem com que uma tabela real apareça no "
-"manual. Para fazer isso, você deve necessariamente usar o(s) comando(s) "
-"@code{@@contents} e (ou) @code{@@summarycontents}."
+msgstr "O @code{@@chapter}, @code{@@section}, e outros comandos de seccionamento (@pxref{Estruturamento de Capítulo}) fornecem a informação para produzir um sumário, porém eles não fazem com que uma tabela real apareça no manual. Para fazer isso, você deve necessariamente usar o(s) comando(s) @code{@@contents} e (ou) @code{@@summarycontents}."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:1944
@@ -5316,15 +5229,6 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1970
-#, fuzzy
-#| msgid ""
-#| "Both contents commands should be written on a line by themselves, and "
-#| "placed near the beginning of the file, after the @code{@@end titlepage} "
-#| "(@pxref{@code{@@titlepage}}) or the @code{@@end documentinfo} "
-#| "(@pxref{Document Metadata}), before any sectioning command.  The contents "
-#| "commands automatically generate a chapter-like heading at the top of the "
-#| "first table of contents page, so don't include any sectioning command "
-#| "such as @code{@@unnumbered} before them."
 msgid ""
 "Both contents commands should be written on a line by themselves, and placed "
 "near the beginning of the file, after the @code{@@end titlepage} "
@@ -5333,14 +5237,7 @@ msgid ""
 "contents commands automatically generate a chapter-like heading at the top "
 "of the first table of contents page, so don't include any sectioning command "
 "such as @code{@@unnumbered} before them."
-msgstr ""
-"Ambos os comandos de conteúdo deveriam ser escritos em uma linha para cada "
-"um deles, e colocados próximo do início do arquivo, depois do @code{@@end "
-"titlepage} (@pxref{@code{@@titlepage}}) ou do @code{@@end documentinfo} "
-"(@pxref{Document Metadata}), antes de qualquer comando de seccionamento. Os "
-"comandos de conteúdo automaticamente geram um cabeçalho estilo capítulo no "
-"topo da primeira página do sumário, de modo que não inclua qualquer comando "
-"de seccionamento, tal qual @code{@@unnumbered} antes deles."
+msgstr "Ambos os comandos de conteúdo deveriam ser escritos em uma linha para cada um deles, e colocados próximo do início do arquivo, depois do @code{@@end titlepage} (@pxref{@code{@@titlepage}}) ou do @code{@@end documentinfo} (@pxref{Document Metadata}), antes de qualquer comando de estruturamento de capítulo. Os comandos de conteúdo automaticamente geram um cabeçalho estilo capítulo no topo da primeira página do sumário, de modo que não inclua qualquer comando de seccionamento, tal qual @code{@@unnumbered}, antes deles."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:1975
@@ -5419,7 +5316,7 @@ msgid ""
 "of the file that you can use to introduce the manual.  It should contain a "
 "very brief description of the manual (including the version number, if there "
 "is one).  For example:"
-msgstr ""
+msgstr "Um manual Texinfo, seguindo o preâmbulo, consiste de subdivisões chamadas @dfn{nós}. O primeiro nó é o nó @dfn{Topo}. O nó `Topo' faz parte do arquivo que você pode usar para apresentar o manual. Ele deveria conter uma descrição muito breve do manual (incluindo o número da versão, se existir uma). Por exemplo:"
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:1998
@@ -5429,29 +5326,17 @@ msgstr "Exemplo de nó Top"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2001
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Top\n"
-#| "@@top Short Sample\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@top Short Sample\n"
 "\n"
-msgstr ""
-"@@node Top\n"
-"@@top Amostra Curta\n"
-"\n"
+msgstr "@@top Amostra Curta\n\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2003
-#, fuzzy, no-wrap
-#| msgid ""
-#| "This is a short sample Texinfo file.\n"
-#| "\n"
+#, no-wrap
 msgid "This is a short sample Texinfo file.\n"
-msgstr ""
-"Esta é uma amostra curta do arquivo do Texinfo.\n"
-"\n"
+msgstr "Este é um arquivo Texinfo amostra curta.\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2010
@@ -5493,15 +5378,6 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2031
-#, fuzzy
-#| msgid ""
-#| "In the Info output (and sometimes HTML output), the `Top' node usually "
-#| "contains a top-level @dfn{menu} listing the chapters, and possibly a "
-#| "@dfn{detailed menu} listing all the nodes in the entire document.  It is "
-#| "not usually necessary to give such a menu in the Texinfo source, as "
-#| "@command{texi2any} generates these menus automatically.  However, the "
-#| "following example shows how you would use the @code{@@menu} command to "
-#| "give a menu in the `Top' node:"
 msgid ""
 "In the Info output (and sometimes HTML output), the `Top' node usually "
 "contains a top-level @dfn{master menu} listing the chapters, and possibly a "
@@ -5509,14 +5385,7 @@ msgid ""
 "usually necessary to give such a menu in the Texinfo source, as "
 "@command{texi2any} generates these menus automatically.  @xref{Master Menu "
 "Parts} for how you would specify the contents of such a menu explicitly."
-msgstr ""
-"Na saída Info (e às vezes na saída HTML), o nó `Topo' geralmente contém um "
-"@dfn{menu} de nível superior listando os capítulos, e possivelmente um "
-"@dfn{menu detalhado} listando todos os nós em todo o documento. Geralmente "
-"não é necessário fornecer tal menu no fonte do Texinfo, pois "
-"@command{texi2any} gera esses menus automaticamente. No entanto, o exemplo a "
-"seguir mostra como você usaria o comando @code{@@menu} para fornecer um menu "
-"no nó `Topo':"
+msgstr "Na saída Info (e às vezes na saída HTML), o nó `Topo' geralmente contém um @dfn{menu mestre} de nível superior listando os capítulos e, possivelmente, um @dfn{menu detalhado} listando todos os nós no documento inteiro. Geralmente não é necessário fornecer tal menu no fonte do Texinfo, pois @command{texi2any} gera esses menus automaticamente. @xref{Partes do Menu Mestre} para como você especificaria explicitamente o conteúdo de tal menu."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2036
@@ -5555,24 +5424,17 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2048
-#, fuzzy
-#| msgid ""
-#| "This is no longer necessary, as the @samp{Top} node is now never output "
-#| "for printed output.  The @samp{Top} node is not output for DocBook either."
 msgid ""
 "This is no longer necessary, as the @samp{Top} node is now never output for "
 "printed output."
-msgstr ""
-"Isso não mais é necessário, pois o nó @samp{Top} agora nunca é gerado para "
-"saída impressa. O nó @samp{Top} também não é gerado para DocBook."
+msgstr "Isso não mais é necessário, pois o nó @samp{Topo} agora nunca é gerado para saída impressa."
 
 #. type: subsection
 #: texinfo/phase_1/upstream/texinfo.texi:2051
 #: texinfo/phase_1/upstream/texinfo.texi:2052
-#, fuzzy, no-wrap
-#| msgid "Update Pointers"
+#, no-wrap
 msgid "Top Node Pointers"
-msgstr "Atualizar Ponteiros"
+msgstr "Ponteiros do Nó Topo"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2058
@@ -5581,14 +5443,14 @@ msgid ""
 "These are used in some output formats for generating navigation links that "
 "readers can use to move around the document.  @xref{Writing a Node} and "
 "@ref{Texinfo Document Structure} for more information."
-msgstr ""
+msgstr "Cada nó em um arquivo Texinfo pode ter @dfn{ponteiros} definidos para outros nós. Esses são usados em alguns formatos de saída para gerar linques de navegação que os leitores conseguem usar para se mover pelo documento. @xref{Escrevendo um Nó} e @ref{Estrutura do Documento Texinfo} para mais informações."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2061
 msgid ""
 "If you start the Top node with the line @code{@@node Top}, then "
 "@code{texi2any} defines these pointers automatically as follows:"
-msgstr ""
+msgstr "Se você iniciar o nó Topo com a linha @code{@@node Top}, então @code{texi2any} definirá esses ponteiros automaticamente conforme segue:"
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:2064
@@ -5607,7 +5469,7 @@ msgstr "(dir) como nó Acima do nó Top"
 msgid ""
 "The `Up' pointer is a reference to the @samp{dir} manual.  In Info output, "
 "this is the main menu for the Info system as a whole.  @xref{Directory File}."
-msgstr ""
+msgstr "O ponteiro `Acima' é uma referência para o manual @samp{dir}. Na saída Info, esse é o menu principal para o sistema Info como um todo. @xref{Arquivo de Diretório}."
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:2072
@@ -5615,7 +5477,7 @@ msgid ""
 "For HTML output, you can specify where the link to @samp{dir} goes with the "
 "@code{TOP_NODE_UP_URL} customization variable (@pxref{File Names and Links "
 "Customization for HTML}), as in"
-msgstr ""
+msgstr "Para saída HTML, você pode especificar para onde vai o linque para @samp{dir} com a variável de personalização @code{TOP_NODE_UP_URL} (@pxref{Personalização de Nomes de Arquivos e Linques para HTML}), como em"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2075
