@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-05 17:59-0300\n"
+"PO-Revision-Date: 2026-12-05 19:48-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -5487,22 +5487,12 @@ msgstr "$ @kbd{texi2any --html -c TOP_NODE_UP_URL=/manual/} ...\n"
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:2081
-#, fuzzy
-#| msgid ""
-#| "For example, in the GNU project @url{https://www.gnu.org/manual/} "
-#| "collects links to most GNU manuals; therefore @code{TOP_NODE_UP_URL} is "
-#| "best specified as @code{/manual/} if the manual will be installed on "
-#| "@code{www.gnu.org}."
 msgid ""
 "For example, for GNU the natural place would be @url{https://www.gnu.org/"
 "manual/} (a web page collecting links to most GNU manuals), better specified "
 "as just @code{/manual/} if the manual will be installed on "
 "@code{www.gnu.org}."
-msgstr ""
-"Por exemplo, no projeto GNU @url{https://www.gnu.org/manual/} coleta linques "
-"para a maioria dos manuais GNU; portanto, @code{TOP_NODE_UP_URL} é melhor "
-"especificada como @code{/manual/} se o manual for instalado em "
-"@code{www.gnu.org}."
+msgstr "Por exemplo, para GNU, o lugar natural seria @url{https://www.gnu.org/manual/} (uma página web que coleta linques para a maioria dos manuais GNU), melhor especificado como somente @code{/manual/} se o manual for instalado em @code{www.gnu.org}."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:2086
@@ -5523,13 +5513,8 @@ msgstr "Nó Próximo do nó Top"
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:2092
-#, fuzzy
-#| msgid ""
-#| "The `Next' node of the Top node should be the first chapter in your "
-#| "document."
 msgid "The `Next' node of the Top node is the first chapter in the document."
-msgstr ""
-"O nó `Próximo' do nó Top deveria ser o primeiro capítulo em teu documento."
+msgstr "O nó `Próximo' do nó Topo é o primeiro capítulo no documento."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2098
@@ -5537,7 +5522,7 @@ msgid ""
 "It is possible for you specify these pointers explicitly using additional "
 "arguments to @code{@@node}.  For example, you might make the `Up' pointer a "
 "node in another file, where there is a menu that leads to this file."
-msgstr ""
+msgstr "É possível para você especificar esses ponteiros explicitamente usando argumentos adicionais para @code{@@node}. Por exemplo, você pode fazer o ponteiro `Acima' um nó em outro arquivo, onde existe um menu que conduza a esse arquivo."
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:2100
@@ -5636,17 +5621,11 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2135
-#, fuzzy
-#| msgid ""
-#| "For example, the master menu for this manual looks like the following "
-#| "(but has many more entries):"
 msgid ""
 "For example, the master menu for this manual would have looked like the "
 "following (though with many more entries) had it not been generated "
 "automatically:"
-msgstr ""
-"Por exemplo, o menu mestre para este manual se parece com o seguinte (porém "
-"tem muito mais entradas):"
+msgstr "Por exemplo, o menu mestre para este manual teria se parecido com o seguinte (embora com muito mais entradas) se não tivesse sido gerado automaticamente:"
 
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:2142
@@ -5756,37 +5735,19 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2181
-#, fuzzy
-#| msgid ""
-#| "The body segment contains all the text of the document.  A manual is "
-#| "divided into one or more @dfn{nodes} (@pxref{Nodes}).  The example "
-#| "illustrates a chapter made of three nodes, one for introductory material "
-#| "in the chapter, and two sections.  The introductory material contains an "
-#| "enumerated list."
 msgid ""
 "The example illustrates a chapter made of three nodes, one for introductory "
 "material in the chapter, and two sections.  The introductory material "
 "contains an enumerated list."
-msgstr ""
-"O segmento do corpo contém todo o texto do documento. Um manual é dividido "
-"em um ou mais @dfn{nós} (@pxref{Nós}). O exemplo ilustra um capítulo feito "
-"de três nós, um para material introdutório no capítulo e duas seções. O "
-"material introdutório contém uma lista enumerada."
+msgstr "O exemplo ilustra um capítulo feito de três nós, um para material introdutório no capítulo e duas seções. O material introdutório contém uma lista enumerada."
 
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:2185
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node First\n"
-#| "@@chapter First Chapter\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@chapter First Chapter\n"
 "\n"
-msgstr ""
-"@@node Primeiro\n"
-"@@chapter Primeiro Capítulo\n"
-"\n"
+msgstr "@@chapter Primeiro Capítulo\n\n"
 
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:2199
@@ -5810,12 +5771,6 @@ msgstr "Segunda seção do primeiro capítulo.\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2218
-#, fuzzy
-#| msgid ""
-#| "In the Info output, the @samp{First Chapter} node will contain a menu "
-#| "listing the two sections in the chapter.  Similarly, when this node is "
-#| "output in its own HTML file, it will contain a table of contents for the "
-#| "chapter."
 msgid ""
 "In the Info output, the output will contain three nodes: one for the "
 "introductory material in the @samp{First Chapter} chapter, and one each for "
@@ -5823,19 +5778,14 @@ msgid ""
 "listing the two sections in the chapter.  Similarly, when this node is "
 "output in its own HTML file, it will contain a table of contents for the "
 "chapter."
-msgstr ""
-"Na saída Info, o nó @samp{Primeiro Capítulo} conterá um menu listando as "
-"duas seções no capítulo. Da mesma forma, quando esse nó for gerado no "
-"próprio arquivo HTML, ele conterá um sumário para o capítulo."
+msgstr "Na saída Info, a saída gerada conterá três nós: um para o material introdutório no capítulo @samp{Primeiro Capítulo} e um para cada uma das duas seções. O nó @samp{Primeiro Capítulo} terá um menu listando as duas seções no capítulo. Similarmente, quando esse nó for gerado no arquivo HTML próprio dele, ele conterá um sumário para o capítulo."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2221
-#, fuzzy
-#| msgid "Here is what the contents of this chapter will look like:"
 msgid ""
 "Here is a rough representation of what the contents of this chapter will "
 "look like:"
-msgstr "Aqui está com o que o conteúdo desse capítulo se parecerá:"
+msgstr "Aqui está uma representação aproximada de como o conteúdo desse capítulo se parecerá:"
 
 #. type: chapheading
 #: texinfo/phase_1/upstream/texinfo.texi:2225
@@ -5933,18 +5883,11 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2262
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Index\n"
-#| "@@unnumbered Index\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@unnumbered Index\n"
 "\n"
-msgstr ""
-"@@node Índice\n"
-"@@unnumbered Índice\n"
-"\n"
+msgstr "@@unnumbered Índice\n\n"
 
 #. type: findex
 #: texinfo/phase_1/upstream/texinfo.texi:2268
@@ -6012,38 +5955,20 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2292
-#, fuzzy
-#| msgid ""
-#| "Texinfo's @dfn{chapter structuring} commands divide a document into a "
-#| "hierarchy of chapters, sections, subsections, and subsubsections.  These "
-#| "commands generate large headings in the text, like the one above.  They "
-#| "also provide information for generating the table of contents "
-#| "(@pxref{Contents,, Generating a Table of Contents})."
 msgid ""
 "The most important subgroup of these commands is the @dfn{sectioning} "
 "commands.  These divide a document into a hierarchy of chapters, sections, "
 "subsections, and subsubsections.  These commands generate large headings in "
 "the text, like the one above.  They also provide information for generating "
 "the table of contents (@pxref{Contents,, Generating a Table of Contents})."
-msgstr ""
-"Os comandos de @dfn{estruturamento de capítulo} do Texinfo dividem um "
-"documento em uma hierarquia de capítulos, seções, subseções e subsubseções. "
-"Esses comandos geram cabeçalhos grandes no texto, como o acima. Eles também "
-"fornecem informações para gerar o sumário (@pxref{Conteúdo,, Gerando Um "
-"Sumário})."
+msgstr "O subgrupo mais importante desses comandos é o dos comandos de @dfn{seccionamento}. Esses dividem um documento em uma hierarquia de capítulos, seções, subseções e subsubseções. Esses comandos geram títulos grandes no texto, como o acima. Eles também fornecem informações para gerar o sumário (@pxref{Conteúdo,, Gerando um Sumário})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2295
-#, fuzzy
-#| msgid ""
-#| "The @code{@@subsubheading} command may be used anywhere that you want a "
-#| "small heading that will not appear in the table of contents."
 msgid ""
 "Texinfo also has @dfn{heading} commands, which print headings, but do not "
 "generate entries in the table of contents."
-msgstr ""
-"O comando @code{@@subsubheading} pode ser usado em qualquer lugar que você "
-"quiser um pequeno cabeçalho que não aparecerá no sumário."
+msgstr "O Texinfo também tem comandos de @dfn{títulos}, que imprimem títulos, mas não geram entradas no sumário."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2299
@@ -6051,63 +5976,45 @@ msgid ""
 "Finally, the @code{@@part} command creates a division of the manual above "
 "the level of chapter, but the usage of this command is quite different to "
 "the sectioning commands."
-msgstr ""
+msgstr "Finalmente, o comando @code{@@part} cria uma divisão do manual acima do nível do capítulo, mas o uso desse comando é bem diferente do dos comandos de seccionamento."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2302
 msgid ""
 "Here is a basic example of a sectioning command, which introduces a chapter "
 "titled ``Chapter 2''."
-msgstr ""
+msgstr "Aqui está um exemplo básico de um comando de seccionamento, que introduz um capítulo intitulado ``Capítulo 2''."
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2305
-#, fuzzy, no-wrap
-#| msgid "@@chapter Chapter Structuring\n"
+#, no-wrap
 msgid "@@chapter Chapter 2\n"
-msgstr "@@chapter Estruturamento de Capítulo\n"
+msgstr "@@chapter Capítulo 2\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2309
-#, fuzzy
-#| msgid ""
-#| "Normally you put a @code{@@node} command immediately before each chapter "
-#| "structuring command.  @xref{Nodes}."
 msgid ""
 "A @code{@@node} command is often used immediately before each sectioning "
 "command, as follows:"
-msgstr ""
-"Normalmente você coloca um comando @code{@@node} imediatamente antes de cada "
-"comando de estruturamento de capítulo. @xref{Nós}."
+msgstr "Um comando @code{@@node} frequentemente é usado imediatamente antes de cada comando de seccionamento, conforme segue:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2313
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node    Chapter 2\n"
-#| "@@chapter Chapter 2\n"
+#, no-wrap
 msgid ""
 "@@node Chapter 2\n"
 "@@chapter Chapter 2\n"
 msgstr ""
-"@@node    Capítulo 2\n"
+"@@node Capítulo 2\n"
 "@@chapter Capítulo 2\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2318
-#, fuzzy
-#| msgid ""
-#| "The chapter structuring commands are described in the sections that "
-#| "follow; the @code{@@node} command is described in the previous chapter "
-#| "(@pxref{Nodes})."
 msgid ""
 "The sectioning commands, @code{@@part}, and heading commands are described "
 "in the sections that follow.  The @code{@@node} command is described in the "
 "next chapter (@pxref{Nodes})."
-msgstr ""
-"Os comandos de estruturamento de capítulo estão descritos nas seções que "
-"seguem; o comando @code{@@node} está descrito no capítulo anterior "
-"(@pxref{Nós})."
+msgstr "Os comandos de seccionamento, @code{@@part} e comandos de cabeçalho são descritos nas seções que seguem. O comando @code{@@node} é descrito no próximo capítulo (@pxref{Nós})."
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:2320
@@ -6192,21 +6099,13 @@ msgstr "Tipos de Comandos Estruturantes"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2359
-#, fuzzy
-#| msgid ""
-#| "The chapter structuring commands fall into four groups, each of which "
-#| "contains structuring commands at the levels of chapters, sections, "
-#| "subsections, and subsubsections:"
 msgid ""
 "There are four groups of chapter structuring commands: the @code{@@chapter} "
 "series, the @code{@@unnumbered} series, the @code{@@appendix} series, and "
 "the @code{@@heading} series.  Each of these contains commands at the levels "
 "of chapters, sections, subsections, and subsubsections.  Here are the "
 "details:"
-msgstr ""
-"Os comandos de estruturamento de capítulo se dividem em quatro grupos, cada "
-"um dos quais contendo comandos de estruturamento nos níveis de capítulos, "
-"seções, subseções e subsubseções:"
+msgstr "Existem quatro grupos de comandos de estruturamento de capítulos: a série @code{@@chapter}, a série @code{@@unnumbered}, a série @code{@@appendix} e a série @code{@@heading}. Cada um deles contém comandos nos níveis de capítulos, seções, subseções e subseções. Aqui estão os detalhes:"
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:2365
@@ -6221,23 +6120,11 @@ msgstr ""
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:2370
-#, fuzzy
-#| msgid ""
-#| "The @code{@@unnumbered}-like commands produce unnumbered entries both in "
-#| "the body of a document and in its table of contents.  The @code{@@top} "
-#| "command, which has a special use, is a member of this group "
-#| "(@pxref{@code{@@top} Command}).  An @code{@@unnumbered} section is a "
-#| "normal part of the document structure."
 msgid ""
 "The @code{@@unnumbered}-like commands produce unnumbered entries both in the "
 "body of a document and in its table of contents.  An @code{@@unnumbered} "
 "section is a normal part of the document structure."
-msgstr ""
-"Os comandos tipo @code{@@unnumbered} produzem entradas não numeradas, ambas "
-"no corpo de um documento e no sumário dele.  O comando @code{@@top}, o qual "
-"tem um uso especial, é um membro desse grupo (@pxref{Comando "
-"@code{@@top}}).  Uma seção @code{@@unnumbered} é uma parte normal da "
-"estrutura do documento."
+msgstr "Os comandos tipo @code{@@unnumbered} produzem entradas não numeradas, ambas no corpo de um documento e no sumário dele. Uma seção @code{@@unnumbered} é uma parte normal da estrutura do documento."
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:2376
@@ -6253,10 +6140,8 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2379
-#, fuzzy
-#| msgid "Here is a summary of the glyph commands:"
 msgid "Here is a summary of these commands:"
-msgstr "Aqui está um resumo dos comandos de glifo:"
+msgstr "Aqui está um resumo desses comandos:"
 
 #. type: tex
 #: texinfo/phase_1/upstream/texinfo.texi:2382
@@ -6286,31 +6171,27 @@ msgstr ""
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:2389
-#, fuzzy, no-wrap
-#| msgid "@code{@@chapter}       @tab @code{@@unnumbered}          @tab @code{@@appendix} @tab @code{@@chapheading}"
+#, no-wrap
 msgid "@t{@@chapter}       @tab @t{@@appendix}          @tab @t{@@unnumbered}          @tab @t{@@majorheading}/@*@t{@@chapheading}"
-msgstr "@code{@@chapter}       @tab @code{@@unnumbered}          @tab @code{@@appendix} @tab @code{@@chapheading}"
+msgstr "@t{@@chapter}       @tab @t{@@appendix}          @tab @t{@@unnumbered}          @tab @t{@@majorheading}/@*@t{@@chapheading}"
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:2390
-#, fuzzy, no-wrap
-#| msgid "@code{@@section}       @tab @code{@@unnumberedsec}       @tab @code{@@appendixsec} @tab @code{@@heading}"
+#, no-wrap
 msgid "@t{@@section}       @tab @t{@@appendixsec}       @tab @t{@@unnumberedsec}       @tab @t{@@heading}"
-msgstr "@code{@@section}       @tab @code{@@unnumberedsec}       @tab @code{@@appendixsec} @tab @code{@@heading}"
+msgstr "@t{@@section}       @tab @t{@@appendixsec}       @tab @t{@@unnumberedsec}       @tab @t{@@heading}"
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:2391
-#, fuzzy, no-wrap
-#| msgid "@code{@@subsection}    @tab @code{@@unnumberedsubsec}    @tab @code{@@appendixsubsec} @tab @code{@@subheading}"
+#, no-wrap
 msgid "@t{@@subsection}    @tab @t{@@appendixsubsec}    @tab @t{@@unnumberedsubsec}    @tab @t{@@subheading}"
-msgstr "@code{@@subsection}    @tab @code{@@unnumberedsubsec}    @tab @code{@@appendixsubsec} @tab @code{@@subheading}"
+msgstr "@t{@@subsection}    @tab @t{@@appendixsubsec}    @tab @t{@@unnumberedsubsec}    @tab @t{@@subheading}"
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:2392
-#, fuzzy, no-wrap
-#| msgid "@code{@@subsubsection} @tab @code{@@unnumberedsubsubsec} @tab @code{@@appendixsubsubsec} @tab @code{@@subsubheading}"
+#, no-wrap
 msgid "@t{@@subsubsection} @tab @t{@@appendixsubsubsec} @tab @t{@@unnumberedsubsubsec} @tab @t{@@subsubheading}"
-msgstr "@code{@@subsubsection} @tab @code{@@unnumberedsubsubsec} @tab @code{@@appendixsubsubsec} @tab @code{@@subsubheading}"
+msgstr "@t{@@subsubsection} @tab @t{@@appendixsubsubsec} @tab @t{@@unnumberedsubsubsec} @tab @t{@@subsubheading}"
 
 #. type: tex
 #: texinfo/phase_1/upstream/texinfo.texi:2396
@@ -6686,16 +6567,10 @@ msgstr "chapheading"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2534
-#, fuzzy
-#| msgid ""
-#| "The @code{@@majorheading} and @code{@@chapheading} commands produce "
-#| "chapter-like headings in the body of a document."
 msgid ""
 "The @code{@@majorheading} and @code{@@chapheading} commands produce chapter-"
 "level headings in the body of a document."
-msgstr ""
-"Os comandos @code{@@majorheading} e @code{@@chapheading} produzem cabeçalhos "
-"tipo capítulo no corpo de um documento."
+msgstr "Os comandos @code{@@majorheading} e @code{@@chapheading} produzem cabeçalhos nível de capítulo no corpo de um documento."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2538
@@ -6719,22 +6594,12 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2547
-#, fuzzy
-#| msgid ""
-#| "In other output formats, the @code{@@majorheading} and "
-#| "@code{@@chapheading} commands produce a similar output to "
-#| "@code{@@chapter}.  The difference is the lack of numbering and the lack "
-#| "of any association with nodes.  @xref{@code{@@chapter}}."
 msgid ""
 "In other output formats, the @code{@@majorheading} and @code{@@chapheading} "
 "commands produce a similar output to @code{@@chapter}.  The difference is "
 "the lack of numbering and the omission from the table of contents.  "
 "@xref{@code{@@chapter}}."
-msgstr ""
-"Em outros formatos de saída, os comandos @code{@@majorheading} e "
-"@code{@@chapheading} produzem uma saída semelhante a @code{@@chapter}.  A "
-"diferença é a falta de numeração e a falta de qualquer associação com nós.  "
-"@xref{@code{@@chapter}}."
+msgstr "Em outros formatos de saída, os comandos @code{@@majorheading} e @code{@@chapheading} produzem uma saída semelhante a @code{@@chapter}. A diferença é a carência de numeração e a omissão do sumário. @xref{@code{@@chapter}}."
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:2549
@@ -7096,16 +6961,10 @@ msgstr "Comandos subsub de seccionamento"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2673
-#, fuzzy
-#| msgid ""
-#| "The fourth and lowest level sectioning commands in Texinfo are the "
-#| "`subsub' commands.  They are:"
 msgid ""
 "The fourth and lowest level of chapter structuring commands in Texinfo are "
 "the `subsub' commands.  They are:"
-msgstr ""
-"O quarto e mais baixo nível de comandos de seccionamento no Texinfo são os "
-"comandos `subsub'.  Eles são:"
+msgstr "O quarto e mais baixo nível de comandos de estruturamento de capítulo no Texinfo é o dos comandos `subsub'.  Eles são:"
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:2675
@@ -7217,39 +7076,20 @@ msgstr "Páginas Part"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2712
-#, fuzzy
-#| msgid ""
-#| "The final sectioning command is @code{@@part}, to mark a @dfn{part} of a "
-#| "manual, that is, a group of chapters or (rarely) appendices.  This "
-#| "behaves quite differently from the other sectioning commands, to fit with "
-#| "the way such ``parts'' are conventionally used in books."
 msgid ""
 "The final chapter structuring command is @code{@@part}, to mark a @dfn{part} "
 "of a manual, that is, a group of chapters or (rarely) appendices.  This "
 "behaves quite differently from the sectioning commands, to fit with the way "
 "such ``parts'' are conventionally used in books."
-msgstr ""
-"O comando final de seccionamento é o @code{@@part}, para marcar uma "
-"@dfn{parte} de um manual, isto é, um grupo de capítulos ou (raramente) "
-"apêndices.  Isso se comporta bem diferentemente de outros comandos de "
-"seccionamento, para se encaixar com a maneira com que tais ``partes'' "
-"convencionalmente são usadas em livros."
+msgstr "O comando final de estruturamento de capítulos é @code{@@part}, para marcar uma @dfn{parte} de um manual, isto é, um grupo de capítulos ou (raramente) anexos. Isso se comporta bem diferentemente de comandos de seccionamento, para se encaixar com a maneira com que tais ``partes'' convencionalmente são usadas em livros."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2716
-#, fuzzy
-#| msgid ""
-#| "No @code{@@node} command is associated with @code{@@part}.  Just write "
-#| "the command on a line by itself, including the part title, at the place "
-#| "in the document you want to mark off as starting that part.  For example:"
 msgid ""
 "Just write the command on a line by itself, including the part title, at the "
 "place in the document you want to mark off as starting that part.  For "
 "example:"
-msgstr ""
-"Nenhum comando @code{@@node} é associado com @code{@@part}.  Apenas escreva "
-"o comando em uma linha própria, incluindo o título da parte, no lugar no "
-"documento que você desejar marcar como o início daquela parte.  Por exemplo:"
+msgstr "Apenas escreva o comando em uma linha própria, incluindo o título da parte, no lugar no documento que você quiser marcar como o início daquela parte. Por exemplo:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2719
@@ -7276,21 +7116,11 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2731
-#, fuzzy
-#| msgid ""
-#| "Because parts are not associated with nodes, no general text can follow "
-#| "the @code{@@part} line.  To produce the intended output, it must be "
-#| "followed by a chapter-level command (including its node).  Thus, to "
-#| "continue the example:"
 msgid ""
 "Because parts are not associated with nodes, no general text can follow the "
 "@code{@@part} line.  To produce the intended output, it must be followed by "
 "a chapter-level command.  Thus, to continue the example:"
-msgstr ""
-"Por causa das partes não serem associadas com nós, nenhum texto geral pode "
-"seguir a linha @code{@@part}.  Para produzir a saída pretendida, ela precisa "
-"ser seguida por um comando de nível de capítulo (incluindo o nó dela).  "
-"Assim, para continuar o exemplo:"
+msgstr "Por causa das partes não serem associadas com nós, nenhum texto geral pode seguir a linha @code{@@part}. Para produzir a saída pretendida, ela precisa ser seguida por um comando de nível de capítulo. Assim, para continuar o exemplo:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2734
@@ -7304,16 +7134,11 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2737
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Introduction\n"
-#| "@@chapter Introduction\n"
-#| "...\n"
+#, no-wrap
 msgid ""
 "@@chapter Introduction\n"
 "...\n"
 msgstr ""
-"@@node Introdução\n"
 "@@chapter Introdução\n"
 "...\n"
 
@@ -7427,19 +7252,11 @@ msgstr "Seções, elevando e rebaixando"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2777
-#, fuzzy
-#| msgid ""
-#| "The @code{@@raisesections} and @code{@@lowersections} commands implicitly "
-#| "raise and lower the hierarchical level of following chapters, sections "
-#| "and the other sectioning commands (excluding parts)."
 msgid ""
 "The @code{@@raisesections} and @code{@@lowersections} commands implicitly "
 "raise and lower the hierarchical level of following chapters, sections and "
 "the other sectioning and heading commands (excluding parts)."
-msgstr ""
-"Os comandos @code{@@raisesections} e @code{@@lowersections} implicitamente "
-"elevam e rebaixam o nível hierárquico dos seguintes capítulos, seções e dos "
-"outros comandos de seccionamento (excluindo as partes)."
+msgstr "Os comandos @code{@@raisesections} e @code{@@lowersections} implicitamente elevam e rebaixam o nível hierárquico dos seguintes capítulos, seções e dos outros comandos de seccionamento e de cabeçalhos (excluindo as partes)."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2783
@@ -7721,15 +7538,6 @@ msgstr "@@node @var{nome-do-nó}\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2904
-#, fuzzy
-#| msgid ""
-#| "Node names can contain @@-commands@footnote{Prior to the Texinfo 5 "
-#| "release in 2013, this feature was supported in an ad hoc way (the "
-#| "@option{--commands-in-node-names} option to @command{makeinfo}).  Now it "
-#| "is part of the language.  }.  For example, using @code{@@TeX@{@}} in a "
-#| "node name results in the @TeX{} logo being output, as it would be in "
-#| "normal text.  Cross-references should use @code{@@TeX@{@}} just as the "
-#| "node name does."
 msgid ""
 "Node names can contain @@-commands@footnote{Prior to the Texinfo 5 release "
 "in 2013, this feature was supported in an ad hoc way (the @option{--commands-"
@@ -7737,14 +7545,7 @@ msgid ""
 "language.}.  For example, using @code{@@TeX@{@}} in a node name results in "
 "the @TeX{} logo being output, as it would be in normal text.  Cross-"
 "references should use @code{@@TeX@{@}} just as the node name does."
-msgstr ""
-"Nomes de nós podem conter comandos @@@footnote{Antes do lançamento do "
-"Texinfo 5 em 2013, esse recurso era suportado de uma maneira peculiar (a "
-"opção @option{--commands-in-node-names} para @command{makeinfo}). Agora ele "
-"é parte da linguagem. }. Por exemplo, usar-se @code{@@TeX@{@}} em um nome de "
-"nó resulta no logotipo do @TeX{} sendo exibido, como seria em texto normal. "
-"Referências cruzadas deveriam usar @code{@@TeX@{@}}, assim como o nome de nó "
-"usa."
+msgstr "Nomes de nós podem conter comandos @@@footnote{Antes do lançamento do Texinfo 5 em 2013, esse recurso era suportado de uma maneira peculiar (a opção @option{--commands-in-node-names} para @command{makeinfo}). Agora ele é parte da linguagem.}. Por exemplo, usar-se @code{@@TeX@{@}} em um nome de nó resulta no logotipo do @TeX{} sendo gerado, como seria em texto normal. Referências cruzadas deveriam usar @code{@@TeX@{@}}, assim como o nome de nó usa."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2911
@@ -7764,24 +7565,20 @@ msgstr ""
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:2913
-#, fuzzy, no-wrap
-#| msgid "Update Pointers"
+#, no-wrap
 msgid "Node Pointers"
-msgstr "Atualizar Ponteiros"
+msgstr "Ponteiros de Nó"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2915
-#, fuzzy
-#| msgid "@nodedescription How to write a @code{@@node} line."
 msgid "@nodedescription Additional arguments to @code{@@node}"
-msgstr "@nodedescription Como escrever uma linha @code{@@node}."
+msgstr "@nodedescription Argumentos adicionais para @code{@@node}"
 
 #. type: subsection
 #: texinfo/phase_1/upstream/texinfo.texi:2915
-#, fuzzy, no-wrap
-#| msgid "Mils, argument to @code{@@need}"
+#, no-wrap
 msgid "Node Pointer Arguments for @code{@@node}"
-msgstr "Mils, argumento para @code{@@need}"
+msgstr "Argumentos de Ponteiro de Nó para @code{@@node}"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2923
@@ -8220,16 +8017,10 @@ msgstr "Nomes de nós, escolhendo"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3095
-#, fuzzy
-#| msgid ""
-#| "The name of a node identifies the node.  For all the details of node "
-#| "names, @pxref{Node Line Requirements})."
 msgid ""
 "The name of a node identifies the node.  Here are some suggestions for node "
 "names:"
-msgstr ""
-"O nome de um nó identifica o nó. Para todos os detalhes dos nomes de nós, "
-"@pxref{Exigências da Linha do Nó})."
+msgstr "O nome de um nó identifica o nó. Aqui estão algumas sugestões para nomes de nós:"
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:3099
@@ -8715,27 +8506,11 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3314
-#, fuzzy
-#| msgid ""
-#| "A @code{@@node} command and a chapter structuring command are "
-#| "conventionally used together, in that order, often followed by indexing "
-#| "commands.  (As shown in the example above, you may follow the "
-#| "@code{@@node} line with a comment line, e.g., to show which pointer is "
-#| "which if explicit pointers are used.)  The Texinfo processors use this "
-#| "construct to determine the relationships between nodes and sectioning "
-#| "commands."
 msgid ""
 "A @code{@@node} command is conventionally followed by a sectioning command.  "
 "The Texinfo processors use this construct to determine the relationships "
 "between nodes and sectioning commands."
-msgstr ""
-"Um comando @code{@@node} e um comando de estruturamento de capítulo são "
-"usados convencionalmente juntos, nessa ordem, geralmente seguidos por "
-"comandos de indexação. (Como mostrado no exemplo acima, você pode seguir a "
-"linha @code{@@node} com uma linha de comentários, por exemplo, para mostrar "
-"qual ponteiro é qual se ponteiros explícitos forem usados). Os processadores "
-"Texinfo usam esse construto para determinar as relações entre nós e comandos "
-"de seccionamento."
+msgstr "Um comando @code{@@node} convencionalmente é seguido por um comando de seccionamento. Os processadores Texinfo usam esse construto para determinar os relacionamentos entre nós e comandos de seccionamento."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:3316
@@ -8767,25 +8542,13 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3332
-#, fuzzy
-#| msgid ""
-#| "@dfn{Menus} contain pointers to subordinate nodes.  In Info output, you "
-#| "use menus to go to such nodes.  @command{texi2any} can output menus in "
-#| "HTML output, but does not do so by default (@pxref{HTML Output Structure "
-#| "Customization}, @code{FORMAT_MENU}).  Menus have no role in printed "
-#| "manuals or other output formats."
 msgid ""
 "Menus are output by default in Info output, allowing the user to go to other "
 "related nodes.  @command{texi2any} can output menus in HTML output, but does "
 "not do so by default (@pxref{HTML Output Structure Customization}, "
 "@code{FORMAT_MENU}).  Menus have no role in printed manuals or other output "
 "formats."
-msgstr ""
-"@dfn{Menus} contém ponteiros para subordinar nós. Na saída gerada Info, você "
-"usa menus para ir para tais nós. @command{texi2any} consegue gerar menus na "
-"saída gerada HTML, porém não faz isso por padrão (@pxref{Personalização da "
-"Estrutura da Saída Gerada HTML}, @code{FORMAT_MENU}). Os menus não têm "
-"efeito em manuais impressos ou em outros formatos de saída."
+msgstr "Menus são gerados por padrão na saída gerada Info, permitindo o(a) usante ir para outros nós relacionados. @command{texi2any} consegue gerar menus na saída gerada HTML, porém não faz isso por padrão (@pxref{Personalização da Estrutura da Saída Gerada HTML}, @code{FORMAT_MENU}). Os menus não têm efeito em manuais impressos ou em outros formatos de saída."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3341
@@ -8798,33 +8561,17 @@ msgid ""
 "do not contain a use of the @code{@@menu} command, and they are not defined "
 "with a @code{@@node} command with extra arguments giving explicit direction "
 "pointers (@pxref{Node Pointers})."
-msgstr ""
+msgstr "Quando teu manual (ou parte de um manual) seguir uma estrutura hierárquica convencional, normalmente não existe necessidade para você definir explicitamente o conteúdo dos menus. Para ser específico, quando @command{texi2any} estiver gerando menus, ele gera o conteúdo dos menus automaticamente para nós que atendam às seguintes três condições: eles são definidos com um comando de seccionamento, eles não contêm um uso do comando @code{@@menu} e eles não são definidos com um comando @code{@@node} com argumentos extras fornecendo ponteiros explícitos de direção (@pxref{Ponteiros de Nó})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3347
-#, fuzzy
-#| msgid ""
-#| "It is often more convenient to let @command{texi2any} generate menus for "
-#| "you, as you do not then have the burden of updating menu blocks in your "
-#| "Texinfo source when you add, remove, or relocate nodes.  In the usual "
-#| "case of a hierarchically organized manual with sectioning commands "
-#| "associated with nodes, and with node pointers left out, you should only "
-#| "write menus if you want exact control over the contents and formatting of "
-#| "menus in Info."
 msgid ""
 "It is often more convenient to let @command{texi2any} generate menus for "
 "you, as you do not then have the burden of updating menu blocks in your "
 "Texinfo source when you add, remove, or relocate nodes.  You should only "
 "write menus if you want exact control over the contents and formatting of "
 "menus in Info."
-msgstr ""
-"Frequentemente é mais conveniente permitir que @command{texi2any} gere menus "
-"para você, pois você então não tem o ônus de atualizar blocos de menus no "
-"teu fonte do Texinfo quando adicionar, remover ou realocar nós. No caso "
-"usual de um manual organizado hierarquicamente com comandos de seccionamento "
-"associados a nós e com ponteiros de nós deixados de fora, você deveria "
-"escrever menus somente se quiser controle exato sobre o conteúdo e a "
-"formatação de menus no Info."
+msgstr "Frequentemente é mais conveniente permitir que @command{texi2any} gere menus para você, pois você então não tem o ônus de atualizar blocos de menus no teu fonte do Texinfo quando adicionar, remover ou realocar nós. Você deveria escrever menus somente se quiser controle exato sobre o conteúdo e a formatação de menus no Info."
 
 #. type: subsection
 #: texinfo/phase_1/upstream/texinfo.texi:3349
@@ -8902,20 +8649,12 @@ msgstr "Espaços, em menus"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3379
-#, fuzzy
-#| msgid ""
-#| "In a menu, every line that begins with an @w{@samp{* }} is a @dfn{menu "
-#| "entry}.  (Note the space after the asterisk.)  In the example above, the "
-#| "two lines starting with @w{@samp{* }} are menu entries."
 msgid ""
 "The syntax of the @code{@@menu} block is the same as that used for menus in "
 "the Info format.  In a menu, every line that begins with an @w{@samp{* }} is "
 "a @dfn{menu entry}.  (Note the space after the asterisk.)  In the example "
 "above, the two lines starting with @w{@samp{* }} are menu entries."
-msgstr ""
-"Em um menu, cada linha que inicie com um @w{@samp{* }} é uma @dfn{entrada de "
-"menu}. (Observe o espaço depois do asterisco). No exemplo acima, as duas "
-"linhas iniciando com @w{@samp{* }} são entradas de menu."
+msgstr "A sintaxe do bloco @code{@@menu} é a mesma que aquela usada para menus no formato Info. Em um menu, cada linha que inicie com um @w{@samp{* }} é uma @dfn{entrada de menu}. (Observe o espaço depois do asterisco). No exemplo acima, as duas linhas iniciando com @w{@samp{* }} são entradas de menu."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:3380
@@ -9261,16 +9000,10 @@ msgstr "Uma descrição do item (opcional)."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3526
-#, fuzzy
-#| msgid ""
-#| "The template for a generic menu entry looks like this (but see the next "
-#| "section for one more possibility):"
 msgid ""
 "The template for a generic menu entry looks like this (but see the next "
 "subsection for one more possibility):"
-msgstr ""
-"O modelo para uma entrada genérica de menu se parece com isto (porém, veja-"
-"se a próxima seção para mais uma possibilidade):"
+msgstr "O modelo para uma entrada genérica de menu se parece com isto (porém, veja-se a próxima subseção para mais uma possibilidade):"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3529
