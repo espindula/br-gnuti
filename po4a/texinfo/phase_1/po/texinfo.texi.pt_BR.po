@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-10 14:04-0300\n"
+"PO-Revision-Date: 2026-12-10 17:18-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -21759,21 +21759,11 @@ msgstr ""
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:8682
-#, fuzzy
-#| msgid ""
-#| "When processing with @command{texi2any}, the sorting of index entries is "
-#| "affected by the following variables: @code{COLLATION_LANGUAGE}, "
-#| "@code{USE_UNICODE_COLLATION}, and @code{DOCUMENTLANGUAGE_COLLATION}.  "
-#| "@xref{Global Customization Variables}."
 msgid ""
 "When processing with @command{texi2any}, the sorting of index entries is "
 "affected by @code{USE_UNICODE_COLLATION}.  @xref{Global Customization "
 "Variables}."
-msgstr ""
-"Ao processar com @command{texi2any}, a ordenação das entradas do índice é "
-"afetada pelas seguintes variáveis: @code{COLLATION_LANGUAGE}, "
-"@code{USE_UNICODE_COLLATION} e @code{DOCUMENTLANGUAGE_COLLATION}. "
-"@xref{Variáveis Globais de Personalização}."
+msgstr "Ao processar com @command{texi2any}, a ordenação das entradas do índice é afetada por @code{USE_UNICODE_COLLATION}. @xref{Variáveis Globais de Personalização}."
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:8688
@@ -24047,41 +24037,19 @@ msgstr "Acentos flutuantes, inserindo"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9526
-#, fuzzy
-#| msgid ""
-#| "Here is a table with the commands Texinfo provides for inserting floating "
-#| "accents.  They all need an argument, the character to accent, which can "
-#| "either be given in braces as usual (@code{@@'@{e@}}), or, as a special "
-#| "case, the braces can be omitted, in which case the argument is the next "
-#| "character (@code{@@'e}).  This is to make the source as convenient as "
-#| "possible to type and read, since accented characters are very common in "
-#| "some languages."
 msgid ""
 "Texinfo provides commands for adding accents to characters.  They all need "
 "an argument, the character to accent, which can either be given in braces "
 "(@code{@@'@{e@}}), or, as a special case, without braces (@code{@@'e}), in "
 "which case the argument is the next character."
-msgstr ""
-"Aqui está uma tabela com os comandos que Texinfo fornece para inserir "
-"acentos flutuantes.  Eles todos precisam de um argumento, o caractere a "
-"acentuar, que pode ou ser fornecido entre chaves como de costume "
-"(@code{@@'@{e@}}), ou, como um caso especial, as chaves podem ser omitidas, "
-"em cujo caso o argumento é o próximo caractere (@code{@@'e}).  Isso é para "
-"tornar o fonte o mais conveniente possível para digitar-se e ler-se, já que "
-"caracteres acentuados são muito comuns em alguns idiomas."
+msgstr "Texinfo fornece comandos para se adicionar acentos aos caracteres. Eles todos precisam de um argumento, o caractere a acentuar, que pode ou ser fornecido entre chaves (@code{@@'@{e@}}), ou, como um caso especial, sem chaves (@code{@@'e}), caso no qual o argumento será o próximo caractere."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9529
-#, fuzzy
-#| msgid ""
-#| "Exception: the argument to @code{@@tieaccent} must be enclosed in braces "
-#| "(since it is two characters instead of one)."
 msgid ""
 "(Exception: the argument to @code{@@tieaccent} must be enclosed in braces, "
 "since it is two characters instead of one.)"
-msgstr ""
-"Exceção: o argumento para @code{@@tieaccent} precisa estar circundado de "
-"chaves (já que são dois caracteres em vez de um)."
+msgstr "(Exceção: o argumento para @code{@@tieaccent} precisa estar circundado de chaves, já que são dois caracteres em vez de um)."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9535
@@ -24498,39 +24466,20 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9616
-#, fuzzy
-#| msgid ""
-#| "In general, accented and other non-ASCII characters commonly used in "
-#| "languages based on the Latin alphabet can be input directly as encoded "
-#| "characters in Texinfo (@pxref{@code{@@documentencoding}}).  However, @@-"
-#| "commands are also available for some characters, in particular if a 7-bit "
-#| "ASCII Texinfo source is desired."
 msgid ""
 "In general, accented characters (and other non-ASCII characters commonly "
 "used in languages based on the Latin alphabet) can be input directly as "
 "encoded characters in Texinfo (@pxref{@code{@@documentencoding}}).  However, "
 "you may wish to use the accent @@-commands and other character insertion "
 "commands to keep your Texinfo source in 7-bit ASCII."
-msgstr ""
-"Em geral, caracteres acentuados e outros caracteres não ASCII comumente "
-"usados em idiomas baseados no alfabeto latino podem ser inseridos "
-"diretamente como caracteres codificados no Texinfo "
-"(@pxref{@code{@@documentencoding}}). No entanto, comandos @@ também estão "
-"disponíveis para alguns caracteres, em particular se um fonte Texinfo ASCII "
-"de 7 bits for desejado."
+msgstr "Em geral, caracteres acentuados (e outros caracteres não ASCII comumente usados em idiomas baseados no alfabeto latino) podem ser inseridos diretamente como caracteres codificados no Texinfo (@pxref{@code{@@documentencoding}}). No entanto, você possivelmente deseje usar os comandos @@ de acentuação e outros comandos de inserção de caracteres para manter teu fonte Texinfo em ASCII de 7 bits."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:9619
-#, fuzzy
-#| msgid ""
-#| "This table lists the Texinfo commands for inserting other characters "
-#| "commonly used in languages other than English."
 msgid ""
 "This table lists the Texinfo commands for inserting other characters "
 "commonly used in languages other than English:"
-msgstr ""
-"Esta tabela lista os comandos do Texinfo para inserir outros caracteres "
-"comumente usados em idiomas diferentes do inglês."
+msgstr "Esta tabela lista os comandos do Texinfo para inserir outros caracteres comumente usados em idiomas diferentes do inglês:"
 
 #. type: findex
 #: texinfo/phase_1/upstream/texinfo.texi:9620
@@ -27327,21 +27276,6 @@ msgstr "A saída HTML @subentry matemática"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:10515
-#, fuzzy
-#| msgid ""
-#| "By default, the HTML output is only emphasized.  @command{texi2any} "
-#| "provides three options for displaying properly formatted mathematics for "
-#| "HTML.  You can select these with the @code{HTML_MATH} variable "
-#| "(@pxref{HTML Customization for Math}).  With @code{HTML_MATH} set to "
-#| "@samp{l2h}, @command{texi2any} attempts to use the @command{latex2html} "
-#| "program to produce image files for mathematical material.  With the "
-#| "@samp{t4h} setting, @command{texi2any} attempts to use the "
-#| "@command{tex4ht} program.  With the @samp{mathjax} setting, "
-#| "@command{texi2any} inserts references in the output files to MathJax "
-#| "scripts to format the material.  The MathJax option requires JavaScript "
-#| "to be enabled in the browser to work.  See also @ref{MathJax "
-#| "Customization Variables}, @ref{@command{latex2html} Customization "
-#| "Variables} and @ref{@command{tex4ht} Customization Variables}."
 msgid ""
 "By default, the HTML output is only emphasized.  @command{texi2any} provides "
 "four options for displaying properly formatted mathematics for HTML.  You "
@@ -27358,21 +27292,7 @@ msgid ""
 "@ref{MathJax Customization Variables}, @ref{KaTeX Customization Variables}, "
 "@ref{@command{latex2html} Customization Variables} and @ref{@command{tex4ht} "
 "Customization Variables}."
-msgstr ""
-"Por padrão, a saída HTML é apenas enfatizada. @command{texi2any} fornece "
-"três opções para exibir expressões matemáticas formatadas corretamente para "
-"HTML. Você consegue selecioná-las com a variável @code{HTML_MATH} "
-"(@pxref{Personalização do HTML para Matemática}). Com @code{HTML_MATH} "
-"configurada para @samp{l2h}, @command{texi2any} tenta usar o programa "
-"@command{latex2html} para produzir arquivos de imagem para material "
-"matemático. Com a configuração @samp{t4h}, @command{texi2any} tenta usar o "
-"programa @command{tex4ht}. Com a configuração @samp{mathjax}, "
-"@command{texi2any} insere referências nos arquivos da saída gerada para "
-"conjuntos de comandos sequenciados MathJax para formatar o material. A opção "
-"MathJax exige que JavaScript esteja habilitado no navegador para funcionar. "
-"Veja-se também @ref{Variáveis de Personalização da MathJax}, @ref{Variáveis "
-"de Personalização do @command{latex2html}} e @ref{Variáveis de "
-"Personalização do @command{tex4ht}}."
+msgstr "Por padrão, a saída HTML é apenas enfatizada. @command{texi2any} fornece quatro opções para exibir expressões matemáticas formatadas corretamente para HTML. Você consegue selecioná-las com a variável @code{HTML_MATH} (@pxref{Personalização do HTML para Matemática}). Com @code{HTML_MATH} configurada para @samp{l2h}, @command{texi2any} tenta usar o programa @command{latex2html} para produzir arquivos de imagem para material matemático. Com a configuração @samp{t4h}, @command{texi2any} tenta usar o programa @command{tex4ht}. Com a configuração @samp{mathjax}, @command{texi2any} insere referências nos arquivos da saída gerada para conjuntos de comandos sequenciados MathJax para formatar o material. Com a configuração @samp{katex}, @command{texi2any} insere referências nos arquivos da saída gerada para KaTeX (JavaScript e CSS) para formatar o material. As opções MathJax e KaTeX exigem que JavaScript esteja habilitado no navegador para funcionarem. Veja-se também @ref{Variáveis de Personalização da MathJax}, @ref{Variáveis de Personalização da KaTeX}, @ref{Variáveis de Personalização do @command{latex2html}} e @ref{Variáveis de Personalização do @command{tex4ht}}."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:10516
@@ -31424,17 +31344,6 @@ msgstr "@nodedescription Suportando idiomas diferentes do Inglês."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12191
-#, fuzzy
-#| msgid ""
-#| "Many Texinfo manuals are written in English because it is often used as a "
-#| "common language in computer engineering in general, and in free software "
-#| "projects in particular.  Texinfo, however, aims to support writing in any "
-#| "language.  This area still needs work for @TeX{} to be able to support "
-#| "any language.  More generally translations for strings output in "
-#| "documents are missing for many languages and conventions for installation "
-#| "of manuals and cross-references in multilingual environments are still "
-#| "unclear.  (If you are the one helping to translate the fixed strings "
-#| "written to documents, @pxref{Internationalization of Document Strings}.)"
 msgid ""
 "Many Texinfo manuals are written in English.  Texinfo, however, aims to "
 "support writing in any language.  This area still needs work for @TeX{} to "
@@ -31443,18 +31352,7 @@ msgid ""
 "installation of manuals and cross-references in multilingual environments "
 "are still unclear.  (If you are helping to translate the fixed strings "
 "written to documents, @pxref{Internationalization of Document Strings}.)"
-msgstr ""
-"Muitos manuais Texinfo são escritos em inglês porque ele frequentemente é "
-"usado como um idioma comum na engenharia da computação em geral, e em "
-"projetos de software livre em particular. O Texinfo, no entanto, visa a "
-"apoiar a escrita em qualquer idioma. Essa área ainda precisa de trabalho "
-"para que o @TeX{} esteja apto para suportar qualquer idioma. De modo mais "
-"geral, traduções para sequências de caracteres produzidas em documentos "
-"estão ausentes para muitos idiomas e as convenções para instalação de "
-"manuais e as referências cruzadas em ambientes multilíngues ainda não estão "
-"claras. (Se for você quem estiver ajudando a traduzir as sequências fixas de "
-"caracteres escritas em documentos, @pxref{Internacionalização de Sequências "
-"de Caracteres de Documentos})."
+msgstr "Muitos manuais Texinfo são escritos em inglês. O Texinfo, no entanto, visa a apoiar a escrita em qualquer idioma. Essa área ainda precisa de trabalho para que o @TeX{} esteja apto para suportar qualquer idioma. Adicionalmente, traduções para sequências de caracteres produzidas em documentos estão ausentes para muitos idiomas e as convenções para instalação de manuais e as referências cruzadas em ambientes multilíngues ainda não estão claras. (Se você estiver ajudando a traduzir as sequências fixas de caracteres escritas em documentos, @pxref{Internacionalização de Sequências de Caracteres de Documentos})."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:12192
@@ -31464,38 +31362,13 @@ msgstr "Localidade, declarando"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12198
-#, fuzzy
-#| msgid ""
-#| "The current document locale is mainly determined by the main language and "
-#| "optional country code, set by @code{@@documentlanguage}.  The document "
-#| "@dfn{script} (also called alphabet) is set by @code{@@documentscript}.  "
-#| "For example the Serbian language is generally written in the Cyrillic "
-#| "alphabet, but can also be written in the Latin alphabet.  Lastly language "
-#| "variants that cannot be specified with the country code are set with "
-#| "@code{@@documentlanguagevariant}.  These variants may correspond to "
-#| "dialects or specific orthographies, among others.  "
-#| "@code{@@documentlanguagevariant} should rarely be useful for technical "
-#| "documentation, but is needed in Texinfo to make sure that all the "
-#| "languages can be specified."
 msgid ""
 "The current document locale is mainly determined by the language and "
 "optional country code, set by @code{@@documentlanguage}.  The document "
 "@dfn{script} (also called alphabet) is set by @code{@@documentscript}.  For "
 "example the Serbian language is generally written in the Cyrillic alphabet, "
 "but can also be written in the Latin alphabet."
-msgstr ""
-"A localidade atual do documento é determinada principalmente pelo idioma "
-"principal e pelo código opcional do país, configurado por "
-"@code{@@documentlanguage}. O @dfn{script} do documento (também chamado de "
-"alfabeto) é configurado por @code{@@documentscript}. Por exemplo,  o idioma "
-"sérvio geralmente é escrito no alfabeto cirílico, mas também pode ser "
-"escrito no alfabeto latino. Por último, as variantes de idioma que não "
-"puderem ser especificadas com o código do país são configuradas com "
-"@code{@@documentlanguagevariant}. Essas variantes possivelmente correspondam "
-"a dialetos ou a ortografias específicas, entre outros. "
-"@code{@@documentlanguagevariant} raramente deveria ser útil para "
-"documentação técnica, mas é necessário no Texinfo para garantir que todos os "
-"idiomas consigam ser especificados."
+msgstr "A localidade atual do documento é determinada principalmente pelo idioma e pelo código opcional do país, configurado por @code{@@documentlanguage}. O @dfn{script} do documento (também chamado de alfabeto) é configurado por @code{@@documentscript}. Por exemplo, o idioma sérvio geralmente é escrito no alfabeto cirílico, mas também pode ser escrito no alfabeto latino."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12204
@@ -31554,16 +31427,10 @@ msgstr "Idioma do documento, declarando"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12222
-#, fuzzy
-#| msgid ""
-#| "The @code{@@documentlanguage} command declares the current document main "
-#| "language.  Write it on a line by itself, near the beginning of the file."
 msgid ""
 "The @code{@@documentlanguage} command declares the current document "
 "language.  Write it on a line by itself, near the beginning of the file:"
-msgstr ""
-"O comando @code{@@documentlanguage} declara o atual idioma principal do "
-"documento. Escreva-o em uma linha dedicada, perto do começo do arquivo."
+msgstr "O comando @code{@@documentlanguage} declara o atual idioma do documento. Escreva-o em uma linha dedicada, perto do começo do arquivo."
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:12225
@@ -31573,23 +31440,11 @@ msgstr "@@documentlanguage @var{ll}[_@var{CC}]\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12231
-#, fuzzy
-#| msgid ""
-#| "Include a two-letter (or three-letter) ISO@tie{}639 language code "
-#| "(@var{ll}) following the command name, optionally followed by an "
-#| "underscore and two-letter ISO@tie{}3166 country code (@var{CC}).  If you "
-#| "have a multilingual document, the intent is to be able to use this "
-#| "command multiple times, to declare each language change."
 msgid ""
 "Include a two-letter (or three-letter) ISO@tie{}639 language code (@var{ll}) "
 "following the command name, optionally followed by an underscore and two-"
 "letter ISO@tie{}3166 country code (@var{CC})."
-msgstr ""
-"Inclua um código de idioma ISO@tie{}639 de duas letras (ou de três letras) "
-"(@var{ll}) seguindo o nome do comando, opcionalmente seguido por um "
-"sublinhado e código de país ISO@tie{}3166 de duas letras (@var{CC}). Se você "
-"tiver um documento multi idioma, a intenção é a de poder usar esse comando "
-"várias vezes, para declarar cada mudança de idioma."
+msgstr "Inclua um código de idioma ISO@tie{}639 de duas letras (ou de três letras) (@var{ll}) seguindo o nome do comando, opcionalmente seguido por um sublinhado e código de país ISO@tie{}3166 de duas letras (@var{CC})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12236
@@ -31612,22 +31467,12 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12244
-#, fuzzy
-#| msgid ""
-#| "The @code{@@documentlanguagevariant} command declares additional language "
-#| "variants on top of the main language (and optional country code).  A list "
-#| "of variants can be specified.  Write it on a line by itself, after "
-#| "@code{@@documentlanguage}."
 msgid ""
 "The @code{@@documentlanguagevariant} command declares additional language "
 "variants on top of the argument to @code{@@documentlanguage}.  It can take a "
 "list of several variants, separated by commas.  Write it on a line by "
 "itself, after @code{@@documentlanguage}:"
-msgstr ""
-"O comando @code{@@documentlanguagevariant} declara variantes adicionais de "
-"idioma além do idioma principal (e código opcional de país). Uma lista de "
-"variantes pode ser especificada. Escreva-o sozinho em uma linha dedicada, "
-"depois de @code{@@documentlanguage}."
+msgstr "O comando @code{@@documentlanguagevariant} declara variantes adicionais de idioma no topo do argumento para @code{@@documentlanguage}. Ele pode receber uma lista de variantes separadas por vírgulas. Escreva-o em uma linha dedicada, depois de @code{@@documentlanguage}."
 
 #. type: findex
 #: texinfo/phase_1/upstream/texinfo.texi:12245
