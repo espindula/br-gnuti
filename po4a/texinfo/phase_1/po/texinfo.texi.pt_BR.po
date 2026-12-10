@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-05 19:48-0300\n"
+"PO-Revision-Date: 2026-12-10 14:04-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -9043,21 +9043,10 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3546
-#, fuzzy
-#| msgid ""
-#| "Space characters in a menu are preserved as-is in the Info output; this "
-#| "allows you to format the menu as you wish.  Unfortunately you must type "
-#| "node names without any extra spaces or some versions of some Info readers "
-#| "will not find the node (@pxref{Node Line Requirements})."
 msgid ""
 "Space characters in a menu are preserved as-is in the Info output; this "
 "allows you to format the menu as you wish (@pxref{Node Line Requirements})."
-msgstr ""
-"Os caracteres de espaço em um menu são preservados como estão na saída Info; "
-"isso te permite formatar o menu como você desejar. Infelizmente, você "
-"precisa digitar os nomes de nó sem quaisquer espaços extras ou algumas "
-"versões de alguns leitores Info não encontrarão o nó (@pxref{Exigências da "
-"Linha do Nó})."
+msgstr "Os caracteres de espaço em um menu são preservados como estão na saída Info; isso te permite formatar o menu como você desejar (@pxref{Exigências da Linha do Nó})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3555
@@ -9309,36 +9298,19 @@ msgstr "Nós desestruturados"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3649
-#, fuzzy
-#| msgid ""
-#| "All the examples of nodes in this chapter so far have used a "
-#| "@code{@@node} line followed by a structuring command (such as "
-#| "@code{@@chapter})."
 msgid ""
 "All the examples of nodes in this chapter so far have used a @code{@@node} "
 "line followed by a sectioning command (such as @code{@@chapter})."
-msgstr ""
-"Todos os exemplos de nós neste capítulo até agora usaram uma linha "
-"@code{@@node} seguida por um comando de estruturação (como @code{@@chapter})."
+msgstr "Todos os exemplos de nós neste capítulo até agora usaram uma linha @code{@@node} seguida por um comando de seccionamento (como @code{@@chapter})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3655
-#, fuzzy
-#| msgid ""
-#| "However, you can also create nodes without using a structuring command.  "
-#| "You may find this useful if you do not want your manual (or parts of a "
-#| "manual) to have a hierarchical structure, with chapters superior to "
-#| "sections, sections superior to sub-sections and so on."
 msgid ""
 "However, you can also create nodes without using a sectioning command.  You "
 "may find this useful if you do not want your manual (or parts of a manual) "
 "to have a hierarchical structure, with chapters superior to sections, "
 "sections superior to sub-sections and so on."
-msgstr ""
-"No entanto, você também pode criar nós sem usar um comando de estruturação. "
-"Você pode achar isso útil se não quiser que teu manual (ou partes de um "
-"manual) tenha uma estrutura hierárquica, com capítulos superiores às seções, "
-"seções superiores às subseções e assim por diante."
+msgstr "No entanto, você também consegue criar nós sem usar um comando de seccionamento. Você possivelmente ache isso útil se não quiser que teu manual (ou partes de um manual) tenha uma estrutura hierárquica, com capítulos superiores às seções, seções superiores às subseções e assim por diante."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3664
@@ -9518,12 +9490,11 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3734
-#, fuzzy, no-wrap
-#| msgid "This is a string.\n"
+#, no-wrap
 msgid ""
 "This is topic 4\n"
 "\n"
-msgstr "Esta é uma sequência de caracteres.\n"
+msgstr "Este é o tópico 4\n\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3740
@@ -9536,18 +9507,14 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3743
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node First\n"
-#| "@@chapter First Chapter\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@node guide2\n"
 "@@chapter guide 2 for an in depth use\n"
 "\n"
 msgstr ""
-"@@node Primeiro\n"
-"@@chapter Primeiro Capítulo\n"
+"@@node guia2\n"
+"@@chapter guia 2 para um uso profundo\n"
 "\n"
 
 #. type: example
@@ -9573,17 +9540,15 @@ msgstr ""
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:3758
-#, fuzzy, no-wrap
-#| msgid "Command definitions"
+#, no-wrap
 msgid "Node Command Regions"
-msgstr "Definições de comando"
+msgstr "Regiões de Comand de Nó"
 
 #. type: section
 #: texinfo/phase_1/upstream/texinfo.texi:3759
-#, fuzzy, no-wrap
-#| msgid "Using the @code{@@table} Command"
+#, no-wrap
 msgid "Using @code{@@node} Commands to Separate Regions"
-msgstr "Usando o Comando @code{@@table}"
+msgstr "Usando Comandos @code{@@node} para Separar Regiões"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3767
@@ -9625,50 +9590,38 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3787
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Top\n"
-#| "@@top Short Sample\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@node Top\n"
 "@@top top\n"
 "\n"
 msgstr ""
 "@@node Top\n"
-"@@top Amostra Curta\n"
+"@@top topo\n"
 "\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3790
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node First Chapter\n"
-#| "@@chapter First Chapter\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@node First chapter\n"
 "@@chapter First chapter\n"
 "\n"
 msgstr ""
 "@@node Primeiro Capítulo\n"
-"@@chapter Primeiro Capítulo\n"
+"@@chapter Primeiro capítulo\n"
 "\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3793
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node First Section\n"
-#| "@@section First Section\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@node Big section 1\n"
 "@@section Big section 1\n"
 "\n"
 msgstr ""
-"@@node Primeira Seção\n"
-"@@section Primeira Seção\n"
+"@@node Grande Seção 1\n"
+"@@section Grande seção 1\n"
 "\n"
 
 #. type: example
@@ -9681,12 +9634,11 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3797
-#, fuzzy, no-wrap
-#| msgid "@@subsection This is a subsection\n"
+#, no-wrap
 msgid ""
 "@@subsection Big section Subsection 1\n"
 "\n"
-msgstr "@@subsection Esta é uma subseção\n"
+msgstr "@@subsection Subseção 1 da Grande seção\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3799
@@ -9698,51 +9650,42 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3801
-#, fuzzy, no-wrap
-#| msgid "@@subsection This is a subsection\n"
+#, no-wrap
 msgid ""
 "@@subsection Big section Subsection 2\n"
 "\n"
-msgstr "@@subsection Esta é uma subseção\n"
+msgstr "@@subsection Subseção 2 da Grande seção\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3804
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node First Section\n"
-#| "@@section First Section\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@node Big section 2\n"
 "@@section Big section 2\n"
 "\n"
 msgstr ""
-"@@node Primeira Seção\n"
-"@@section Primeira Seção\n"
+"@@node Grande seção 2\n"
+"@@section Grande seção 2\n"
 "\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3807
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node    Chapter 2\n"
-#| "@@chapter Chapter 2\n"
+#, no-wrap
 msgid ""
 "@@node Second chapter.  Smaller\n"
 "@@chapter Second chapter\n"
 "\n"
 msgstr ""
-"@@node    Capítulo 2\n"
-"@@chapter Capítulo 2\n"
+"@@node Segundo capítulo\n"
+"@@chapter Segundo capítulo\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3809
-#, fuzzy, no-wrap
-#| msgid "@code{@@section}: Sections Below Chapters"
+#, no-wrap
 msgid ""
 "@@section Second chapter sec 1\n"
 "\n"
-msgstr "@code{@@section}: Seções Abaixo de Capítulos"
+msgstr "@@section Seção 1 do Segundo capítulo"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3811
@@ -9754,12 +9697,11 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3813
-#, fuzzy, no-wrap
-#| msgid "@code{@@section}: Sections Below Chapters"
+#, no-wrap
 msgid ""
 "@@section Second chapter sec 2\n"
 "\n"
-msgstr "@code{@@section}: Seções Abaixo de Capítulos"
+msgstr "@@section Seção 2 do Segundo capítulo"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3815
@@ -9806,22 +9748,13 @@ msgstr "nodedescription"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3841
-#, fuzzy
-#| msgid ""
-#| "You can provide a short description of the purpose of a node by using the "
-#| "@code{@@nodedescription} command following the @code{@@node} line.  Such "
-#| "a description might elaborate on or extend the information in the node "
-#| "name itself."
 msgid ""
 "You can provide a short description of the purpose of a node by using the "
 "@code{@@nodedescription} command following the @code{@@node} or sectioning "
 "command (such as @code{@@chapter} or @code{@@section}))  beginning the "
 "node.  Such a description might elaborate on or extend the information in "
 "the node name itself."
-msgstr ""
-"Você pode fornecer uma breve descrição do propósito de um nó usando o "
-"comando @code{@@nodedescription} seguindo a linha @code{@@node}. Essa "
-"descrição pode elaborar ou estender as informações no próprio nome do nó."
+msgstr "Você pode fornecer uma breve descrição do propósito de um nó usando o comando @code{@@nodedescription} seguindo o comando @code{@@node} ou de seccionamento (como @code{@@chapter} ou @code{@@section}) iniciando o nó. Essa descrição pode elaborar ou estender as informações no próprio nome do nó."
 
 #. type: findex
 #: texinfo/phase_1/upstream/texinfo.texi:3842
@@ -9862,18 +9795,11 @@ msgstr "Aqui está um exemplo do uso desses comandos:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3857
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Tools\n"
-#| "@@chapter Tools\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@chapter Tools\n"
 "\n"
-msgstr ""
-"@@node Ferramentas\n"
-"@@chapter Ferramentas\n"
-"\n"
+msgstr "@@chapter Ferramentas\n\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3859
@@ -9887,20 +9813,14 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3862
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Screwdrivers\n"
-#| "@@nodedescription Flathead and Phillips.\n"
-#| "@@section Screwdrivers\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@section Screwdrivers\n"
 "@@nodedescription Flathead and Phillips.\n"
 "\n"
 msgstr ""
-"@@node Chaves de fenda\n"
-"@@nodedescription Ponta Chata e Phillips.\n"
 "@@section Chaves de fenda\n"
+"@@nodedescription Ponta Chata e Phillips.\n"
 "\n"
 
 #. type: example
@@ -9915,15 +9835,7 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3871
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@node Drills\n"
-#| "@@nodedescriptionblock\n"
-#| "Making holes in things with power screwdrivers, drill drivers, combi\n"
-#| "drills, impact drivers, hammer drills, breakers and demolition drills.\n"
-#| "@@end nodedescriptionblock\n"
-#| "@@section Drills\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "@@node Drills\n"
 "@@nodedescriptionblock\n"
@@ -9939,7 +9851,7 @@ msgstr ""
 "broca, brocas combi, controladores de impacto, brocas martelo, disjuntores\n"
 "e brocas de demolição.\n"
 "@@end nodedescriptionblock\n"
-"@@section Brocas\n"
+"@@section Brocas: Fazendo Buracos\n"
 "\n"
 
 #. type: example
@@ -10053,24 +9965,20 @@ msgstr ""
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:3917
-#, fuzzy, no-wrap
-#| msgid "Cross Reference Parts"
+#, no-wrap
 msgid "Cross Reference Targets"
-msgstr "Partes de Referência Cruzada"
+msgstr "Alvos de Referência Cruzada"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3919
-#, fuzzy
-#| msgid "@nodedescription Defining arbitrary cross-reference targets"
 msgid "@nodedescription Defining the target of a cross-reference."
-msgstr "@nodedescription Definindo alvos arbitrários de referências cruzadas"
+msgstr "@nodedescription Definindo o alvo de uma referência cruzada."
 
 #. type: section
 #: texinfo/phase_1/upstream/texinfo.texi:3919
-#, fuzzy, no-wrap
-#| msgid "Cross-reference parts"
+#, no-wrap
 msgid "Cross-reference Targets"
-msgstr "Partes da referência cruzada"
+msgstr "Alvos de Referência Cruzada"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3924
@@ -10088,17 +9996,14 @@ msgstr ""
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:3928
-#, fuzzy, no-wrap
-#| msgid "@code{@@macro} and @code{@@unmacro} lines;"
+#, no-wrap
 msgid "An @code{@@anchor} or @code{@@namedanchor} command"
-msgstr "linhas @code{@@macro} e @code{@@unmacro};"
+msgstr "Um comando {@@anchor} ou @code{@@namedanchor}"
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:3930
-#, fuzzy
-#| msgid "@code{@@anchor}"
 msgid "(@pxref{@code{@@anchor}})."
-msgstr "@code{@@anchor}"
+msgstr "(@pxref{@code{@@anchor}})."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:3931
@@ -11632,26 +11537,13 @@ msgstr "Nós, deletando ou renomeando"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:4696
-#, fuzzy
-#| msgid ""
-#| "When you delete or rename a node, it is usually a good idea to define an "
-#| "@code{@@anchor} with the old name.  That way, any links to the old node, "
-#| "whether from other Texinfo manuals or general web pages, keep working.  "
-#| "Place any such anchors at the start of the node, after the @samp{@@node} "
-#| "line and any structuring or heading command line."
 msgid ""
 "When you delete or rename a node, it is usually a good idea to define an "
 "@code{@@anchor} with the old name.  That way, any links to the old node, "
 "whether from other Texinfo manuals or general web pages, keep working.  "
 "Place any such anchors at the start of the node, after the @samp{@@node} "
 "line and any sectioning or heading command line."
-msgstr ""
-"Quando você deletar ou renomear um nó, geralmente é uma boa ideia definir um "
-"@code{@@anchor} com o nome antigo. Dessa maneira, quaisquer linques para o "
-"nó antigo, sejam originários de outros manuais Texinfo ou de páginas web em "
-"geral, continuarão funcionando. Coloque quaisquer de tais âncoras no início "
-"do nó, depois da linha @samp{@@node} e qualquer linha de comando de "
-"estruturamento ou de cabeçalho."
+msgstr "Quando você deletar ou renomear um nó, geralmente é uma boa ideia definir um @code{@@anchor} com o nome antigo. Dessa maneira, quaisquer linques para o nó antigo, sejam originários de outros manuais Texinfo ou de páginas web em geral, continuarão funcionando. Coloque quaisquer de tais âncoras no início do nó, depois da linha @samp{@@node} e qualquer linha de comando de seccionamento ou de cabeçalho."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:4701
@@ -21177,20 +21069,12 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:8410
-#, fuzzy
-#| msgid ""
-#| "Here is the beginning of the chapter in this manual called ``Ending a "
-#| "Texinfo File''.  This shows a @code{@@node} line followed by a "
-#| "@code{@@chapter} line, and then by indexing lines."
 msgid ""
 "Indexing commands often follow sectioning commands.  For example, here is "
 "the beginning of the chapter in this manual called ``Ending a Texinfo "
 "File''.  This shows a @code{@@node} line followed by a @code{@@chapter} "
 "line, and then by indexing lines."
-msgstr ""
-"Aqui está o começo do capítulo neste manual chamado ``Finalizando um Arquivo "
-"Texinfo''. Isso mostra uma linha @code{@@node} seguida por uma linha "
-"@code{@@chapter} e, em seguida, por linhas de indexação."
+msgstr "Comandos de indexação frequentemente seguem comandos de seccionamento. Por exemplo, aqui está o começo do capítulo neste manual chamado ``Finalizando um Arquivo Texinfo''. Isso mostra uma linha @code{@@node} seguida por uma linha @code{@@chapter} e, então, por linhas de indexação."
 
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:8418
@@ -21830,17 +21714,11 @@ msgstr "@@printindex cp\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:8647
-#, fuzzy
-#| msgid ""
-#| "The text @samp{Index} needs to appear in the name of the node containing "
-#| "the index for the index to be found by Info readers."
 msgid ""
 "The text @samp{Index} needs to appear in the name of the node containing the "
 "index for the index to be found by some Info readers, including those from "
 "older Texinfo releases."
-msgstr ""
-"O texto @samp{Index} precisa aparecer no nome do nó que contém o índice para "
-"que o índice seja encontrado por leitores Info."
+msgstr "O texto @samp{Index} precisa aparecer no nome do nó que contém o índice para que o índice seja encontrado por alguns leitores Info, incluindo aqueles originários de antigos lançamentos do Texinfo."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:8659
