@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-10 17:18-0300\n"
+"PO-Revision-Date: 2026-12-11 20:42-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -31553,10 +31553,9 @@ msgstr "@@documentscript [@var{script}]\n"
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:12277
-#, fuzzy, no-wrap
-#| msgid "MathJax scripts"
+#, no-wrap
 msgid "Latin script"
-msgstr "Conjuntos de comandos sequenciados MathJax"
+msgstr "Conjunto de comandos sequenciados latino"
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:12278
@@ -31566,34 +31565,18 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12282
-#, fuzzy
-#| msgid ""
-#| "Include a script name, either a four letter ISO@tie{}15924 script code "
-#| "name, such as @samp{Latn} or a well-known alias, such as @samp{latin} or "
-#| "@samp{cyrillic} following the command name.  An empty argument unsets the "
-#| "script."
 msgid ""
 "Follow the command by a script name: either a four-letter ISO@tie{}15924 "
 "script code name, such as @samp{Latn}, or a well-known synonym, such as "
 "@samp{latin} or @samp{cyrillic}.  An empty argument unsets the script."
-msgstr ""
-"Inclua um nome de script, ou um nome de código de script ISO@tie{}15924 de "
-"quatro letras, como @samp{Latn}, ou um apelido bem conhecido, como "
-"@samp{latin} ou @samp{cyrillic}, seguindo o nome do comando. Um argumento "
-"vazio desconfigura o script."
+msgstr "Siga o comando por um nome de script, ou um nome de código de script ISO@tie{}15924 de quatro letras, como @samp{Latn}, ou um apelido bem conhecido, como @samp{latin} ou @samp{cyrillic}, seguindo o nome do comando. Um argumento vazio desconfigura o script."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12285
-#, fuzzy
-#| msgid ""
-#| "Setting @code{@@documentlanguage} unsets both language variants and "
-#| "script."
 msgid ""
 "Any use of @code{@@documentlanguage} resets both language variants and "
 "script."
-msgstr ""
-"Configurar-se @code{@@documentlanguage} desconfigura ambos, variantes de "
-"idioma e script."
+msgstr "Qualquer uso do @code{@@documentlanguage} reconfigura ambos, variantes de idioma e script."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:12286
@@ -31762,22 +31745,12 @@ msgstr "Códigos de script ISO 15924"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12347
-#, fuzzy
-#| msgid ""
-#| "We use the IANA language subtag registry @url{https://www.iana.org/"
-#| "assignments/language-subtag-registry} to get the up-to-date list of "
-#| "ISO@tie{}639 languages, ISO@tie{}3166 country codes, ISO@tie{}15924 "
-#| "script code names and language variants names."
 msgid ""
 "We use the IANA language subtag registry @url{https://www.iana.org/"
 "assignments/language-subtag-registry} to get the up-to-date list of ISO@tie{}"
 "639 languages, ISO@tie{}3166 country codes, ISO@tie{}15924 script code names "
 "and names of language variants."
-msgstr ""
-"Nós usamos o registro de subetiquetas de idiomas da IANA @url{https://"
-"www.iana.org/assignments/language-subtag-registry} para obter a lista "
-"atualizada de idiomas ISO@tie{}639, códigos de países ISO@tie{}3166, nomes "
-"de códigos de script ISO@tie{}15924 e nomes de variantes de idiomas."
+msgstr "Nós usamos o registro de subetiquetas de idiomas da IANA @url{https://www.iana.org/assignments/language-subtag-registry} para obter a lista atualizada de idiomas ISO@tie{}639, códigos de países ISO@tie{}3166, nomes de códigos de script ISO@tie{}15924 e nomes das variantes de idiomas."
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:12349
@@ -31861,15 +31834,6 @@ msgstr "@@documentencoding @var{codificação}\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12384
-#, fuzzy
-#| msgid ""
-#| "UTF-8 should always be the best choice for the encoding.  Texinfo still "
-#| "supports additional encodings, mainly for compatibility with older "
-#| "manuals@footnote{@command{texi2any} supports more encodings for Texinfo "
-#| "manuals, potentially all the encodings supported by both Perl and iconv "
-#| "(@pxref{Generic Charset Conversion,,, libc, The GNU C Library}).  The "
-#| "support in output formats may be lacking, however, especially for "
-#| "@LaTeX{} output.}:"
 msgid ""
 "UTF-8 should always be the best choice for the encoding.  Texinfo still "
 "supports additional encodings@footnote{An additional encoding may be "
@@ -31881,14 +31845,7 @@ msgid ""
 "(@pxref{Generic Charset Conversion,,, libc, The GNU C Library}).  The "
 "support in output formats may be lacking, however, especially for @LaTeX{} "
 "output.}:"
-msgstr ""
-"UTF-8 deveria ser sempre a melhor escolha para a codificação.  O Texinfo "
-"ainda suporta codificações adicionais, principalmente para compatibilidade "
-"com manuais mais antigos@footnote{@command{texi2any} suporta mais "
-"codificações para manuais do Texinfo, potencialmente todas as codificações "
-"suportadas por Perl e iconv (@pxref{Generic Charset Conversion,,, libc, A "
-"Biblioteca C GNU}).  No entanto, o suporte em formatos de saída "
-"possivelmente seja insuficiente, especialmente para a saída @LaTeX{}.}:"
+msgstr "UTF-8 deveria ser sempre a melhor escolha para a codificação. O Texinfo ainda suporta codificações adicionais@footnote{Uma codificação adicional pode ser substituída por uma codificação compatível pelo @command{texi2any}, tanto na entrada quanto na saída, para seguir as convenções anteriores de uso e permitir que mais glifos estejam disponíveis na codificação de saída.}, principalmente para compatibilidade com manuais mais antigos@footnote{@command{texi2any} suporta mais codificações para manuais do Texinfo, potencialmente todas as codificações suportadas por Perl e iconv (@pxref{Generic Charset Conversion,,, libc, A Biblioteca C GNU}). No entanto, o suporte em formatos de saída possivelmente seja insuficiente, especialmente para a saída @LaTeX{}.}:"
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:12386
@@ -31977,15 +31934,6 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:12416
-#, fuzzy
-#| msgid ""
-#| "For most output formats, the output encoding is set to the input "
-#| "encoding.  For EPUB and LaTeX output, however, the input encoding is "
-#| "ignored and the output encoding is set to UTF-8.  You can set the "
-#| "@code{OUTPUT_ENCODING_NAME} customization variable to set the output "
-#| "encoding name to a different value, except for EPUB.  When outputting "
-#| "EPUB, the @code{OUTPUT_ENCODING_NAME} value is ignored because the "
-#| "encoding is mandated by the standard."
 msgid ""
 "For most output formats, the output encoding is based on the input "
 "encoding.  For EPUB and LaTeX output, however, the input encoding is ignored "
@@ -31994,15 +31942,7 @@ msgid ""
 "encoding name on a different value, except for EPUB.  When outputting EPUB, "
 "the @code{OUTPUT_ENCODING_NAME} value is ignored because the encoding is "
 "mandated by the standard."
-msgstr ""
-"Para a maioria dos formatos de saída, a codificação da saída gerada é "
-"configurada como a codificação de entrada. Para saída EPUB e LaTeX, "
-"entretanto, a codificação de entrada é ignorada e a codificação da saída "
-"gerada é configurada como UTF-8. Você consegue configurar a variável de "
-"personalização @code{OUTPUT_ENCODING_NAME} para configurar o nome da "
-"codificação da saída gerada com um valor diferente, exceto para EPUB. Ao "
-"gerar EPUB, o valor de @code{OUTPUT_ENCODING_NAME} é ignorado porque a "
-"codificação é imposta pelo padrão."
+msgstr "Para a maioria dos formatos de saída, a codificação da saída gerada é baseada na codificação de entrada. Para saída EPUB e LaTeX, entretanto, a codificação de entrada é ignorada e a codificação da saída gerada é configurada como UTF-8. Você consegue configurar a variável de personalização @code{OUTPUT_ENCODING_NAME} para basear o nome da codificação da saída gerada em um valor diferente, exceto para EPUB. Ao gerar EPUB, o valor de @code{OUTPUT_ENCODING_NAME} será ignorado porque a codificação é imposta pelo padrão."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:12417
@@ -39208,38 +39148,20 @@ msgstr "-D '@var{var} @var{valor}'"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:15237
-#, fuzzy
-#| msgid ""
-#| "Cause the Texinfo variable @var{var} to be defined.  This is equivalent "
-#| "to @code{@@set @var{var}} in the Texinfo file (@pxref{@code{@@set @@clear "
-#| "@@value}})."
 msgid ""
 "Cause the Texinfo flag @var{var} to be defined.  This is equivalent to "
 "@code{@@set @var{var}} in the Texinfo file (@pxref{@code{@@set @@clear "
 "@@value}})."
-msgstr ""
-"Faz com que a variável @var{var} do Texinfo seja definida. Isso é "
-"equivalente a @code{@@set @var{var}} no arquivo do Texinfo "
-"(@pxref{@code{@@set @@clear @@value}})."
+msgstr "Faz com que o sinalizador @var{var} do Texinfo seja definido. Isso é equivalente a @code{@@set @var{var}} no arquivo do Texinfo (@pxref{@code{@@set @@clear @@value}})."
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:15242
-#, fuzzy
-#| msgid ""
-#| "The argument to the option is always one word to the shell; if it "
-#| "contains internal whitespace, the first word is taken as the variable "
-#| "name and the remainder as the value.  For example, @code{-D 'myvar "
-#| "someval'} is equivalent to @code{@@set myvar someval}."
 msgid ""
 "The argument to the option is always one word to the shell; if it contains "
 "internal whitespace, the first word is taken as the flag name and the "
 "remainder as the value.  For example, @code{-D 'myvar someval'} is "
 "equivalent to @code{@@set myvar someval}."
-msgstr ""
-"O argumento para a opção é sempre uma palavra para o shell; se ela contiver "
-"espaços em branco internos, a primeira palavra será considerada como o nome "
-"da variável e o restante como o valor. Por exemplo, @code{-D 'minhavar "
-"algumvalor'} é equivalente a @code{@@set minhavar algumvalor}."
+msgstr "O argumento para a opção é sempre uma palavra para o shell; se ela contiver espaços em branco internos, a primeira palavra será tida como o nome do sinalizador e o restante como o valor. Por exemplo, @code{-D 'minhavar algumvalor'} é equivalente a @code{@@set minhavar algumvalor}."
 
 #. type: opindex
 #: texinfo/phase_1/upstream/texinfo.texi:15243
@@ -39268,22 +39190,12 @@ msgstr "--document-language"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:15253
-#, fuzzy
-#| msgid ""
-#| "Use @var{lang} as main language to translate Texinfo keywords which end "
-#| "up in the output document.  The default is the language specified by the "
-#| "@code{@@documentlanguage} command if there is one, otherwise English "
-#| "strings are output (@pxref{Setting the language})."
 msgid ""
 "Use @var{lang} as the language to translate Texinfo keywords which end up in "
 "the output document.  The default is the language specified by the "
 "@code{@@documentlanguage} command if there is one, otherwise English strings "
 "are output (@pxref{Setting the language})."
-msgstr ""
-"Use @var{idioma} como idioma princípal para traduzir palavras-chave Texinfo "
-"que acabam no documento de saída. O padrão é o idioma especificado pelo "
-"comando @code{@@documentlanguage}, se existir um, caso contrário, sequências "
-"inglesas de caracteres serão geradas (@pxref{Configurando o idioma})."
+msgstr "Use @var{idioma} como o idioma para traduzir palavras-chave Texinfo que acabam no documento de saída. O padrão é o idioma especificado pelo comando @code{@@documentlanguage}, se existir um, caso contrário, sequências inglesas de caracteres serão geradas (@pxref{Configurando o idioma})."
 
 #. type: opindex
 #: texinfo/phase_1/upstream/texinfo.texi:15254
@@ -40139,17 +40051,11 @@ msgstr "-o @var{destino}"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:15562
-#, fuzzy
-#| msgid ""
-#| "Specify that the output should be directed to @var{dest}.  If @var{dest} "
-#| "is @samp{-}, output goes to standard output."
 msgid ""
 "Specify that the output should be directed to @var{dest}.  If @var{dest} is "
 "@samp{-}, output goes to standard output.  @xref{Setting the Output File "
 "Name}."
-msgstr ""
-"Especifique que a saída gerada deveria ser direcionada para @var{destino}. "
-"Se @var{destino} for @samp{-}, a saída gerada irá para a saída padrão."
+msgstr "Especifique que a saída gerada deveria ser direcionada para @var{destino}. Se @var{destino} for @samp{-}, a saída gerada irá para a saída padrão. @xref{Configurando o Nome do Arquivo da Saída Gerada}."
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:15566
@@ -40230,10 +40136,9 @@ msgstr ""
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:15595
-#, fuzzy, no-wrap
-#| msgid "@samp{0} or @samp{none}"
+#, no-wrap
 msgid "@samp{asis} or @samp{-2}"
-msgstr "@samp{0} ou @samp{none}"
+msgstr "@samp{asis} ou @samp{-2}"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:15598
@@ -40703,15 +40608,6 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:15777
-#, fuzzy
-#| msgid ""
-#| "If the input has a @code{@@setfilename} line "
-#| "(@pxref{@code{@@setfilename}}), the argument is the output filename for "
-#| "Info output.  When producing another output format, @command{texi2any} "
-#| "will replace any final extension with the output format-specific "
-#| "extension (@samp{html} when generating HTML, for example), or add a dot "
-#| "followed by the extension (@samp{.html} for HTML) if the given name has "
-#| "no extension."
 msgid ""
 "If the input has a @code{@@setfilename} line (@pxref{@code{@@setfilename}}), "
 "the argument is the output filename for Info output.  When producing another "
@@ -40721,14 +40617,7 @@ msgid ""
 "the given name has no extension.  Note that a value given with @option{-o} "
 "takes priority over any file name specified in a @code{@@setfilename} line "
 "in the input."
-msgstr ""
-"Se a entrada contiver uma linha @code{@@setfilename} "
-"(@pxref{@code{@@setfilename}}), o argumento é o nome de arquivo da saída "
-"gerada para saída Info. Ao produzir outro formato de saída, "
-"@command{texi2any} substituirá qualquer extensão final pela extensão "
-"específica do formato de saída (@samp{html} ao gerar HTML, por exemplo) ou "
-"adicionará um ponto seguido pela extensão (@samp{.html} para HTML) se o nome "
-"fornecido não tiver extensão."
+msgstr "Se a entrada contiver uma linha @code{@@setfilename} (@pxref{@code{@@setfilename}}), o argumento é o nome de arquivo da saída gerada para saída Info. Ao produzir outro formato de saída, @command{texi2any} substituirá qualquer extensão final pela extensão específica do formato de saída (@samp{html} ao gerar HTML, por exemplo) ou adicionará um ponto seguido pela extensão (@samp{.html} para HTML) se o nome fornecido não contiver extensão. Observe-se que um valor fornecido com @option{-o} tem prioridade sobre qualquer nome de arquivo especificado em uma linha @code{@@setfilename} na entrada."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:15781
@@ -41326,24 +41215,7 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:16033
-#, fuzzy, no-wrap
-#| msgid ""
-#| "@@afivepaper            @@afourpaper        @@afourlatex\n"
-#| "@@afourwide             @@allowcodebreaks   @@bsixpaper\n"
-#| "@@contents              @@codequotebacktick\n"
-#| "@@codequoteundirected   @@deftypefnnewline  @@documentdescription\n"
-#| "@@documentencoding      @@documentlanguage  @@documentscript\n"
-#| "@@evenfooting           @@evenfootingmarks  @@evenheading\n"
-#| "@@evenheadingmarks      @@everyfooting      @@everyfootingmarks\n"
-#| "@@everyheading          @@everyheadingmarks\n"
-#| "@@exampleindent         @@firstparagraphindent\n"
-#| "@@fonttextsize          @@footnotestyle     @@frenchspacing\n"
-#| "@@headings              @@kbdinputstyle     @@microtype\n"
-#| "@@novalidate            @@oddfooting        @@oddfootingmarks\n"
-#| "@@oddheading            @@oddheadingmarks   @@pagesizes\n"
-#| "@@paragraphindent       @@setfilename       @@setchapternewpage\n"
-#| "@@shortcontents         @@smallbook         @@summarycontents\n"
-#| "@@urefbreakstyle        @@xrefautomaticsectiontitle\n"
+#, no-wrap
 msgid ""
 "@@afivepaper            @@afourpaper        @@afourlatex\n"
 "@@afourwide             @@allowcodebreaks   @@bsixpaper\n"
@@ -41375,9 +41247,9 @@ msgstr ""
 "@@headings              @@kbdinputstyle     @@microtype\n"
 "@@novalidate            @@oddfooting        @@oddfootingmarks\n"
 "@@oddheading            @@oddheadingmarks   @@pagesizes\n"
-"@@paragraphindent       @@setfilename       @@setchapternewpage\n"
-"@@shortcontents         @@smallbook         @@summarycontents\n"
-"@@urefbreakstyle        @@xrefautomaticsectiontitle\n"
+"@@setfilename           @@setchapternewpage @@shortcontents\n"
+"@@smallbook             @@summarycontents   @@urefbreakstyle\n"
+"@@xrefautomaticsectiontitle\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:16041
@@ -42312,15 +42184,6 @@ msgstr "FORMAT_MENU"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16356
-#, fuzzy
-#| msgid ""
-#| "If set to @samp{menu}, output Texinfo menus.  This is the default for "
-#| "Info.  @samp{sectiontoc} is the default setting for HTML, where instead "
-#| "of the contents of @code{@@menu} blocks being output, a list of "
-#| "subordinate sections is output in each node.  Set to "
-#| "@samp{menu_no_detailmenu} instead of @samp{menu} in HTML if you want "
-#| "menus but no automatically generated @code{@@detailmenu} in the Top node "
-#| "master menu.  If set to @samp{nomenu}, do not output menus."
 msgid ""
 "If set to @samp{menu}, output Texinfo menus.  This is the default for Info.  "
 "@samp{sectiontoc} is the default setting for HTML, where instead of the "
@@ -42329,14 +42192,7 @@ msgid ""
 "of @samp{menu} in HTML and Info if you want menus but no automatically "
 "generated @code{@@detailmenu} in the Top node master menu.  If set to "
 "@samp{nomenu}, do not output menus."
-msgstr ""
-"Se configurada como @samp{menu}, gera menus do Texinfo. Esse é o padrão para "
-"Info. @samp{sectiontoc} é a configuração padrão para HTML, onde em vez do "
-"conteúdo dos blocos do @code{@@menu} ser gerado, uma lista de seções "
-"subordinadas é gerada em cada nó. Configurar para @samp{menu_no_detailmenu}, "
-"em vez de @samp{menu} no HTML, se você quiser menus, porém não "
-"@samp{@@detailmenu} automaticamente gerado no menu mestre do nó Topo. Se "
-"configurada como @samp{nomenu}, não gera menus."
+msgstr "Se configurada como @samp{menu}, gera menus do Texinfo. Esse é o padrão para Info. @samp{sectiontoc} é a configuração padrão para HTML, onde em vez do conteúdo dos blocos do @code{@@menu} ser gerado, uma lista de seções subordinadas é gerada em cada nó. Configurar para @samp{menu_no_detailmenu}, em vez de @samp{menu} no HTML e no Info, se você quiser menus, porém não @samp{@@detailmenu} automaticamente gerado no menu mestre do nó Topo. Se configurada como @samp{nomenu}, não gera menus."
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16359
@@ -43084,23 +42940,12 @@ msgstr "AUTO_MENU_DESCRIPTION_ALIGN_COLUMN"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16604
-#, fuzzy
-#| msgid ""
-#| "For Info output, column at which to start a menu entry description "
-#| "provided by @code{@@nodedescription} or @code{@@nodedescriptionblock}.  "
-#| "Undefined by default, in which case 45% of the fill column value is used "
-#| "(@pxref{Invoking @command{texi2any}})."
 msgid ""
 "For Info output, column at which to start a menu entry description provided "
 "by @code{@@nodedescription} or @code{@@nodedescriptionblock}.  Set to 0 by "
 "default, in which case 45% of the fill column value is used (@pxref{Invoking "
 "@command{texi2any}})."
-msgstr ""
-"Para saída gerada do Info, coluna na qual iniciar uma descrição de entrada "
-"de menu fornecida por @code{@@nodedescription} ou "
-"@code{@@nodedescriptionblock}. Indefinida por padrão, caso em que 45% do "
-"valor da coluna de preenchimento é usado (@pxref{Invocando "
-"@command{texi2any}})."
+msgstr "Para saída gerada do Info, coluna na qual iniciar uma descrição de entrada de menu fornecida por @code{@@nodedescription} ou por @code{@@nodedescriptionblock}. Configurada como 0 por padrão, caso em que 45% do valor de preenchimento da coluna será usado (@pxref{Invocando @command{texi2any}})."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:16605
@@ -43110,24 +42955,12 @@ msgstr "AUTO_MENU_MAX_WIDTH"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16610
-#, fuzzy
-#| msgid ""
-#| "Maximum number of columns in a menu entry line in Info when adding a "
-#| "description from @code{@@nodedescription} or "
-#| "@code{@@nodedescriptionblock}.  Undefined by default, in which case 10% "
-#| "more than the fill column value is used (@pxref{Invoking "
-#| "@command{texi2any}})."
 msgid ""
 "Maximum number of columns in a menu entry line in Info when adding a "
 "description from @code{@@nodedescription} or @code{@@nodedescriptionblock}.  "
 "Set to 0 by default, in which case 10% more than the fill column value is "
 "used (@pxref{Invoking @command{texi2any}})."
-msgstr ""
-"Número máximo de colunas em uma linha de entrada de menu no Info ao se "
-"adicionar uma descrição originária de @code{@@nodedescription} ou "
-"@code{@@nodedescriptionblock}. Indefinida por padrão, caso em que 10% a mais "
-"que o valor da coluna de preenchimento é usado (@pxref{Invocando "
-"@command{texi2any}})."
+msgstr "Número máximo de colunas em uma linha de entrada de menu no Info ao se adicionar uma descrição originária de @code{@@nodedescription} ou de @code{@@nodedescriptionblock}. Configurada como 0 por padrão, caso em que 10% a mais que o valor de preenchimento da coluna será usado (@pxref{Invocando @command{texi2any}})."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:16611
