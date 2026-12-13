@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-11 20:42-0300\n"
+"PO-Revision-Date: 2026-12-12 22:07-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -43026,13 +43026,6 @@ msgstr ""
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16637
-#, fuzzy
-#| msgid ""
-#| "When splitting, the HTML output files are written into a subdirectory.  "
-#| "By default, the subdirectory name is derived from the base name (that is, "
-#| "any extension is removed), with @code{_html} appended.  For example, HTML "
-#| "output for @file{gcc.texi} would be written into a subdirectory named "
-#| "@samp{gcc_html/}.  @xref{Naming the Output Directory} for more details."
 msgid ""
 "The images are generated in a subdirectory of the output directory.  The "
 "subdirectory name is derived from the base name (that is, any extension is "
@@ -43040,13 +43033,7 @@ msgid ""
 "@file{math_manual.texi} would be output into a subdirectory named "
 "@samp{math_manual_info_images}.  If you copy the Info manual, you should "
 "copy the subdirectory and the images inside too."
-msgstr ""
-"Ao dividir, os arquivos da saída gerada HTML serão escritos em um "
-"subdiretório. Por padrão, o nome do subdiretório é derivado do nome base (ou "
-"seja, qualquer extensão será removida), com @code{_html} posposto. Por "
-"exemplo, a saída HTML para @file{gcc.texi} seria escrita em um subdiretório "
-"nominado de @samp{gcc_html/}. @xref{Nomeando o Diretório da Saída Gerada} "
-"para mais detalhes."
+msgstr "As imagens são geradas em um subdiretório do diretório da saída gerada. O nome do subdiretório é derivado do nome base (ou seja, qualquer extensão será removida), com @code{_info_images} posposto. Por exemplo, imagens para @file{math_manual.texi} seriam geradas em um subdiretório nominado de @samp{math_manual_info_images}. Se copiar o manual Info, você deveria copiar o subdiretório e as imagens dentro também."
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16645
@@ -43170,13 +43157,6 @@ msgstr "CLASS_BEGIN_USEPACKAGE"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16689
-#, fuzzy
-#| msgid ""
-#| "If set, the corresponding text will replace the @LaTeX{} "
-#| "@code{\\documentclass}, package imports that are always output and are "
-#| "output right after @code{\\documentclass}, and package imports that "
-#| "depend on the document encoding setting the input and font encoding "
-#| "(@code{inputenc} and @code{fontenc})."
 msgid ""
 "If set, the corresponding text will replace the @LaTeX{} "
 "@code{\\documentclass}, package imports that are always output right after "
@@ -43184,12 +43164,7 @@ msgid ""
 "encoding setting the input and font encoding (@code{inputenc} and "
 "@code{fontenc}).  These packages were selected as packages users may want to "
 "replace."
-msgstr ""
-"Se configurada, o texto correspondente substituirá o @code{\\documentclass} "
-"do @LaTeX{}; as importações de pacotes que sempre são geradas e são emitidas "
-"logo depois de @code{\\documentclass} e as importações de pacotes que "
-"dependam da codificação do documento, configurando a entrada e a codificação "
-"da fonte (@code{inputenc} e @code{fontenc})."
+msgstr "Se configurada, o texto correspondente substituirá o @code{\\documentclass} do @LaTeX{}; as importações de pacotes que sempre são geradas logo depois de @code{\\documentclass} e as importações de pacotes que dependam da codificação do documento, configurando a entrada e a codificação da fonte (@code{inputenc} e @code{fontenc}). Esses pacotes foram selecionados como pacotes que usantes possivelmente queiram substituir."
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16691
@@ -43198,18 +43173,7 @@ msgstr "O texto substituído está junto:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:16699
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\documentclass@{book@}\n"
-#| "\\usepackage@{amsfonts@}\n"
-#| "\\usepackage@{amsmath@}\n"
-#| "\\usepackage[gen]@{eurosym@}\n"
-#| "\\usepackage@{textcomp@}\n"
-#| "\\usepackage@{graphicx@}\n"
-#| "\\usepackage@{etoolbox@}\n"
-#| "\\usepackage@{titleps@}\n"
-#| "\\usepackage[utf8]@{inputenc@}\n"
-#| "\\usepackage[T1]@{fontenc@}\n"
+#, no-wrap
 msgid ""
 "\\documentclass@{book@}\n"
 "\\usepackage@{amsfonts@}\n"
@@ -43224,9 +43188,6 @@ msgstr ""
 "\\usepackage@{amsmath@}\n"
 "\\usepackage[gen]@{eurosym@}\n"
 "\\usepackage@{textcomp@}\n"
-"\\usepackage@{graphicx@}\n"
-"\\usepackage@{etoolbox@}\n"
-"\\usepackage@{titleps@}\n"
 "\\usepackage[utf8]@{inputenc@}\n"
 "\\usepackage[T1]@{fontenc@}\n"
 
@@ -43238,25 +43199,13 @@ msgstr "END_USEPACKAGE"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16707
-#, fuzzy
-#| msgid ""
-#| "If set, the corresponding text will replace the package imports that "
-#| "depend on the Texinfo commands used, and the last packages imports that "
-#| "are always output and output after all the other packages imports.  The "
-#| "last package imports corresponds to "
-#| "@samp{\\usepackage[hidelinks]@{hyperref@}}."
 msgid ""
 "If set, the corresponding text will replace some package imports that are "
 "always output after fonts setting packages, the package imports that depend "
 "on the Texinfo commands used, and the last packages imports that are always "
 "output and output after all the other packages imports.  The last package "
 "imports corresponds to @samp{\\usepackage[hidelinks]@{hyperref@}}."
-msgstr ""
-"Se configurada, o texto correspondente substituirá as importações de pacote "
-"que dependam dos comandos Texinfo usados, e as últimas importações de "
-"pacotes que são sempre geradas e saídas geradas depois de todas as outras "
-"importações de pacotes. As últimas importações de pacote correspondem a "
-"@samp{\\usepackage[hidelinks]@{hyperref@}}."
+msgstr "Se configurada, o texto correspondente substituirá algumas importações de pacote que que são sempre geradas depois de pacotes de configuração de fonte; as importações de pacote que dependam dos comandos Texinfo usados, e as últimas importações de pacotes que são sempre geradas e saídas geradas depois de todas as outras importações de pacotes. As últimas importações de pacote correspondem a @samp{\\usepackage[hidelinks]@{hyperref@}}."
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:16711
@@ -43271,18 +43220,7 @@ msgstr ""
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:16730
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\usepackage@{imakeidx@}\n"
-#| "\\usepackage@{needspace@}\n"
-#| "\\usepackage@{array@}\n"
-#| "\\usepackage@{embrac@}\n"
-#| "\\usepackage@{expl3@}\n"
-#| "\\usepackage@{tabularx@}\n"
-#| "\\usepackage[framemethod=tikz]@{mdframed@}\n"
-#| "\\usepackage@{enumitem@}\n"
-#| "\\usepackage@{float@}\n"
-#| "\\usepackage[hidelinks]@{hyperref@}\n"
+#, no-wrap
 msgid ""
 "% Prevents an \"alt\" attribute generating an error in older\n"
 "% versions of graphicx.\n"
@@ -43303,13 +43241,21 @@ msgid ""
 "\\usepackage@{float@}\n"
 "\\usepackage[hidelinks]@{hyperref@}\n"
 msgstr ""
+"% Prevents an \"alt\" attribute generating an error in older\n"
+"% versions of graphicx.\n"
+"\\makeatletter\n"
+"\\providecommand\\KV@@Gin@@alt@{@}\n"
+"\\makeatother\n"
+"\\usepackage@{graphicx@}\n"
+"\\usepackage@{etoolbox@}\n"
+"\\usepackage@{titleps@}\n"
 "\\usepackage@{imakeidx@}\n"
 "\\usepackage@{needspace@}\n"
 "\\usepackage@{array@}\n"
 "\\usepackage@{embrac@}\n"
 "\\usepackage@{expl3@}\n"
 "\\usepackage@{tabularx@}\n"
-"\\usepackage[framemethod=tikz]@{mdframed@}\n"
+"\\usepackage@{tcolorbox@}\n"
 "\\usepackage@{enumitem@}\n"
 "\\usepackage@{float@}\n"
 "\\usepackage[hidelinks]@{hyperref@}\n"
@@ -44391,17 +44337,11 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17136
-#, fuzzy
-#| msgid ""
-#| "The @file{dir} file is itself an Info file.  It contains the top-level "
-#| "menu for all the Info files in the system.  The menu looks like this:"
 msgid ""
 "Each @file{dir} file is itself an Info file.  It should contain the top-"
 "level menu for all the Info files located in that directory.  The menu looks "
 "like this:"
-msgstr ""
-"O arquivo @file{dir} é em si um arquivo Info. Ele contém o menu de nível "
-"superior para todos os arquivos Info no sistema. O menu se parece com isto:"
+msgstr "Cada arquivo @file{dir} é em si um arquivo Info. Ele deveria conter o menu de nível superior para todos os arquivos Info localizados nesse diretório. O menu se parece com isto:"
 
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:17147
@@ -44981,16 +44921,6 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17373
-#, fuzzy
-#| msgid ""
-#| "@code{install-info} will automatically reformat the description of the "
-#| "menu entries it is adding.  As a matter of convention, the description of "
-#| "the main entry (above, @samp{The GNU documentation format}) should start "
-#| "at column 32, starting at zero (as in @code{what-cursor-position} in "
-#| "Emacs).  This will make it align with most others.  Description for "
-#| "individual utilities best start in column 48, where possible.  For more "
-#| "information about formatting see the @samp{--calign}, @samp{--align}, and "
-#| "@samp{--max-width} options in @ref{Invoking @command{install-info}}."
 msgid ""
 "@code{install-info} will automatically reformat the description of the menu "
 "entries it is adding.  As a matter of convention, the description of the "
@@ -44999,16 +44929,7 @@ msgid ""
 "This will make it align with most others.  Description for individual "
 "utilities best start in column 48, where possible.  For more information "
 "about formatting see @ref{Invoking @command{install-info}}."
-msgstr ""
-"@code{install-info} automaticamente reformatará a descrição das entradas de "
-"menu que estiver adicionando. Por uma questão de convenção, a descrição da "
-"entrada principal (acima, @samp{O formato da documentação GNU}) deveria "
-"começar na coluna 32, começando em zero (como em @code{what-cursor-position} "
-"no Emacs). Isso fará com que ele se alinhe com a maioria dos outros. É "
-"melhor que a descrição para utilitários individuais comece na coluna 48, "
-"sempre que possível. Para mais informações acerca de formatação, vejam-se as "
-"opções @samp{--calign}, @samp{--align} e @samp{--max-width} em "
-"@ref{Invocando @command{install-info}}."
+msgstr "@code{install-info} automaticamente reformatará a descrição das entradas de menu que estiver adicionando. Por uma questão de convenção, a descrição da entrada principal (acima, @samp{O formato da documentação GNU}) deveria começar na coluna 32, começando em zero (como em @code{what-cursor-position} no Emacs). Isso fará com que ele se alinhe com a maioria dos outros. É melhor que a descrição para utilitários individuais comece na coluna 48, onde possível. Para mais informações acerca de formatação, veja-se @ref{Invocando @command{install-info}}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:17377
@@ -50209,10 +50130,8 @@ msgstr ""
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:19243
-#, fuzzy
-#| msgid "@xref{First Node} for more about the Top node pointers."
 msgid "@xref{Top Node Pointers} for more about the Top node pointers."
-msgstr "@xref{Primeiro Nó} para mais acerca dos ponteiros do nó Topo."
+msgstr "@xref{Ponteiros do Nó Topo} para mais acerca dos ponteiros do nó Topo."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:19244
@@ -50447,19 +50366,11 @@ msgstr "BASEFILENAME_LENGTH"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:19323
-#, fuzzy
-#| msgid ""
-#| "You can change the maximum length of a base file name for internal cross-"
-#| "references by setting @code{BASEFILENAME_LENGTH}; by default, the base "
-#| "file names are truncated to 245 characters."
 msgid ""
 "You can change the maximum length of a base file name for internal cross-"
 "references by setting @code{BASEFILENAME_LENGTH}; by default, the base file "
 "names are truncated to 245 characters.  No truncation if set to 0."
-msgstr ""
-"Você consegue mudar o comprimento máximo de um nome de arquivo base para "
-"referências cruzadas internas configurando @code{BASEFILENAME_LENGTH}; por "
-"padrão, os nomes dos arquivos base são truncados para 245 caracteres."
+msgstr "Você consegue mudar o comprimento máximo de um nome base de arquivo para referências cruzadas internas configurando @code{BASEFILENAME_LENGTH}; por padrão, os nomes base dos arquivos são truncados para 245 caracteres. Sem truncagem se configurada como 0."
 
 #. type: subsection
 #: texinfo/phase_1/upstream/texinfo.texi:19326
@@ -50516,25 +50427,13 @@ msgstr "SECTION_NAME_IN_TITLE"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:19347
-#, fuzzy
-#| msgid ""
-#| "The @code{<title>} and the document description in @code{<head>} are "
-#| "based on @code{@@settitle} (@pxref{@code{@@settitle}}).  If the manual is "
-#| "split, the node name is also added to this HTML title.  Set "
-#| "@code{SECTION_NAME_IN_TITLE} to use the argument of the associated "
-#| "chapter structuring command instead of the node name."
 msgid ""
 "The @code{<title>} and the document description in @code{<head>} are based "
 "on @code{@@settitle} (@pxref{@code{@@settitle}}).  If the manual is split, "
 "the node name is also added to this HTML title.  Set "
 "@code{SECTION_NAME_IN_TITLE} to use the argument of the associated "
 "sectioning command instead of the node name."
-msgstr ""
-"O @code{<title>} e a descrição do documento em @code{<head>} são baseados em "
-"@code{@@settitle} (@pxref{@code{@@settitle}}). Se o manual for dividido, o "
-"nome do nó também será adicionado a esse título HTML. Configure "
-"@code{SECTION_NAME_IN_TITLE} para usar o argumento do comando de "
-"estruturamento do capítulo associado em vez do nome do nó."
+msgstr "O @code{<title>} e a descrição do documento em @code{<head>} são baseados em @code{@@settitle} (@pxref{@code{@@settitle}}). Se o manual for dividido, o nome do nó também será adicionado a esse título HTML. Configure @code{SECTION_NAME_IN_TITLE} para usar o argumento do comando de seccionamento associado em vez do nome do nó."
 
 #. type: vindex
 #: texinfo/phase_1/upstream/texinfo.texi:19348
@@ -51392,10 +51291,9 @@ msgstr ""
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:19639
-#, fuzzy, no-wrap
-#| msgid "latex"
+#, no-wrap
 msgid "katex"
-msgstr "latex"
+msgstr "katex"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:19645
@@ -51409,24 +51307,15 @@ msgstr ""
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:19648
-#, fuzzy
-#| msgid ""
-#| "If math commands are actually processed, a JavaScript license web label "
-#| "is generated for MathJax scripts (@pxref{JavaScript license web labels})."
 msgid ""
 "If math commands are actually processed, a JavaScript license web label is "
 "generated for KaTeX scripts (@pxref{JavaScript license web labels})."
-msgstr ""
-"Se os comandos matemáticos forem realmente processados, um rótulo da web de "
-"licença JavaScript será gerado para conjuntos de comandos sequenciados "
-"MathJax (@pxref{Rótulos web de licença JavaScript})."
+msgstr "Se os comandos matemáticos forem realmente processados, um rótulo da web de licença JavaScript será gerado para conjuntos de comandos sequenciados KaTeX (@pxref{Rótulos web de licença JavaScript})."
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:19650
-#, fuzzy
-#| msgid "@xref{MathJax Customization Variables}."
 msgid "@xref{KaTeX Customization Variables}."
-msgstr "@xref{Variáveis de Personalização da MathJax}."
+msgstr "@xref{Variáveis de Personalização KaTeX}."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:19651
@@ -51723,33 +51612,23 @@ msgstr ""
 
 #. type: subsubsection
 #: texinfo/phase_1/upstream/texinfo.texi:19765
-#, fuzzy, no-wrap
-#| msgid "@LaTeX{} Customization Variables"
+#, no-wrap
 msgid "KaTeX Customization Variables"
-msgstr "Variáveis de Personalização do @LaTeX{}"
+msgstr "Variáveis de Personalização KaTeX"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:19770
-#, fuzzy
-#| msgid ""
-#| "This table lists the customization variables which can be used when "
-#| "MathJax is being used, which will be the case when @code{HTML_MATH} is "
-#| "set to @samp{mathjax}."
 msgid ""
 "This table lists the customization variables which can be used when KaTeX is "
 "being used, which will be the case when @code{HTML_MATH} is set to "
 "@samp{katex}."
-msgstr ""
-"Esta tabela lista as variáveis de personalização que podem ser usadas quando "
-"MathJax estiver sendo usado, o que será o caso quando @code{HTML_MATH} "
-"estiver configurada como @samp{mathjax}."
+msgstr "Esta tabela lista as variáveis de personalização que podem ser usadas quando KaTeX estiver sendo usado, o que será o caso quando @code{HTML_MATH} estiver configurada como @samp{katex}."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:19772
-#, fuzzy, no-wrap
-#| msgid "MATHJAX_CONFIGURATION"
+#, no-wrap
 msgid "KATEX_CONFIGURATION"
-msgstr "MATHJAX_CONFIGURATION"
+msgstr "KATEX_CONFIGURATION"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:19781
@@ -51764,17 +51643,15 @@ msgstr ""
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:19782
-#, fuzzy, no-wrap
-#| msgid "TOC_LINKS"
+#, no-wrap
 msgid "KATEX_LINKS"
-msgstr "TOC_LINKS"
+msgstr "KATEX_LINKS"
 
 #. type: itemx
 #: texinfo/phase_1/upstream/texinfo.texi:19783
-#, fuzzy, no-wrap
-#| msgid "MATHJAX_SCRIPT"
+#, no-wrap
 msgid "KATEX_SCRIPT"
-msgstr "MATHJAX_SCRIPT"
+msgstr "KATEX_SCRIPT"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:19789
@@ -51806,32 +51683,19 @@ msgstr ""
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:19800
-#, fuzzy, no-wrap
-#| msgid "MATHJAX_SOURCE"
+#, no-wrap
 msgid "KATEX_SOURCE"
-msgstr "MATHJAX_SOURCE"
+msgstr "KATEX_SOURCE"
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:19806
-#, fuzzy
-#| msgid ""
-#| "A URL of the full source code in its preferred form for modification, or "
-#| "instructions for obtaining such source code, for the component file named "
-#| "by @code{MATHJAX_SCRIPT}.  `Preferred form for modification' means that "
-#| "this should not be in a `minified' form.  Used in the license labels page "
-#| "(@pxref{JavaScript license web labels})."
 msgid ""
 "A URL of the full source code in its preferred form for modification, or "
 "instructions for obtaining such source code, for the file named by "
 "@code{KATEX_SCRIPT}.  `Preferred form for modification' means that this "
 "should not be in a `minified' form.  Used in the license labels page "
 "(@pxref{JavaScript license web labels})."
-msgstr ""
-"Uma URL do código-fonte completo na forma dela preferida para modificação, "
-"ou instruções para obter tal código-fonte, para o arquivo do componente "
-"nomeado por @code{MATHJAX_SCRIPT}. `Forma preferida para modificação' "
-"significa que essa não deveria estar em uma forma `minificada'. Usada na "
-"página de rótulos de licença (@pxref{Rótulos web de licença JavaScript})."
+msgstr "Uma URL do código-fonte completo na forma dela preferida para modificação, ou instruções para obter tal código-fonte, para o arquivo nominado por @code{KATEX_SCRIPT}. `Forma preferida para modificação' significa que essa deveria não estar em uma forma `minificada'. Usada na página de rótulos de licença (@pxref{Rótulos web de licença JavaScript})."
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:19812
