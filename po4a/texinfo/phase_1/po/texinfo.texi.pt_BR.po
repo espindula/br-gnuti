@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-12 22:07-0300\n"
+"PO-Revision-Date: 2026-12-14 12:53-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -51699,24 +51699,12 @@ msgstr "Uma URL do código-fonte completo na forma dela preferida para modifica�
 
 #. type: vtable
 #: texinfo/phase_1/upstream/texinfo.texi:19812
-#, fuzzy
-#| msgid ""
-#| "Again, @command{texi2any} provides a default value for this variable, but "
-#| "you are encouraged to host the source code for MathJax and its "
-#| "dependencies yourself.  This is in order to make the source code "
-#| "available reliably, and to reduce you and your users' dependence on "
-#| "others' distribution systems."
 msgid ""
 "Again, @command{texi2any} provides a default value for this variable, but "
 "you are encouraged to host the source code for KaTeX and its dependencies "
 "yourself.  This is in order to make the source code available reliably, and "
 "to reduce you and your users' dependence on others' distribution systems."
-msgstr ""
-"Novamente, @command{texi2any} fornece um valor padrão para essa variável, "
-"mas você é incentivado(a) a hospedar você mesmo(a) o código-fonte para "
-"MathJax e as dependências dele. Isso é para a finalidade de tornar o código-"
-"fonte disponível confiavelmente e para reduzir tua dependência e a de teus "
-"usuários(as) dos sistemas de distribuição de terceiros(as)."
+msgstr "Novamente, @command{texi2any} fornece um valor padrão para essa variável, mas você é incentivado(a) a hospedar você mesmo(a) o código-fonte para KaTeX e as dependências dele. Isso é para a finalidade de tornar o código-fonte disponível confiavelmente e para reduzir tua dependência e a de teus usantes dos sistemas de distribuição de terceiros(as)."
 
 #. type: subsubsection
 #: texinfo/phase_1/upstream/texinfo.texi:19815
@@ -52020,18 +52008,11 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:19922
-#, fuzzy
-#| msgid ""
-#| "Labels files can be generated if @code{INFO_JS_DIR} is set, or if "
-#| "@code{HTML_MATH} is set to @samp{mathjax} (@pxref{MathJax scripts})."
 msgid ""
 "Labels files can be generated if @code{INFO_JS_DIR} is set, or if "
 "@code{HTML_MATH} is set to @samp{mathjax} or @samp{katex} (@pxref{HTML "
 "Customization for Math})."
-msgstr ""
-"Arquivos de rótulos podem ser gerados se @code{INFO_JS_DIR} estiver "
-"configurada ou se @code{HTML_MATH} estiver configurada como @samp{mathjax} "
-"(@pxref{Conjuntos de comandos sequenciados MathJax})."
+msgstr "Arquivos de rótulos podem ser gerados se @code{INFO_JS_DIR} estiver configurada ou se @code{HTML_MATH} estiver configurada como @samp{mathjax} ou @samp{katex} (@pxref{Personalização de HTML para Matemática})."
 
 #. type: subsection
 #: texinfo/phase_1/upstream/texinfo.texi:19924
@@ -52654,19 +52635,11 @@ msgstr ""
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:20243
-#, fuzzy
-#| msgid ""
-#| "If set, when output is split, use the argument of the chapter structuring "
-#| "command (e.g., @code{@@chapter} or @code{@@section})  in the "
-#| "@code{<title>} instead of the argument to @code{@@node}."
 msgid ""
 "If set, when output is split, use the argument of the sectioning command "
 "(e.g., @code{@@chapter} or @code{@@section})  in the @code{<title>} instead "
 "of the argument to @code{@@node}."
-msgstr ""
-"Se configurada, quando a saída gerada for dividida, usar o argumento do "
-"comando de estruturação do capítulo (por exemplo, @code{@@chapter} ou "
-"@code{@@section}) no @code{<title>} em vez do argumento para @code{@@node}."
+msgstr "Se configurada, quando a saída gerada for dividida, usar o argumento do comando de seccionamento (por exemplo, @code{@@chapter} ou @code{@@section}) no @code{<title>} em vez do argumento para @code{@@node}."
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:20248
@@ -52740,14 +52713,6 @@ msgstr ""
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:20283
-#, fuzzy
-#| msgid ""
-#| "A URL used for Top node up references; the default is @code{undef}, in "
-#| "that case no Top node Up reference is generated.  For overriding the Up "
-#| "pointer name in case @code{TOP_NODE_UP_URL} is set and for other formats, "
-#| "see @code{TOP_NODE_UP} in @ref{Customization Variables for Multiple "
-#| "Formats}.  @xref{File Names and Links Customization for HTML}.  For more "
-#| "about the Top node pointers, @pxref{First Node}."
 msgid ""
 "A URL used for Top node up references; the default is @code{undef}, in that "
 "case no Top node Up reference is generated.  For overriding the Up pointer "
@@ -52755,14 +52720,7 @@ msgid ""
 "@code{TOP_NODE_UP} in @ref{Customization Variables for Multiple Formats}.  "
 "@xref{File Names and Links Customization for HTML}.  For more about the Top "
 "node pointers, @pxref{Top Node Pointers}."
-msgstr ""
-"Uma URL usada para nó Topo que Acima referencia; o padrão é @code{undef}; "
-"nesse caso, nenhuma referência Acima de nó Topo é gerada. Para substituir o "
-"nome do ponteiro Acima no caso de @code{TOP_NODE_UP_URL} estiver configurada "
-"e para outros formatos, veja-se @code{TOP_NODE_UP} em @ref{Variáveis de "
-"Personalização para Múltiplos Formatos}. @xref{Personalização de Nomes de "
-"Arquivo e de Linques para HTML}. Para mais acerca dos ponteiros do nó Topo, "
-"@pxref{Primeiro Nó}."
+msgstr "Uma URL usada para nó Topo que Acima referencia; o padrão é @code{undef}; nesse caso, nenhuma referência Acima de nó Topo é gerada. Para substituir o nome do ponteiro Acima no caso de @code{TOP_NODE_UP_URL} estiver configurada e para outros formatos, veja-se @code{TOP_NODE_UP} em @ref{Variáveis de Personalização para Múltiplos Formatos}. @xref{Personalização de Nomes de Arquivo e de Linques para HTML}. Para mais acerca dos ponteiros do nó Topo, @pxref{Ponteiros do Nó Topo}."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:20284
@@ -52911,10 +52869,9 @@ msgstr ""
 #. type: section
 #: texinfo/phase_1/upstream/texinfo.texi:20347
 #: texinfo/phase_1/upstream/texinfo.texi:20348
-#, fuzzy, no-wrap
-#| msgid "Internationalization"
+#, no-wrap
 msgid "Installed Initialization Files"
-msgstr "Internacionalização"
+msgstr "Arquivos Instalados de Inicialização"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:20355
@@ -54801,19 +54758,11 @@ msgstr "@@documentscript [@var{script}]"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:20922
-#, fuzzy
-#| msgid ""
-#| "Declare the document script as the four letter @var{script} ISO@tie{}"
-#| "15924 script code name or well-known alias. An empty argument unsets the "
-#| "script.  @xref{Setting the language}."
 msgid ""
 "Declare the document script as the four-letter @var{script} ISO@tie{}15924 "
 "script code name or well-known synonym.  An empty argument unsets the "
 "script.  @xref{Setting the language}."
-msgstr ""
-"Declarar o script do documento como o nome de código do script @var{script} "
-"ISO@tie{}15924 de quatro letras ou um apelido bem conhecido. Um argumento "
-"vazio desconfigura o script. @xref{Configurando o idioma}."
+msgstr "Declarar o script do documento como o nome de código do script @var{script} ISO@tie{}15924 de quatro letras ou um sinônimo bem conhecido. Um argumento vazio desconfigura o script. @xref{Configurando o idioma}."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:20923
@@ -56452,19 +56401,11 @@ msgstr "@@paragraphindent @var{recuo}"
 
 #. type: table
 #: texinfo/phase_1/upstream/texinfo.texi:21392
-#, fuzzy
-#| msgid ""
-#| "Indent paragraphs by @var{indent} number of spaces (perhaps 0); preserve "
-#| "source file indentation if @var{indent} is @code{asis}.  "
-#| "@xref{@code{@@paragraphindent}}."
 msgid ""
 "Indent paragraphs by @var{indent} number of spaces (perhaps 0); preserve "
 "source file indentation if @var{indent} is @code{asis} (or @code{-2}).  "
 "@xref{@code{@@paragraphindent}}."
-msgstr ""
-"Recuar parágrafos por @var{recuo} número de espaços (talvez 0); preservar "
-"recuo do arquivo de origem se @var{recuo} for @code{asis}. "
-"@xref{@code{@@paragraphindent}}."
+msgstr "Recuar parágrafos por @var{recuo} número de espaços (talvez 0); preservar recuo do arquivo fonte se @var{recuo} for @code{asis} (ou @code{-2}). @xref{@code{@@paragraphindent}}."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:21393
@@ -57962,19 +57903,11 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:21837
-#, fuzzy
-#| msgid ""
-#| "By @dfn{general text} below, we mean anything except sectioning and other "
-#| "such outer-level document commands, such as @code{@@section}, "
-#| "@code{@@node}, and @code{@@setfilename}."
 msgid ""
 "By @dfn{general text} below, we mean anything except sectioning and other "
 "such outer-level document commands, such as @code{@@section}, @code{@@part}, "
 "@code{@@node}, and @code{@@setfilename}."
-msgstr ""
-"Por @dfn{texto geral} abaixo, nós queremos dizer qualquer coisa, exceto "
-"seccionamento e outros comandos de documento de nível externo, como "
-"@code{@@section}, @code{@@node} e @code{@@setfilename}."
+msgstr "Por @dfn{texto geral} abaixo, nós queremos dizer qualquer coisa, exceto seccionamento e outros comandos de documento de nível externo, como @code{@@section}, @code{@@part}, @code{@@node} e @code{@@setfilename}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:21843
@@ -60766,34 +60699,15 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:22947
-#, fuzzy
-#| msgid ""
-#| "The updating commands work only with conventional Texinfo files, which "
-#| "are structured hierarchically like books.  In such files, a line with a "
-#| "structuring command must follow closely after each @code{@@node} line, "
-#| "except for the `Top' @code{@@node} line."
 msgid ""
 "The updating commands work only with conventional Texinfo files, which are "
 "structured hierarchically like books.  In such files, a line with a "
 "sectioning command must follow closely after each @code{@@node} line, except "
 "for the `Top' @code{@@node} line."
-msgstr ""
-"Os comandos de atualização funcionam somente com arquivos convencionais do "
-"Texinfo, que sejam estruturados hierarquicamente como livros. Nesses "
-"arquivos, uma linha com um comando de estruturação precisa seguir logo "
-"depois de cada linha @code{@@node}, exceto para a linha `Top' do "
-"@code{@@node}."
+msgstr "Os comandos de atualização funcionam somente com arquivos convencionais do Texinfo, que sejam estruturados hierarquicamente como livros. Nesses arquivos, uma linha com um comando de seccionamento precisa seguir logo depois de cada linha @code{@@node}, exceto para a linha `Top' do @code{@@node}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:22954
-#, fuzzy
-#| msgid ""
-#| "You can write the structuring command on the line that follows "
-#| "immediately after an @code{@@node} line or else on the line that follows "
-#| "after a single @code{@@comment} line or a single @code{@@ifinfo} line.  "
-#| "You cannot interpose more than one line between the @code{@@node} line "
-#| "and the structuring command line; and you may interpose only a "
-#| "@code{@@comment} line or an @code{@@ifinfo} line."
 msgid ""
 "You can write the sectioning command on the line that follows immediately "
 "after an @code{@@node} line or else on the line that follows after a single "
@@ -60801,13 +60715,7 @@ msgid ""
 "interpose more than one line between the @code{@@node} line and the "
 "sectioning command line; and you may interpose only a @code{@@comment} line "
 "or an @code{@@ifinfo} line."
-msgstr ""
-"Você consegue escrever o comando de estruturação na linha que segue "
-"imediatamente depois de uma linha @code{@@node} ou então na linha que segue "
-"depois de uma linha de @code{@@comment} único ou de uma linha de "
-"@code{@@ifinfo} único. Você não pode interpor mais que uma linha entre a "
-"linha @code{@@node} e a linha do comando de estruturação; e você pode "
-"interpor somente uma linha @code{@@comment} ou uma linha @code{@@ifinfo}."
+msgstr "Você consegue escrever o comando de seccionamento na linha que segue imediatamente depois de uma linha @code{@@node} ou então na linha que segue depois de uma linha de @code{@@comment} único ou de uma linha de @code{@@ifinfo} único. Você não pode interpor mais que uma linha entre a linha @code{@@node} e a linha do comando de seccionamento; e você pode interpor somente uma linha @code{@@comment} ou uma linha @code{@@ifinfo}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:22962
@@ -61219,32 +61127,18 @@ msgstr ""
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:23114
-#, fuzzy
-#| msgid ""
-#| "Each @code{@@node} line, with the exception of the line for the `Top' "
-#| "node, must be followed by a line with a structuring command such as "
-#| "@code{@@chapter}, @code{@@section}, or @code{@@unnumberedsubsec}."
 msgid ""
 "Each @code{@@node} line, with the exception of the line for the `Top' node, "
 "must be followed by a line with a sectioning command such as "
 "@code{@@chapter}, @code{@@section}, or @code{@@unnumberedsubsec}."
-msgstr ""
-"Cada linha @code{@@node}, com exceção da linha para o nó `Top', precisa ser "
-"seguida por uma linha com um comando estruturante como @code{@@chapter}, "
-"@code{@@section} ou @code{@@unnumberedsubsec}."
+msgstr "Cada linha @code{@@node}, com exceção da linha para o nó `Topo', precisa ser seguida por uma linha com um comando de seccionamento como @code{@@chapter}, @code{@@section} ou @code{@@unnumberedsubsec}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:23117
-#, fuzzy
-#| msgid ""
-#| "Each @code{@@node} line/structuring-command line combination must look "
-#| "either like this:"
 msgid ""
 "Each @code{@@node} line/sectioning-command line combination must look either "
 "like this:"
-msgstr ""
-"Cada combinação de linha @code{@@node}/linha de comando estruturante precisa "
-"ou se parecer com esta:"
+msgstr "Cada combinação de linha @code{@@node}/linha de comando-de-seccionamento precisa ou se parecer com esta:"
 
 #. type: group
 #: texinfo/phase_1/upstream/texinfo.texi:23123
@@ -67094,15 +66988,7 @@ msgstr "Tabela de Etiquetas, no formato Info"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:25393
-#, fuzzy, no-wrap
-#| msgid ""
-#| "    <tag table> =\n"
-#| "<separator>\n"
-#| "Tag Table:\n"
-#| "(<lparen>Indirect<rparen>)?\n"
-#| "(Node|Ref): <nodeid>^?<bytepos>\n"
-#| "<separator>\n"
-#| "End Tag Table\n"
+#, no-wrap
 msgid ""
 "    <tag table> =\n"
 "<separator>\n"
@@ -67113,13 +66999,14 @@ msgid ""
 "<separator>\n"
 "End Tag Table\n"
 msgstr ""
-"    <tabela de etiquetas> =\n"
+"    <tag table> =\n"
 "<separador>\n"
 "Tabela de Etiquetas:\n"
-"(<lparen>Indireto<rparen>)?\n"
-"(Nó|Ref): <nodeid>^?<bytepos>\n"
+"(<lparen>Indireta<rparen>)?\n"
+"(Nó|Ref): <idnó>^?<posiçãobaite>\n"
+"(Ref: ^H)?Índice: <nomeíndice>^?<posiçãobaite>\n"
 "<separador>\n"
-"Fim da Tabela de Etiquetas\n"
+"Fim Tabela de Etiquetas\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:25396
@@ -67128,29 +67015,14 @@ msgstr "A linha @samp{(Indireto)} aparece somente no caso de saída dividida."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:25400
-#, fuzzy
-#| msgid ""
-#| "The tag table specifies the starting byte position of each node and "
-#| "anchor in the file.  In the case of split output, it is only written in "
-#| "the main output file."
 msgid ""
 "The tag table specifies the starting byte position of each node, anchor and "
 "printed index in the file.  In the case of split output, it is only written "
 "in the main output file."
-msgstr ""
-"A tabela de etiquetas especifica a posição inicial do baite de cada nó e "
-"âncora no arquivo. No caso de saída dividida, ela será escrita somente no "
-"arquivo de saída principal."
+msgstr "A tabela de etiquetas especifica a posição inicial do baite de cada nó, âncora e índice impresso no arquivo. No caso de saída dividida, ela será escrita somente no arquivo de saída principal."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:25407
-#, fuzzy
-#| msgid ""
-#| "Each line defines an identifier as either an anchor or a node, as "
-#| "specified.  For example, @samp{Node: Top^?1647} says that the node named "
-#| "@samp{Top} starts at byte 1647 while @samp{Ref: Overview-Footnote-1^?"
-#| "30045} says that the anchor named @samp{Overview-Footnote-1} starts at "
-#| "byte 30045.  It is an error to define the same identifier both ways."
 msgid ""
 "Each line with @samp{Ref} or @samp{Node} defines an identifier as either an "
 "anchor or a node, as specified.  For example, @samp{Node: Top^?1647} says "
@@ -67158,13 +67030,7 @@ msgid ""
 "Footnote-1^?30045} says that the anchor named @samp{Overview-Footnote-1} "
 "starts at byte 30045.  It is an error to define the same identifier both "
 "ways."
-msgstr ""
-"Cada linha define um identificador ou como uma âncora ou como um nó, "
-"conforme especificado. Por exemplo, @samp{Nó: Topo^?1647} diz que o nó "
-"chamado @samp{Topo} começa no baite 1.647 enquanto @samp{Ref: VisãoGeral-"
-"NotaRodapé-1^?30045} diz que a âncora chamada @samp{VisãoGeral-NotaRodapé-1} "
-"começa no baite 30.045. É um erro definir o mesmo identificador nos dois "
-"sentidos."
+msgstr "Cada linha com @samp{Ref} ou @samp{Nó} define um identificador ou como uma âncora ou como um nó, conforme especificado. Por exemplo, @samp{Nó: Topo^?1647} diz que o nó nominado @samp{Topo} começa no baite 1.647 enquanto @samp{Ref: VisãoGeral-NotaRodapé-1^?30045} diz que a âncora nominada @samp{VisãoGeral-NotaRodapé-1} começa no baite 30.045. É um erro definir o mesmo identificador nos dois sentidos."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:25414
@@ -67210,14 +67076,7 @@ msgstr "Aqui está um exemplo:"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:25438
-#, fuzzy, no-wrap
-#| msgid ""
-#| "^_\n"
-#| "Tag Table:\n"
-#| "Node: Top^?89\n"
-#| "Node: Ch1^?292\n"
-#| "^_\n"
-#| "End Tag Table\n"
+#, no-wrap
 msgid ""
 "^_\n"
 "Tag Table:\n"
@@ -67229,28 +67088,21 @@ msgid ""
 msgstr ""
 "^_\n"
 "Tabela de Etiquetas:\n"
+"Ref: ^HÍndice: _^?0\n"
 "Nó: Topo^?89\n"
 "Nó: Ch1^?292\n"
 "^_\n"
-"Final da Tabela de Etiquetas\n"
+"Fim Tabela de Etiquetas\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:25446
-#, fuzzy
-#| msgid ""
-#| "This specifies a manual with two nodes, `Top' and `Ch1', at byte "
-#| "positions 89 and 292 respectively.  Because the @samp{(Indirect)} line is "
-#| "not present, the manual is not split."
 msgid ""
 "This specifies a manual with two nodes, `Top' and `Ch1', at byte positions "
 "89 and 292 respectively.  Because the @samp{(Indirect)} line is not present, "
 "the manual is not split.  The special index tag output when there is no "
 "printed index in the Info file is present, which should only happen for a "
 "manual without printed indices."
-msgstr ""
-"Isso especifica um manual com dois nós, `Topo' e `Ch1', nas posições de "
-"baite 89 e 292 respectivamente. Como a linha @samp{(Indireto)} não está "
-"presente, o manual não é dividido."
+msgstr "Isso especifica um manual com dois nós, `Topo' e `Ch1', nas posições de baite 89 e 292 respectivamente. Como a linha @samp{(Indireto)} não está presente, o manual não é dividido. A saída da etiqueta de índice especial quando não existe índice impresso no arquivo Info está presente, o que só deveria acontecer para um manual sem índices impressos."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:25449
