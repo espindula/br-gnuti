@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-15 14:21-0300\n"
+"PO-Revision-Date: 2026-12-17 20:28-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -5432,6 +5432,11 @@ msgid ""
 "You can also start the Top node with the line @samp{@@node Top}, in which "
 "case it is conventional to follow this immediately with a @code{@@top} line."
 msgstr ""
+"O comando @code{@@top} cria um nó chamado @samp{Topo} (@pxref{Comando "
+"@code{@@top}}). O argumento para @code{@@top} convencionalmente é o título "
+"do documento, nesse caso @samp{Amostra Curta}. Você também pode iniciar o "
+"nó Topo com a linha @samp{@@node Topo}, caso em que é convencional seguir "
+"imediatamente isso com uma linha @code{@@top}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2013
@@ -5439,6 +5444,8 @@ msgid ""
 "Straight text before the Top node outside of any node should be avoided.  "
 "Such text, if present, is not output for DocBook."
 msgstr ""
+"Texto direto antes do nó Topo fora de qualquer nó deveria ser evitado. Tal "
+"texto, se presente, não será gerado para DocBook."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2019
@@ -5449,6 +5456,10 @@ msgid ""
 "including printed output and in DocBook output, the contents of the `Top' "
 "node do not appear."
 msgstr ""
+"Na saída Info, é o nó padrão no qual um leitor insere o manual. Da mesma "
+"forma em HTML, o conteúdo do nó `Topo' aparece antes de quaisquer dos "
+"capítulos ou seções no documento. Em certos formatos de saída, incluindo "
+"saída impressa e saída DocBook, o conteúdo do nó `Topo' não aparece."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2023
@@ -5850,6 +5861,9 @@ msgid ""
 "into one or more nodes using sectioning commands (@pxref{Chapter "
 "Structuring})."
 msgstr ""
+"O segmento de corpo contém todo o texto do documento. Um manual é dividido "
+"em um ou mais nós usando comandos de seccionamento (@pxref{Estruturamento "
+"de Capítulo})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2181
@@ -6084,6 +6098,8 @@ msgid ""
 "You can use the @dfn{chapter structuring} commands to structure your "
 "document."
 msgstr ""
+"Você pode usar os comandos de @dfn{estruturamento de capítulo} para "
+"estruturar teu documento."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2292
