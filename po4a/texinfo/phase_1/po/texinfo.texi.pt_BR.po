@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-17 20:28-0300\n"
+"PO-Revision-Date: 2026-12-18 14:45-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -6325,22 +6325,23 @@ msgstr "{\\globaldefs=1 \\smallfonts \\rm}\n"
 #. type: multitable
 #: texinfo/phase_1/upstream/texinfo.texi:2389
 msgid "@headitem Chapter@*@i{Numbered}@*@i{In contents}"
-msgstr ""
+msgstr "@headitem Capítulo@*@i{Numerado}@*@i{No conteúdo}"
 
 #. type: multitable
 #: texinfo/phase_1/upstream/texinfo.texi:2389
 msgid "Appendix@*@i{Lettered/numbered}@*@i{In contents}"
-msgstr ""
+msgstr "Anexo@*@i{Carta/numerado}@*@i{No conteúdo}"
 
 #. type: multitable
 #: texinfo/phase_1/upstream/texinfo.texi:2389
 msgid "Unnumbered@*@i{Unnumbered}@*@i{In contents}"
-msgstr ""
+msgstr "Desnumerado@*@i{Desnumerado}@*@i{No conteúdo}"
 
 #. type: multitable
 #: texinfo/phase_1/upstream/texinfo.texi:2389
 msgid "Heading@*@i{Unnumbered}@*@i{Not in contents}@*@i{No new page}"
 msgstr ""
+"Cabeçalho@*@i{Desnumerado}@*@i{Não no conteúdo}@*@i{Sem nova página}"
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:2389
@@ -6516,6 +6517,11 @@ msgid ""
 "introduces the @samp{Top} node which is at higher level than any other node; "
 "see @ref{The Top Node} for more information."
 msgstr ""
+"O comando @code{@@top} é um comando especial de seccionamento que você usa "
+"no início de um arquivo Texinfo, antes de quaisquer outros comandos de "
+"seccionamento. Ele introduz o nó @samp{Topo} que está em um nível "
+"superior a qualquer outro nó; veja-se @ref{O Nó Topo} para mais "
+"informações."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2451
@@ -6523,6 +6529,8 @@ msgid ""
 "The argument to @code{@@top} should be the title of the document.  When the "
 "Top node is output, @code{@@top} produces a large unnumbered heading."
 msgstr ""
+"O argumento para @code{@@top} deveria ser o título do documento. Quando o "
+"nó Topo for gerado, @code{@@top} produz um cabeçalho grande e desnumerado."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2455
@@ -7325,6 +7333,8 @@ msgid ""
 "A @code{@@part} command cannot be associated with @code{@@node}, and the "
 "command cannot be cross-referenced."
 msgstr ""
+"Um comando @code{@@part} não pode ser associado a @code{@@node} e o comando "
+"não pode ser referenciado cruzadamente."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2731
@@ -7625,6 +7635,12 @@ msgid ""
 "@dfn{menu} relating it to other nodes; @pxref{Texinfo Document Structure} "
 "for more information."
 msgstr ""
+"Nós são a unidade básica de saída para arquivos Info, saída HTML de "
+"vários arquivos e outros formatos de saída. Leitores Info exibem um nó "
+"por vez e fornecem comandos para o(a) usante se mover para nós "
+"relacionados. A saída HTML pode ser similarmente navegada. Cada nó tem "
+"@dfn{ponteiros} e, às vezes, um @dfn{menu} relacionando-o a outros nós; "
+"@pxref{Estrutura do Documento Texinfo} para mais informações."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2838
@@ -7633,6 +7649,10 @@ msgid ""
 "node (@pxref{Cross References}.  Node names may used in the output: for "
 "example, for the file name for the node in HTML output."
 msgstr ""
+"Cada nó tem um @dfn{nome de nó} que é usado para referências cruzadas "
+"para o nó (@pxref{Referências Cruzadas}. Nomes de nós podem ser usados na "
+"saída gerada: por exemplo, para o nome do arquivo do nó na saída gerada "
+"HTML."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2843
@@ -7642,6 +7662,10 @@ msgid ""
 "command of Texinfo.  Each node continues until the beginning of the next "
 "node, or the end of the document."
 msgstr ""
+"No arquivo Texinfo, nós consistem de regiões de texto que começam em um "
+"comando de seccionamento (@pxref{Estruturamento de Capítulo}) ou no comando "
+"@code{@@node} do Texinfo. Cada nó continua até o início do próximo nó "
+"ou até o final do documento."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2848
