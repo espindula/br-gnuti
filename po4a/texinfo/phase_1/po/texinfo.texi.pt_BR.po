@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-18 14:45-0300\n"
+"PO-Revision-Date: 2026-12-20 19:43-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -7675,6 +7675,11 @@ msgid ""
 "(If several sections share the same title, referencing this title will "
 "likely lead to the wrong node and @command{texi2any} may issue an error.)"
 msgstr ""
+"No caso mais simples, você usa um comando de seccionamento para iniciar um "
+"nó. Se o título da seção for exclusivo no documento, o título será o "
+"nome do nó. (Se várias seções compartilharem o mesmo título, "
+"referenciar-se a esse título provavelmente levará para o nó errado e "
+"@command{texi2any} poderá gerar um erro)."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2855
@@ -7686,6 +7691,12 @@ msgid ""
 "with an intervening node description command). In this case, the section "
 "name is irrelevant for the node name."
 msgstr ""
+"Você também pode usar o comando @code{@@node} para iniciar um nó. O nome "
+"do nó é fornecido como argumento para o comando. É normal colocar uma "
+"linha com um comando de seccionamento---por exemplo, @code{@@section} ou "
+"@code{@@subsection}---imediatamente depois da linha @code{@@node} "
+"(possivelmente com um comando intermediário de descrição de nó). Nesse "
+"caso, o nome da seção é irrelevante para o nome do nó."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2858
@@ -7694,6 +7705,9 @@ msgid ""
 "@samp{@@code@{@@table@}}, associated with the `Using the @code{@@table} "
 "Command' subsection."
 msgstr ""
+"Por exemplo, as seguintes linhas introduzem um nó chamado "
+"@samp{@@code@{@@table@}}, associado com a subseção `Usando o Comando "
+"@code{@@table}'."
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:2863
@@ -7703,6 +7717,9 @@ msgid ""
 "@@nodedescription How to construct a two-column table.\n"
 "@@subsection Using the @@code@{@@@@table@} Command\n"
 msgstr ""
+"@@node @@code@{@@table@}\n"
+"@@nodedescription Como construir uma tabela de duas colunas.\n"
+"@@subsection Usando o Comando @@code@{@@@@table@}\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2871
@@ -7714,6 +7731,12 @@ msgid ""
 "and not any text under sections in the chapter (defined with "
 "@code{@@section}).  (@xref{Tree Structuring}.)"
 msgstr ""
+"Quando um nó for definido com um comando de seccionamento, o nó conterá o "
+"texto introdutório para a divisão do manual encabeçado por esse comando, "
+"mas não conterá texto em quaisquer seções inferiores. Por exemplo, o nó "
+"para um @code{@@chapter} incluiria somente o texto introdutório para o "
+"capítulo, e não qualquer texto sob as seções no capítulo (definido com "
+"@code{@@section}). (@xref{Estruturamento de Árvore})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2874
@@ -7721,6 +7744,8 @@ msgid ""
 "It is also possible to have a node that is not part of the chapter structure "
 "of the document; see @ref{Unstructured Nodes}."
 msgstr ""
+"Também é possível ter um nó que não seja parte da estrutura de "
+"capítulos do documento; veja-se @ref{Nós Desestruturados}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2880
@@ -7730,6 +7755,10 @@ msgid ""
 "@xref{Node Command Regions} for an alternative, where sectioning commands "
 "without @code{@@node} lines are output with the preceding node."
 msgstr ""
+"Por padrão, na saída Info, os nós Info gerados pelo @command{texi2any} "
+"correspondem aos nós no fonte Texinfo conforme descrito acima. "
+"@xref{Regiões do Comando de Nó} para uma alternativa, onde comandos de "
+"seccionamento sem linhas @code{@@node} são gerados com o nó precedente."
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:2882
@@ -7911,6 +7940,18 @@ msgid ""
 "Finally, you must have a `Top' node defined with @code{@@top}, which is the "
 "the top-level node in the file.  @xref{@code{@@top} Command}."
 msgstr ""
+"O programa @code{texi2any} determina automaticamente ponteiros de nó para "
+"um documento organizado hierarquicamente. Para fazer isso, cada nó deveria "
+"usar um comando de seccionamento (como @code{@@chapter} ou @code{@@section}) "
+"no nível apropriado. Cada comando de seccionamento pode ou iniciar o nó "
+"sozinho ou pode seguir um comando @code{@@node} (com possíveis linhas de "
+"comentários ou comandos ``descrição do nó''). O documento Texinfo "
+"deveria ter os nós na ordem em que apareceriam no documento, de modo que um "
+"nó de capítulo seja imediatamente seguido por nós para as seções dele, "
+"e cada seção seja imediatamente seguida por nós para as subseções dela, "
+"e assim por diante. Finalmente, você precisa ter um nó `Topo' definido com "
+"@code{@@top}, que é o nó de nível superior no arquivo. @xref{Comando "
+"@code{@@top}}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:2958
@@ -8808,6 +8849,11 @@ msgid ""
 "Reference Targets}).  Usually, these are subordinate nodes in a hierachical "
 "document structure (@pxref{Texinfo Document Structure})."
 msgstr ""
+"Os nós em um arquivo Texinfo podem conter @dfn{menus}, que contém uma "
+"lista de ponteiros para outros nós (ou alvos lincáveis em geral; "
+"@pxref{Alvos de Referência Cruzada}). Normalmente, esses são nós "
+"subordinados em uma estrutura hierárquica de documento (@pxref{Estrutura do "
+"Documento Texinfo})."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3332
