@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-20 19:43-0300\n"
+"PO-Revision-Date: 2026-12-24 00:05-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -9405,6 +9405,14 @@ msgid ""
 "parsing in Info (@pxref{Info Format Menu}, and see @ref{Info Format Cross "
 "Reference})."
 msgstr ""
+"Devido à sintaxe de uma entrada de menu descrita nesta e na próxima "
+"subseção, você não pode usar confiavelmente um caractere de dois pontos "
+"em @var{nome-entrada-do-menu} ou um ponto, vírgula ou dois pontos em "
+"@var{nome-do-nó}. (@xref{Restrições de Nomes de Nós do Info}). "
+"@command{texi2any} avisa e protege nomes quando o texto de um item de menu "
+"contiver um constructo problemático que puder interferir na análise dele "
+"no Info (@pxref{Menu do Formato Info} e veja-se @ref{Referência Cruzada do "
+"Formato Info})."
 
 #. type: subsection
 #: texinfo/phase_1/upstream/texinfo.texi:3556
@@ -9766,6 +9774,11 @@ msgid ""
 "point back to the guide nodes they appear in.  (This example is loosely "
 "based on the Mallard format guides and topics.)"
 msgstr ""
+"O exemplo a seguir não é baseado na estrutura de comandos de "
+"seccionamento, mas na estrutura de guia/tópico, onde os nós de guia "
+"apontam para nós de tópico que apontam de volta para os nós de guia em "
+"que aparecem. (Este exemplo é vagamente baseado nos guias e tópicos do "
+"formato Mallard)."
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3705
@@ -9775,6 +9788,9 @@ msgid ""
 "@@chapter guide 1 for an easy use\n"
 "\n"
 msgstr ""
+"@@node guia1\n"
+"@@chapter guia 1 para um uso fácil\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3710
@@ -9786,6 +9802,11 @@ msgid ""
 "@@end menu\n"
 "\n"
 msgstr ""
+"@@menu\n"
+"* tópico1:: descrição do tópico1\n"
+"* tópico3:: descrição do tópico3\n"
+"@@end menu\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3713
@@ -9795,6 +9816,9 @@ msgid ""
 "@@heading Topic 1 title\n"
 "\n"
 msgstr ""
+"@@node tópico1, tópico3\n"
+"@@heading Título do tópico 1\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3716
@@ -9806,6 +9830,9 @@ msgid ""
 "More information\n"
 "\n"
 msgstr ""
+"@@menu\n"
+"Mais informações\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3719
@@ -9815,6 +9842,9 @@ msgid ""
 "@@end menu\n"
 "\n"
 msgstr ""
+"* guia1:: guia 1\n"
+"@@end menu\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3722
@@ -9824,6 +9854,9 @@ msgid ""
 "@@heading Topic 3 title\n"
 "\n"
 msgstr ""
+"@@node tópico3, , tópico1\n"
+"@@heading Título do tópico 3\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3729
@@ -9834,6 +9867,10 @@ msgid ""
 "@@end menu\n"
 "\n"
 msgstr ""
+"* guia1:: guia 1\n"
+"* guia2:: guia 2\n"
+"@@end menu\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3732
@@ -9843,6 +9880,9 @@ msgid ""
 "@@xrefname Topic 4 only gets a ref name, no title\n"
 "\n"
 msgstr ""
+"@@node tópico4\n"
+"@@xrefname Tópico 4 obtém somente um nome de referência, nenhum título\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3734
@@ -9862,6 +9902,9 @@ msgid ""
 "@@end menu\n"
 "\n"
 msgstr ""
+"* guia2:: guia 2\n"
+"@@end menu\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3743
@@ -9884,6 +9927,10 @@ msgid ""
 "* topic4:: topic4 description\n"
 "@@end menu\n"
 msgstr ""
+"@@menu\n"
+"* tópico3:: descrição do tópico3\n"
+"* tópico4:: descrição do tópico4\n"
+"@@end menu\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3756
