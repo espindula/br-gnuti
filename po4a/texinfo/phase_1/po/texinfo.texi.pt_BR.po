@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-24 00:05-0300\n"
+"PO-Revision-Date: 2026-12-26 22:53-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -9942,6 +9942,13 @@ msgid ""
 "automatically generated master menu by setting @code{FORMAT_MENU} to "
 "@samp{menu_no_detailmenu}.  @xref{Global Customization Variables}."
 msgstr ""
+"Ao processar tal manual com @command{texi2any}, você pode querer configurar "
+"@code{CHECK_NORMAL_MENU_STRUCTURE} como 0 para evitar avisos acerca da "
+"estrutura do menu não seguir uma estrutura em árvore. O menu mestre gerado "
+"automaticamente provavelmente terá entradas redundantes; você pode querer "
+"evitar um menu mestre gerado automaticamente configurando @code{FORMAT_MENU} "
+"como @samp{menu_no_detailmenu}. @xref{Variáveis Globais de "
+"Personalização}."
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:3758
@@ -9965,6 +9972,13 @@ msgid ""
 "relevant for Info, plaintext and split HTML output---the formats for which "
 "the boundaries between nodes play a role in the structure of the output."
 msgstr ""
+"Você pode usar linhas @code{@@node} para separar regiões do manual que "
+"contêm comandos de seccionamento que não estejam associados com um "
+"@code{@@node}. Nesse caso, comandos de seccionamento sem linhas "
+"@code{@@node} são gerados como parte de um ``nó'' começando com o comando "
+"@code{@@node} anterior. Isso é relevante para saída Info, texto simples e "
+"HTML dividido-–-os formatos para os quais os limites entre os nós "
+"desempenham um papel na estrutura da saída gerada."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3772
@@ -9974,6 +9988,10 @@ msgid ""
 "were present.  Note that the same Texinfo code can be interpreted according "
 "to these two possibilities for structuring."
 msgstr ""
+"Isso é diferente do caso padrão, onde os comandos de seccionamento não "
+"precedidos diretamente por @code{@@node} são tratados como se tal comando "
+"estivesse presente. Observe-se que o mesmo código Texinfo pode ser "
+"interpretado de acordo com essas duas possibilidades de estruturação."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3777
@@ -9983,6 +10001,10 @@ msgid ""
 "structuring hierarchy according to what you consider best for different "
 "parts of your manual."
 msgstr ""
+"Quando linhas @code{@@node} explícitas forem usadas para separar regiões "
+"do manual, você pode dividir teu manual em diferentes níveis na hierarquia "
+"de estruturação de capítulos de acordo com o que você considerar melhor "
+"para diferentes partes do teu manual."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3783
@@ -9992,6 +10014,10 @@ msgid ""
 "@samp{Second chapter.  Smaller} contains a chapter with its sections, but "
 "also an @code{@@unnumbered} that is at the @code{@@chapter} level."
 msgstr ""
+"No exemplo a seguir, a região do nó @samp{Grande seção 1} incluiria a "
+"seção associada, mas também subseções. E o último nó, @samp{Segundo "
+"capítulo. Menor} contém um capítulo com as seções dele, mas também um "
+"@code{@@unnumbered} que está no nível @code{@@chapter}."
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3787
@@ -10036,6 +10062,8 @@ msgid ""
 "Section text.\n"
 "\n"
 msgstr ""
+"Texto da seção.\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3797
@@ -10052,6 +10080,8 @@ msgid ""
 "...\n"
 "\n"
 msgstr ""
+"...\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3801
@@ -10099,6 +10129,8 @@ msgid ""
 "Average length Section.\n"
 "\n"
 msgstr ""
+"Seção de comprimento médio.\n"
+"\n"
 
 #. type: example
 #: texinfo/phase_1/upstream/texinfo.texi:3813
@@ -10112,7 +10144,7 @@ msgstr "@@section Seção 2 do Segundo capítulo"
 #: texinfo/phase_1/upstream/texinfo.texi:3815
 #, no-wrap
 msgid "@@unnumbered Addendum with little content\n"
-msgstr ""
+msgstr "@@unnumbered Adendo com pouco conteúdo\n"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3821
@@ -10122,6 +10154,11 @@ msgid ""
 "without a corresponding @code{@@node} line can be the target of "
 "cross-references in any case; see @ref{Cross Reference Targets}."
 msgstr ""
+"Essa opção tem efeito na saída gerada somente para formatos que usem nós "
+"para estruturação: Info, HTML e texto simples. Observe-se que comandos de "
+"seccionamento sem uma linha @code{@@node} correspondente podem ser o alvo de "
+"referências cruzadas em qualquer caso; veja-se @ref{Alvos de Referência "
+"Cruzada}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3827
@@ -10132,6 +10169,11 @@ msgid ""
 "default.  See @code{AUTO_SECTION_NODE} in @ref{Global Customization "
 "Variables} for more details."
 msgstr ""
+"Essa possibilidade é relevante principalmente ao dividir por nó para HTML "
+"e texto simples (@pxref{Divisão de HTML}). Você precisa configurar a "
+"variável de personalização @code{AUTO_SECTION_NODE} como 0 para "
+"selecionar essa opção em vez da padrão. Veja-se @code{AUTO_SECTION_NODE} "
+"em @ref{Variáveis Globais de Personalização} para mais detalhes."
 
 #. type: section
 #: texinfo/phase_1/upstream/texinfo.texi:3829
@@ -10400,12 +10442,15 @@ msgid ""
 "file, known as cross-reference @dfn{targets}.  The following Texinfo "
 "commands create targets:"
 msgstr ""
+"Os vários comandos de referência cruzada referem-se a locais específicos "
+"no arquivo, conhecidos como @dfn{alvos} de referência cruzada. Os seguintes "
+"comandos Texinfo criam alvos:"
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:3926
 #, no-wrap
 msgid "A @code{@@node} command (@pxref{Nodes})."
-msgstr ""
+msgstr "Um comando @code{@@node} (@pxref{Nós})."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:3928
@@ -10422,18 +10467,18 @@ msgstr "(@pxref{@code{@@anchor}})."
 #: texinfo/phase_1/upstream/texinfo.texi:3931
 #, no-wrap
 msgid "A @code{@@float} command, when given the optional"
-msgstr ""
+msgstr "Um comando @code{@@float}, quando fornecido o opcional"
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:3933
 msgid "second argument (@pxref{@code{@@float}})."
-msgstr ""
+msgstr "segundo argumento (@pxref{@code{@@float}})."
 
 #. type: item
 #: texinfo/phase_1/upstream/texinfo.texi:3934
 #, no-wrap
 msgid "A sectioning command, such as @code{@@chapter}"
-msgstr ""
+msgstr "Um comando de seccionamento, como @code{@@chapter}"
 
 #. type: itemize
 #: texinfo/phase_1/upstream/texinfo.texi:3937
@@ -10441,6 +10486,8 @@ msgid ""
 "(@pxref{Chapter Structuring}), if not immediately preceded by a "
 "@code{@@node} command."
 msgstr ""
+"(@pxref{Estruturamento de Capítulo}), se não imediatamente precedido por "
+"um comando @code{@@node}."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3943
@@ -10448,6 +10495,9 @@ msgid ""
 "When @TeX{} generates a DVI or PDF file, it records each cross-reference "
 "location page number and uses the page numbers in making references."
 msgstr ""
+"Quando @TeX{} gerar um arquivo DVI ou PDF, ele registra cada número de "
+"página de local de referência cruzada e usa os números de página para "
+"fazer referências."
 
 #. type: cindex
 #: texinfo/phase_1/upstream/texinfo.texi:3944
