@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: Texinfo 7.3\n"
 "Report-Msgid-Bugs-To: jafesp@gmail.com\n"
 "POT-Creation-Date: 2026-12-01 11:02-0300\n"
-"PO-Revision-Date: 2026-12-26 22:53-0300\n"
+"PO-Revision-Date: 2027-01-01 02:13-0300\n"
 "Last-Translator: Jamenson Ferreira Espindula de Almeida Melo "
 "<jafesp@gmail.com>\n"
 "Language-Team: none\n"
@@ -10503,7 +10503,7 @@ msgstr ""
 #: texinfo/phase_1/upstream/texinfo.texi:3944
 #, no-wrap
 msgid "Shadow targets"
-msgstr ""
+msgstr "Alvos de sombra"
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3954
@@ -10517,6 +10517,14 @@ msgid ""
 "of the @code{@@section}.  In general, a cross-reference command cannot "
 "reference a shadow target if another target has the same name as it."
 msgstr ""
+"Os alvos criados sob o quarto marcador da lista acima, por meio de comandos "
+"de seccionamento, são conhecidos como @dfn{alvos sombra}. Eles são "
+"chamados assim porque esses alvos podem ser ``sombreados'' por um alvo "
+"criado por outro comando. Por exemplo, se um comando @code{@@node} e "
+"@code{@@section} criarem um alvo com um nome @samp{foo}, uma referência "
+"para o alvo @samp{foo} será para o local do @code{@@node} e não para "
+"aquele do @code{@@section}. Em geral, um comando de referência cruzada não "
+"pode referenciar um alvo de sombra se outro alvo tiver o mesmo nome que ele."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3962
@@ -10529,6 +10537,14 @@ msgid ""
 "shadow target has the same name: this may lead to the Texinfo processors "
 "issuing an error or warning."
 msgstr ""
+"Os alvos de sombra não têm que ser únicos, ao contrário dos alvos "
+"criados pelas outras três classes de comandos listadas acima. Isso é "
+"porque é perfeitamente válido em um documento Texinfo ter múltiplas "
+"seções com o mesmo título (independentemente de os comandos @code{@@node} "
+"serem usados com essas seções ou não). No entanto, você não pode "
+"confiavelmente referenciar um alvo de sombra se outro alvo de sombra tiver o "
+"mesmo nome: isso pode conduzir os processadores Texinfo a emitirem um erro "
+"ou aviso."
 
 #. type: Plain text
 #: texinfo/phase_1/upstream/texinfo.texi:3969
@@ -10540,6 +10556,13 @@ msgid ""
 "target name which differs from the section name.  @xref{Node Names} for some "
 "considerations for choosing node names."
 msgstr ""
+"Durante aproximadamente os primeiros 40 anos de existência do Texinfo, não "
+"foi possível diretamente referenciar cruzadamente um comando de "
+"seccionamento. Por esse motivo, é prática comum preceder diretamente um "
+"comando de seccionamento com um comando @code{@@node}. Você pode desejar "
+"fazer isso para fornecer explicitamente um nome de alvo que difira do nome "
+"da seção. @xref{Nomes de Nós} para algumas considerações para escolha "
+"de nomes de nós."
 
 #. type: node
 #: texinfo/phase_1/upstream/texinfo.texi:3972
